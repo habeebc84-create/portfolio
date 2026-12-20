@@ -48,6 +48,14 @@ export default function Knot() {
     motion.current = playing;
   }, [playing]);
   useEffect(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const pause = () => {
+      if (preference.matches) setPlaying(false);
+    };
+    preference.addEventListener("change", pause);
+    return () => preference.removeEventListener("change", pause);
+  }, []);
+  useEffect(() => {
     const canvas = ref.current;
     let disposed = false,
       cleanup;

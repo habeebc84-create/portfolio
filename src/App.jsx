@@ -1,3 +1,4 @@
+import { useReveals, tiltCover } from "./motion";
 import Knot from "./Knot";
 import { useEffect, useState } from "react";
 
@@ -339,6 +340,8 @@ function Project({ p, index }) {
       {index < 2 && (
         <a
           className="cover"
+          onPointerMove={tiltCover}
+          onPointerLeave={(e) => e.currentTarget.style.removeProperty("--tilt")}
           href={p.repo}
           aria-label={"Open " + p.name + " on GitHub"}
         >
@@ -383,6 +386,7 @@ function Project({ p, index }) {
 export default function App() {
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState("All");
+  useReveals(filter);
   useEffect(() => {
     const jump = () =>
       document
@@ -435,7 +439,13 @@ export default function App() {
               <i className="dot" />
               Available for internships
             </small>
-            <h1>C. Habeeb</h1>
+            <h1 aria-label="C. Habeeb">
+              {"C. Habeeb".split("").map((letter, i) => (
+                <span aria-hidden="true" key={i} style={{ "--index": i }}>
+                  {letter === " " ? "\u00a0" : letter}
+                </span>
+              ))}
+            </h1>
             <em>AI &amp; ML Developer</em>
             <p>
               I’m a developer in Chennai building AI travel planners and

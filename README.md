@@ -30,3 +30,18 @@ Import this repo on Vercel with the Vite preset, or publish with GitHub Pages fr
 - Project status is labelled, not inflated: proposed concepts are marked Concept.
 - Hackathon entries are participation only, with no win claimed.
 - No LinkedIn, email, CGPA or certificate verification link is shown unless it is verified.
+
+## Photography
+
+The entrance and project cards use illustrative [Unsplash photographs](https://unsplash.com/license).
+
+- [code](https://images.unsplash.com/photo-1555066931-4365d14bab8c)
+- [food](https://images.unsplash.com/photo-1585937421612-70a008356fbe)
+- [weather](https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28)
+- [network](https://images.unsplash.com/photo-1558494949-ef010cbdcc31)
+- [face](https://images.unsplash.com/photo-1500648767791-00dcc994a43e)
+- [invoice](https://images.unsplash.com/photo-1554224155-6726b3ff858f)
+- [ride](https://images.unsplash.com/photo-1449965408869-eaa3f722e40d)
+- [mountains](https://images.unsplash.com/photo-1519681393784-d120267933ba)
+- [plans](https://images.unsplash.com/photo-1488646953014-85cb44e25828)
+- [build](https://images.unsplash.com/photo-1504307651254-35680f356dfd)

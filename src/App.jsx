@@ -76,6 +76,7 @@ const skillGroups = [
 
 const projects = [
   {
+    photo: "plans",
     name: "Karnataka Yatra AI",
     tag: "Generative AI · Travel",
     status: "Built",
@@ -91,6 +92,7 @@ const projects = [
     repo: "https://github.com/habeebc84-create/tripplanner",
   },
   {
+    photo: "build",
     name: "HSN Cement & Steel",
     tag: "Full-Stack · E-Commerce",
     status: "Built",
@@ -105,6 +107,7 @@ const projects = [
     repo: "https://github.com/habeebc84-create/2027",
   },
   {
+    photo: "code",
     name: "CodeSentinel AI",
     tag: "AI · Code Review · SaaS",
     status: "Built",
@@ -120,6 +123,7 @@ const projects = [
     demo: "https://ai-powerd-check.vercel.app",
   },
   {
+    photo: "food",
     name: "Swagath Multicuisine Restaurant",
     tag: "Web · Restaurant",
     status: "Built",
@@ -128,6 +132,7 @@ const projects = [
     repo: "https://github.com/habeebc84-create/swagath",
   },
   {
+    photo: "weather",
     name: "Smart Weather Dashboard & Rainfall Prediction",
     tag: "AI · Weather Analytics",
     status: "Concept",
@@ -144,6 +149,7 @@ const projects = [
     ],
   },
   {
+    photo: "network",
     name: "Cloud-Based Cyber Threat Detection",
     tag: "Cybersecurity · AI",
     status: "Concept",
@@ -161,6 +167,7 @@ const projects = [
     ],
   },
   {
+    photo: "face",
     name: "Facial Expression Recognition",
     tag: "Computer Vision · Deep Learning",
     status: "Project",
@@ -173,6 +180,7 @@ const projects = [
     ],
   },
   {
+    photo: "invoice",
     name: "AI Invoice & Document Processing for Indian SMBs",
     tag: "AI Automation · FinTech",
     status: "Concept",
@@ -187,6 +195,7 @@ const projects = [
     ],
   },
   {
+    photo: "ride",
     name: "ReturnRoute — Return-Trip Matching",
     tag: "Smart Mobility · Android",
     status: "Built",
@@ -335,7 +344,6 @@ const Arrow = ({ down = false }) => (
 );
 
 const email = "habeeb.c84@gmail.com";
-const artwork = ["Yatra", "HSN", "</>", "Swagath", "☀", "◈", "◉", "Aa", "⇄"];
 function Mark() {
   return (
     <svg width="34" height="34" viewBox="-18 -18 36 36" aria-hidden="true">
@@ -351,20 +359,75 @@ function Mark() {
     </svg>
   );
 }
-function Cover({ p }) {
-  const i = projects.indexOf(p);
+function Welcome() {
+  const enter = useRef(null);
+  useEffect(() => {
+    function onKey(event) {
+      if (
+        event.key === "Enter" &&
+        !event.repeat &&
+        !event.defaultPrevented &&
+        event.target === document.body &&
+        window.scrollY < innerHeight / 2
+      ) {
+        event.preventDefault();
+        enter.current.click();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   return (
-    <div className={"art art" + i} aria-hidden="true">
-      {i < 2 ? (
-        <img alt="" src={i === 0 ? "./travel.svg" : "./steel.svg"} />
-      ) : (
-        <div className="pattern">
-          {Array.from({ length: 20 }, (_, n) => (
-            <i key={n} style={{ "--n": n }} />
-          ))}
+    <section id="welcome" aria-labelledby="welcome-name">
+      <picture>
+        <source
+          media="(max-width: 600px)"
+          srcSet="./photos/mountains-mobile.webp"
+        />
+        <img
+          className="landscape"
+          src="./photos/mountains.webp"
+          alt=""
+          width="2200"
+          height="1468"
+        />
+      </picture>
+      <div className="welcome-bar">
+        <div className="brand">
+          <Mark />
+          Habeeb
         </div>
-      )}
-      <strong>{artwork[i]}</strong>
+        <small>Chennai, India</small>
+      </div>
+      <div className="welcome-title">
+        <small>AI &amp; ML Developer</small>
+        <h1 id="welcome-name">
+          C. Habeeb<span>.</span>
+        </h1>
+        <a ref={enter} href="#home" className="enter">
+          Enter Portfolio <Arrow down />
+        </a>
+      </div>
+      <div className="welcome-bar">
+        <a href={GITHUB}>
+          GitHub <Arrow />
+        </a>
+        <a href={socials.LinkedIn}>
+          LinkedIn <Arrow />
+        </a>
+      </div>
+    </section>
+  );
+}
+function Cover({ p }) {
+  return (
+    <div className="art" aria-hidden="true">
+      <img
+        alt=""
+        loading="lazy"
+        decoding="async"
+        src={"./photos/" + p.photo + ".webp"}
+      />
     </div>
   );
 }
@@ -642,7 +705,7 @@ function Contact() {
               <Arrow />
             </a>
           ))}
-          <a href="#home">Back to top ↑</a>
+          <a href="#welcome">Back to top ↑</a>
         </div>
       </div>
     </footer>
@@ -676,6 +739,7 @@ export default function App() {
   }, []);
   return (
     <>
+      <Welcome />
       <header
         onKeyDown={(e) => {
           if (open && e.key === "Escape") {
@@ -717,17 +781,18 @@ export default function App() {
         </nav>
       </header>
       <main>
-        <section id="home">
+        <section id="home" tabIndex={-1} aria-label="Introduction">
           <Galaxy />
           <div className="wrap intro">
             <small>
               <i />
               Open to internships
             </small>
-            <h1>
-              C. Habeeb<span>.</span>
-            </h1>
-            <h2>AI &amp; ML Developer</h2>
+            <h2>
+              AI &amp; ML
+              <br />
+              <span>Developer.</span>
+            </h2>
             <p>
               I build web applications and machine learning tools, from
               multilingual trip planners to facial expression recognition.

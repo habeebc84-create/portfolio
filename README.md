@@ -1,15 +1,14 @@
 # C. Habeeb — AI & ML Developer Portfolio
 
-Dark, glassmorphism portfolio built with React + Vite, Tailwind CSS, GSAP + ScrollTrigger and Lenis smooth scrolling — the default stack from Habeeb's website toolkit (Tailwind + GSAP + Lenis first; Three.js only for a 3D hero, not used here).
+React and Vite portfolio using Tailwind CSS, GSAP, ScrollTrigger and Lenis.
 
 ## Design system (from the UI/UX Pro Max approach)
 - Product type: personal portfolio / personal brand
 - Style: Minimalism, dark mode, subtle glassmorphism, restrained gradients
 - Background: #070b14 · Text: #e6edf7 · Accent: cyan #22d3ee + violet #a78bfa (used sparingly)
 - Typography: Space Grotesk for headings, Inter for body
-- Motion: Lenis smooth scroll, GSAP fade-up on scroll entry, gentle floating hero orbs, hover lift on project cards
-- Entry: a splash page (letter-by-letter name, neural-dot particles, Enter Portfolio button) shows before the portfolio; section deep links such as #projects skip it
-- Premium layer (5 Nov 2026): custom dot + trailing-ring cursor, film-grain overlay, gradient mesh orbs, giant outlined PORTFOLIO backdrop word with scroll parallax, numbered sections, featured showcase for the first two projects, scrolled nav with blur, giant email CTA in the footer
+- The hero renders a rotating 3D trefoil with Canvas. Drag to rotate or pause the animation. Reduced motion starts paused.
+- Project filters show all work, projects with source links or concepts. Section links support browser history.
 - Responsive: mobile-first, 375px / 768px / 1024px / 1440px
 
 ## Run locally

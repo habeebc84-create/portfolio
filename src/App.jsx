@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import Knot from './Knot'
+import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -6,8 +7,6 @@ import Lenis from 'lenis'
 gsap.registerPlugin(ScrollTrigger)
 
 const GITHUB = 'https://github.com/habeebc84-create'
-
-const ROLES = ['AI & ML Developer', 'React Developer', 'Full-Stack Builder']
 
 const skillGroups = [
   { title: 'Programming', items: ['Python', 'JavaScript', 'TypeScript', 'SQL'] },
@@ -137,145 +136,6 @@ const strengths = [
 
 const MARQUEE_ITEMS = ['AI & ML', 'React', 'Hackathons', 'Computer Vision', 'Full-Stack', 'Python', 'Tailwind CSS', 'Data & APIs']
 
-/**
- * Lightweight neural-dot particle field for the hero only.
- * Original canvas code, no library. Dots drift slowly and link when close,
- * with a gentle pull toward the pointer on fine-pointer devices.
- * Pauses when the hero is off-screen or the tab is hidden, and never
- * starts when the user prefers reduced motion.
- */
-function HeroParticles() {
-  const canvasRef = useRef(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    let rafId = 0
-    let running = true
-    let width = 0
-    let height = 0
-    let dpr = 1
-    const mouse = { x: -9999, y: -9999 }
-    let dots = []
-
-    const resize = () => {
-      const rect = canvas.parentElement.getBoundingClientRect()
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
-      width = rect.width
-      height = rect.height
-      canvas.width = Math.floor(width * dpr)
-      canvas.height = Math.floor(height * dpr)
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = width < 640 ? 32 : width < 1024 ? 55 : 75
-      dots = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        r: 1 + Math.random() * 1.6,
-      }))
-    }
-
-    const step = () => {
-      if (!running) return
-      ctx.clearRect(0, 0, width, height)
-      for (const d of dots) {
-        const dx = mouse.x - d.x
-        const dy = mouse.y - d.y
-        const dist = Math.hypot(dx, dy)
-        if (dist > 0 && dist < 140) {
-          d.vx += (dx / dist) * 0.008
-          d.vy += (dy / dist) * 0.008
-        }
-        d.vx = Math.max(-0.4, Math.min(0.4, d.vx))
-        d.vy = Math.max(-0.4, Math.min(0.4, d.vy))
-        d.x += d.vx
-        d.y += d.vy
-        if (d.x < 0 || d.x > width) d.vx *= -1
-        if (d.y < 0 || d.y > height) d.vy *= -1
-        d.x = Math.max(0, Math.min(width, d.x))
-        d.y = Math.max(0, Math.min(height, d.y))
-      }
-      for (let i = 0; i < dots.length; i++) {
-        for (let j = i + 1; j < dots.length; j++) {
-          const a = dots[i]
-          const b = dots[j]
-          const dist = Math.hypot(a.x - b.x, a.y - b.y)
-          if (dist < 120) {
-            ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 120) * 0.22})`
-            ctx.lineWidth = 1
-            ctx.beginPath()
-            ctx.moveTo(a.x, a.y)
-            ctx.lineTo(b.x, b.y)
-            ctx.stroke()
-          }
-        }
-      }
-      for (const d of dots) {
-        ctx.fillStyle = 'rgba(165, 243, 252, 0.7)'
-        ctx.beginPath()
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
-        ctx.fill()
-      }
-      rafId = requestAnimationFrame(step)
-    }
-
-    const onMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect()
-      mouse.x = e.clientX - rect.left
-      mouse.y = e.clientY - rect.top
-    }
-    const onMouseLeave = () => { mouse.x = -9999; mouse.y = -9999 }
-    const onVisibility = () => {
-      if (document.hidden) {
-        running = false
-        cancelAnimationFrame(rafId)
-      } else if (!running) {
-        running = true
-        rafId = requestAnimationFrame(step)
-      }
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !running && !document.hidden) {
-          running = true
-          rafId = requestAnimationFrame(step)
-        } else if (!entry.isIntersecting && running) {
-          running = false
-          cancelAnimationFrame(rafId)
-        }
-      },
-      { threshold: 0 },
-    )
-
-    resize()
-    rafId = requestAnimationFrame(step)
-    window.addEventListener('resize', resize)
-    canvas.parentElement.addEventListener('mousemove', onMouseMove)
-    canvas.parentElement.addEventListener('mouseleave', onMouseLeave)
-    document.addEventListener('visibilitychange', onVisibility)
-    observer.observe(canvas.parentElement)
-
-    return () => {
-      running = false
-      cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', resize)
-      canvas.parentElement?.removeEventListener('mousemove', onMouseMove)
-      canvas.parentElement?.removeEventListener('mouseleave', onMouseLeave)
-      document.removeEventListener('visibilitychange', onVisibility)
-      observer.disconnect()
-    }
-  }, [])
-
-  return <canvas ref={canvasRef} aria-hidden="true" className="particle-canvas" />
-}
-
 function Section({ id, index, kicker, title, children }) {
   return (
     <section id={id} className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24">
@@ -290,103 +150,13 @@ function Section({ id, index, kicker, title, children }) {
   )
 }
 
-/**
- * Splash entry page, shown before the portfolio itself.
- * One clear action — Enter Portfolio — plus the real GitHub / LinkedIn
- * links. The portfolio is a separate component and mounts only after
- * Enter, so its Lenis / GSAP setup always runs on visible content.
- * Hooks order is the same on every render of each component (the HSN
- * splash once broke exactly by running fewer hooks before its exit).
- */
-function Splash({ onEnter }) {
-  const rootRef = useRef(null)
-  const buttonRef = useRef(null)
-  const [leaving, setLeaving] = useState(false)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const ctx = gsap.context(() => {
-      gsap.from('.splash-letter', {
-        y: 80, opacity: 0, rotateX: -50, duration: 0.9, ease: 'power3.out', stagger: 0.055,
-      })
-      gsap.from('.splash-in', { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.35 })
-    }, rootRef)
-    return () => ctx.revert()
-  }, [])
-
-  const enter = () => {
-    if (leaving) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      onEnter()
-      return
-    }
-    setLeaving(true)
-    gsap.to(rootRef.current, {
-      opacity: 0, scale: 0.98, y: -20, duration: 0.45, ease: 'power2.in', onComplete: onEnter,
-    })
-  }
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key !== 'Enter') return
-      const active = document.activeElement
-      if (active === document.body || active === buttonRef.current) enter()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [leaving])
-
-  const letters = 'C. Habeeb'.split('')
-
-  return (
-    <div ref={rootRef} className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#070b14] px-5 py-16 text-center">
-      <HeroParticles />
-      <div className="float-slow absolute left-[-10%] top-[-10%] h-96 w-96 rounded-full bg-cyan-500 opacity-30 blur-[70px]" aria-hidden="true" />
-      <div className="float-slow absolute bottom-[-15%] right-[-5%] h-80 w-80 rounded-full bg-violet-500 opacity-30 blur-[70px]" aria-hidden="true" />
-      <div className="relative">
-        <p className="splash-in text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300">Portfolio · 2026</p>
-        <h1 aria-label="C. Habeeb" className="mt-6 font-display text-6xl font-bold leading-none sm:text-8xl">
-          {letters.map((ch, i) => (
-            <span key={i} aria-hidden="true" className="splash-letter">{ch === ' ' ? '\u00a0' : ch}</span>
-          ))}
-        </h1>
-        <p className="splash-in mt-4 text-lg font-semibold text-cyan-200 sm:text-xl">AI &amp; ML Developer</p>
-        <p className="splash-in mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-400">
-          Building Intelligent Solutions with AI, Machine Learning &amp; Modern Web Technologies
-        </p>
-        <div className="splash-in mt-10">
-          <button
-            ref={buttonRef}
-            autoFocus
-            onClick={enter}
-            className="rounded-full bg-cyan-400 px-8 py-4 text-base font-semibold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:scale-[1.03] hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Enter Portfolio →
-          </button>
-          <p className="mt-4 text-sm text-slate-500">or press Enter</p>
-        </div>
-        <div className="splash-in mt-10 flex items-center justify-center gap-6 text-sm font-semibold">
-          <a href={GITHUB} target="_blank" rel="noreferrer" className="text-slate-300 hover:text-white">GitHub</a>
-          <a href="https://www.linkedin.com/in/habeeb-c-727a34385/" target="_blank" rel="noreferrer" className="text-slate-300 hover:text-white">LinkedIn</a>
-          <a href="mailto:habeeb.c84@gmail.com" className="text-slate-300 hover:text-white">Email</a>
-        </div>
-        <p className="splash-in mt-12 text-xs text-slate-600">© 2026 C. Habeeb · Saveetha School of Engineering</p>
-      </div>
-    </div>
-  )
-}
-
-function Portfolio() {
+export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [roleIndex, setRoleIndex] = useState(0)
+  const [filter, setFilter] = useState('All')
 
-  // Rotating role line under the hero title. Paused for reduced motion.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const id = window.setInterval(() => setRoleIndex((i) => (i + 1) % ROLES.length), 2800)
-    return () => window.clearInterval(id)
-  }, [])
+    ScrollTrigger.refresh()
+  }, [filter])
 
   useEffect(() => {
     // The initial fragment may be resolved before React mounts the sections.
@@ -396,14 +166,7 @@ function Portfolio() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const finePointer = window.matchMedia('(pointer: fine)').matches
 
-    // Reduced motion: no smooth scroll, no entrance animation, counters
-    // go straight to their final values, and everything stays visible.
-    if (reducedMotion) {
-      document.querySelectorAll('[data-count]').forEach((el) => {
-        el.textContent = String(Number(el.dataset.count || 0))
-      })
-      return undefined
-    }
+    if (reducedMotion) return undefined
 
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true })
     let rafId
@@ -524,32 +287,6 @@ function Portfolio() {
         })
       })
 
-      // Orbs: the outer wrapper carries the scroll parallax, the inner orb
-      // carries the endless float. Two tweens never fight over one element
-      // now — that was the old bug, both tweens targeted .orb-a / .orb-b.
-      gsap.to('.orb-a', { y: 60, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-      gsap.to('.orb-b', { y: -50, x: 30, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-      gsap.to('.hero-bg-word', { yPercent: 45, ease: 'none', scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } })
-      gsap.to('.orb-wrap-a', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } })
-      gsap.to('.orb-wrap-b', { yPercent: -20, ease: 'none', scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true } })
-
-      // Animated counters, using the real numbers in the markup.
-      // Guarded so StrictMode / re-runs never animate a counter twice.
-      gsap.utils.toArray('[data-count]').forEach((el) => {
-        if (el.dataset.counted) return
-        const target = Number(el.dataset.count || 0)
-        const obj = { v: 0 }
-        gsap.to(obj, {
-          v: target, duration: 1.6, ease: 'power2.out',
-          scrollTrigger: {
-            trigger: el, start: 'top 92%', once: true,
-            onEnter: () => { el.dataset.counted = 'true' },
-          },
-          onUpdate: () => { el.textContent = String(Math.round(obj.v)) },
-          onComplete: () => { el.textContent = String(target) },
-        })
-      })
-
       // Scroll progress bar.
       gsap.fromTo('.scroll-progress', { scaleX: 0 }, {
         scaleX: 1, ease: 'none',
@@ -618,51 +355,36 @@ function Portfolio() {
         )}
       </nav>
 
-      <header id="home" className="relative overflow-hidden pt-36 pb-24 sm:pt-44">
-        <HeroParticles />
-        <span className="hero-bg-word" aria-hidden="true">PORTFOLIO</span>
-        <div className="orb-wrap-a absolute left-[-10%] top-[-10%] h-96 w-96" aria-hidden="true">
-          <div className="orb orb-a h-full w-full bg-cyan-500" />
-        </div>
-        <div className="orb-wrap-b absolute right-[-5%] top-[30%] h-80 w-80" aria-hidden="true">
-          <div className="orb orb-b h-full w-full bg-violet-500" />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="hero-in text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">AI &amp; ML Developer · Portfolio · Open to internships</p>
-          <h1 aria-label="C. Habeeb" className="mt-5 font-display text-[clamp(3.75rem,12vw,8.5rem)] font-bold leading-[0.95] tracking-tight">
-            {titleLetters.map((ch, i) => (
-              <span key={i} aria-hidden="true" className={`hero-letter ${ch === '.' ? 'text-gradient' : ''}`}>{ch === ' ' ? '\u00a0' : ch}</span>
-            ))}
-          </h1>
-          <p className="hero-in mt-4 flex min-h-[1.75rem] items-center gap-2 text-lg font-semibold text-cyan-200 sm:text-xl">
-            <span className="role-dot" aria-hidden="true" />
-            {ROLES[roleIndex]}
-          </p>
-          <p className="hero-in mt-5 max-w-3xl text-xl font-medium text-slate-200 sm:text-2xl">
-            Building Intelligent Solutions with <span className="text-gradient">AI, Machine Learning</span> &amp; Modern Web Technologies
-          </p>
-          <p className="hero-in mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
-            Turning innovative ideas into intelligent, practical, and user-focused digital experiences.
-            Second-year B.Tech (CSE — AI &amp; ML) at Saveetha School of Engineering, SIMATS, Chennai.
-          </p>
-          <div className="hero-in mt-8 flex flex-wrap gap-3">
-            <a data-magnetic href="#projects" className="rounded-full bg-cyan-400 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-300">View Projects</a>
-            <a data-magnetic href={GITHUB} target="_blank" rel="noreferrer" className="glass rounded-full px-6 py-3 font-semibold hover:bg-white/10">GitHub Profile</a>
-            <a data-magnetic href="#contact" className="glass rounded-full px-6 py-3 font-semibold hover:bg-white/10">Contact</a>
+      <header id="home">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="intro">
+            <div>
+              <p className="hero-in flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-cyan-200">
+                <span className="role-dot" aria-hidden="true" />Open to internships
+              </p>
+              <h1 aria-label="C. Habeeb" className="mt-6 font-display font-bold leading-none tracking-tight">
+                {titleLetters.map((ch, i) => (
+                  <span key={i} aria-hidden="true" className="hero-letter">{ch === ' ' ? '\u00a0' : ch}</span>
+                ))}
+              </h1>
+              <p className="hero-in text-gradient mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">AI &amp; ML Developer</p>
+              <p className="hero-in mt-6 max-w-md text-lg leading-relaxed text-slate-300">
+                I study computer science in Chennai and build web apps with AI.
+                My projects range from planning trips across Karnataka to recognising facial expressions.
+              </p>
+              <div className="hero-in mt-8 flex flex-wrap gap-3">
+                <a data-magnetic href="#projects" className="rounded-full bg-cyan-400 px-5 py-3 font-semibold text-slate-950 hover:bg-cyan-300">View projects ↓</a>
+                <a data-magnetic href="#contact" className="glass rounded-full px-5 py-3 font-semibold hover:bg-white/10">Contact</a>
+              </div>
+            </div>
+            <Knot />
           </div>
-          <p className="hero-in mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-400">
-            <span>Chennai, India</span><span className="text-cyan-300" aria-hidden="true">·</span>
-            <span>Saveetha School of Engineering</span><span className="text-cyan-300" aria-hidden="true">·</span>
-            <span className="font-semibold text-cyan-200">Open to internships</span>
-          </p>
-          <div className="hero-in mt-12 grid max-w-3xl grid-cols-2 gap-y-6 border-y border-white/10 py-7 text-center sm:grid-cols-4">
-            <div className="px-4 sm:border-r sm:border-white/10"><p data-count="13" className="font-display text-3xl font-bold sm:text-4xl">0</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Certificates listed</p></div>
-            <div className="px-4 sm:border-r sm:border-white/10"><p data-count="5" className="font-display text-3xl font-bold sm:text-4xl">0</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Projects with source</p></div>
-            <div className="px-4 sm:border-r sm:border-white/10"><p data-count="3" className="font-display text-3xl font-bold sm:text-4xl">0</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Shipped products</p></div>
-            <div className="px-4"><p data-count="9" className="font-display text-3xl font-bold sm:text-4xl">0</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Featured projects</p></div>
+          <div className="hero-in mt-6 grid grid-cols-2 gap-y-6 border-y border-white/10 py-7 text-center sm:grid-cols-4">
+            <div className="px-4 sm:border-r sm:border-white/10"><p className="font-display text-3xl font-bold sm:text-4xl">{certificates.length}</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Certificates</p></div>
+            <div className="px-4 sm:border-r sm:border-white/10"><p className="font-display text-3xl font-bold sm:text-4xl">{projects.filter(p => p.repo).length}</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Projects with source</p></div>
+            <div className="px-4 sm:border-r sm:border-white/10"><p className="font-display text-3xl font-bold sm:text-4xl">3</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Shipped products</p></div>
+            <div className="px-4"><p className="font-display text-3xl font-bold sm:text-4xl">{projects.length}</p><p className="mt-1 text-xs uppercase tracking-widest text-slate-400">Featured projects</p></div>
           </div>
-          <p className="hero-in mt-6 text-sm text-slate-500">Scroll to explore my work.</p>
-          <div className="scroll-hint mt-4 text-2xl text-cyan-300" aria-hidden="true">↓</div>
         </div>
       </header>
 
@@ -688,7 +410,7 @@ function Portfolio() {
             <h3 className="font-display text-lg font-bold">Education</h3>
             <p className="mt-3 font-semibold">B.Tech — CSE (AI &amp; ML)</p>
             <p className="mt-1 text-slate-400">Saveetha School of Engineering, SIMATS, Chennai, Tamil Nadu, India</p>
-            <p className="mt-1 text-slate-400">Second year · Expected graduation: 2029 (per Saveetha programme dates)</p>
+            <p className="mt-1 text-slate-400">Second year · Expected graduation: 2029</p>
             <h3 className="mt-6 font-display text-lg font-bold">Career objective</h3>
             <p className="mt-3 text-slate-400">To build a strong career in AI and software engineering by building practical AI-powered applications, strengthening ML fundamentals, contributing to collaborative projects, and gaining industry experience through internships and entry-level opportunities.</p>
           </div>
@@ -725,12 +447,21 @@ function Portfolio() {
         </div>
       </Section>
 
-      <Section id="projects" index="03" kicker="Featured projects" title="Projects — built, and concepts in progress">
-        <p data-reveal className="-mt-4 max-w-2xl text-slate-400">Status is labelled honestly: “Built” only where a working product exists, “Concept” where the idea is still proposed. Every project links to its real source or live site.</p>
+      <Section id="projects" index="03" kicker="Featured projects" title="Selected work">
+        <div className="mb-7 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          {['All', 'Source available', 'Concepts'].map(option => (
+            <button key={option} aria-pressed={filter === option} onClick={() => setFilter(option)}
+              className="rounded-full border border-white/15 px-4 py-2 text-sm hover:border-cyan-300 aria-pressed:bg-cyan-300 aria-pressed:text-slate-950">
+              {option}
+            </button>
+          ))}
+        </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {projects.map((p, i) => (
-            <article key={p.name} data-reveal data-tilt className={`glass card-glow group rounded-3xl p-7 sm:p-8 ${i < 2 ? 'featured-card md:col-span-2' : ''}`}>
-              <div className="flex items-start justify-between gap-3">
+            <article key={p.name} data-tilt
+              hidden={filter === 'Source available' ? !p.repo : filter === 'Concepts' && p.status !== 'Concept'}
+              className={`glass card-glow group rounded-3xl p-7 sm:p-8 ${i < 2 ? 'featured-card md:col-span-2' : ''}`}>
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">{p.tag}</p>
                 <span className="flex shrink-0 items-center gap-2">
                   {i < 2 && <span className="rounded-full bg-gradient-to-r from-cyan-400 to-violet-400 px-3 py-1 text-xs font-bold text-slate-950">Featured</span>}
@@ -755,8 +486,7 @@ function Portfolio() {
           ))}
         </div>
 
-        <h3 data-reveal className="mt-16 font-display text-2xl font-bold">Exploring &amp; ideas</h3>
-        <p data-reveal className="mt-2 text-slate-400">Not claimed as finished projects — a separate exploration list.</p>
+        <h3 data-reveal className="mt-16 font-display text-2xl font-bold">What I’m exploring</h3>
         <div data-reveal className="mt-5 flex flex-wrap gap-2">
           {exploring.map((e) => (
             <span key={e} className="glass rounded-full px-4 py-2 text-sm text-slate-300">{e}</span>
@@ -765,7 +495,6 @@ function Portfolio() {
       </Section>
 
       <Section id="achievements" index="04" kicker="Achievements" title="Achievements & profiles">
-        <p data-reveal className="-mt-4 max-w-2xl text-slate-400">Built from verified records only — shipped products, hackathons and certificates below are all named, dated and sourced, not claimed in general terms.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <div data-reveal className="glass rounded-3xl p-7">
             <h3 className="font-display text-lg font-bold">Shipped products</h3>
@@ -779,14 +508,13 @@ function Portfolio() {
             <h3 className="font-display text-lg font-bold">Hackathons &amp; competitions</h3>
             <ul className="mt-4 space-y-3 text-slate-300">
               <li>• Kannada Digital Innovation Hackathon 2026 — project submitted successfully.</li>
-              <li>• Omnikon National Hackathon 2026 — participation listed.</li>
-              <li>• NeuraMorphix HackForge 2026 — participation listed.</li>
-              <li>• Buildathon 2026 — participation listed.</li>
-              <li>• OOSC 4.0 Hackathon — participation listed.</li>
-              <li>• TVS Credit E.P.I.C 8.0 — IT track (per Unstop record).</li>
+              <li>• Omnikon National Hackathon 2026.</li>
+              <li>• NeuraMorphix HackForge 2026.</li>
+              <li>• Buildathon 2026.</li>
+              <li>• OOSC 4.0 Hackathon.</li>
+              <li>• TVS Credit E.P.I.C 8.0 — IT track.</li>
               <li>• ProduScope 2026: The Product Case Study Competition — Certificate of Participation (Unstop, 25 Oct 2026).</li>
             </ul>
-            <p className="mt-4 text-sm text-slate-500">Hackathon participation, listed with certificates where issued.</p>
           </div>
         </div>
         <div data-reveal className="glass mt-5 rounded-3xl p-7">
@@ -824,7 +552,7 @@ function Portfolio() {
           <p className="mt-3 text-slate-400">Certificate of Excellence in Submission, Unstop, Oct 2026 — for the Sangyan Hackathon submission.</p>
         </div>
         <div data-reveal className="glass mt-5 rounded-3xl p-7">
-          <h3 className="font-display text-lg font-bold">Certificates — 13 listed, by name</h3>
+          <h3 className="font-display text-lg font-bold">Certificates</h3>
           <p className="mt-3 text-slate-400">Certificates issued, with titles, issuers and months as issued.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {certificates.map((c) => (
@@ -869,14 +597,4 @@ function Portfolio() {
       </footer>
     </div>
   )
-}
-
-export default function App() {
-  // A section deep link (for example #projects) skips the splash so shared
-  // links still land on the right section. The plain portfolio link shows it.
-  const [entered, setEntered] = useState(
-    () => typeof window !== 'undefined' && window.location.hash.length > 1,
-  )
-  if (entered) return <Portfolio />
-  return <Splash onEnter={() => setEntered(true)} />
 }

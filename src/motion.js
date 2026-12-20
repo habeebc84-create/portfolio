@@ -3,37 +3,47 @@ import { useEffect, useRef } from "react";
 export function useReveals(filter) {
   const seen = useRef(new WeakSet());
   useEffect(() => {
-    if (!window.IntersectionObserver) return;
+    if (!window.IntersectionObserver || !Element.prototype.animate) return;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const active = new Set();
     const stop = () => active.forEach((animation) => animation.cancel());
     preference.addEventListener("change", stop);
 
     // Animate on arrival only. Content stays readable without the observer.
-    const observer = new IntersectionObserver((entries) => {
-      let order = 0;
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        seen.current.add(target);
-        if (preference.matches || target.matches(":focus-within")) continue;
-        const animation = target.animate(
-          [
-            { opacity: 0, transform: "translateY(26px)" },
-            { opacity: 1, transform: "translateY(0)" },
-          ],
-          {
-            duration: 620,
-            delay: Math.min(order++, 4) * 65,
-            easing: "cubic-bezier(.2,.8,.2,1)",
-            fill: "backwards",
-          },
-        );
-        active.add(animation);
-        animation.onfinish = animation.oncancel = () =>
-          active.delete(animation);
-      }
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let order = 0;
+        for (const { target, isIntersecting, boundingClientRect } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          seen.current.add(target);
+          // Already visible content should never blink out on reload,
+          // history navigation or a fast jump to a section.
+          if (
+            preference.matches ||
+            boundingClientRect.top < innerHeight * 0.55 ||
+            target.matches(":focus-within")
+          )
+            continue;
+          const animation = target.animate(
+            [
+              { opacity: 0.35, transform: "translateY(16px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 400,
+              delay: Math.min(order++, 2) * 40,
+              easing: "cubic-bezier(.2,.8,.2,1)",
+              fill: "backwards",
+            },
+          );
+          active.add(animation);
+          animation.onfinish = animation.oncancel = () =>
+            active.delete(animation);
+        }
+      },
+      { rootMargin: "0px 0px 80px" },
+    );
     document
       .querySelectorAll(".heading, article, .split > *, footer .wrap")
       .forEach((el) => {

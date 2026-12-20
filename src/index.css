@@ -10,7 +10,9 @@
   font:
     16px "Manrope Variable",
     sans-serif;
-  scroll-padding-top: 78px;
+  --header-height: 78px;
+  scroll-padding-top: var(--header-height);
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
 }
 * {
@@ -89,7 +91,7 @@ nav,
   justify-content: space-between;
 }
 nav {
-  height: 78px;
+  height: var(--header-height);
   font-size: 14px;
 }
 .brand,
@@ -249,6 +251,7 @@ main > .wrap,
 footer {
   border-top: 1px solid var(--line);
   padding-block: 100px;
+  scroll-margin-top: -60px;
 }
 h2 {
   font-size: clamp(42px, 5.1vw, 80px);
@@ -413,12 +416,13 @@ dialog {
   border-radius: 22px;
   width: min(92%, 580px);
   max-height: 88svh;
+  overscroll-behavior: contain;
 }
 dialog::backdrop {
   background: #030309ce;
   backdrop-filter: blur(10px);
 }
-body:has(dialog[open]) {
+html:has(dialog[open]) {
   overflow: hidden;
 }
 .close {
@@ -554,8 +558,11 @@ footer .actions a {
   }
 }
 @media (max-width: 760px) {
+  :root {
+    --header-height: 65px;
+  }
   nav {
-    height: 65px;
+    height: var(--header-height);
   }
   .menu {
     order: 3;
@@ -576,7 +583,8 @@ footer .actions a {
     display: none;
   }
   .links.open {
-    max-height: calc(100dvh - 65px);
+    overscroll-behavior: contain;
+    max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
     display: grid;
     position: absolute;
@@ -638,6 +646,7 @@ footer .actions a {
   main > .wrap,
   footer {
     padding-block: 62px;
+    scroll-margin-top: -34px;
   }
   .toolbox {
     min-height: auto;
@@ -740,11 +749,13 @@ footer .actions a {
   .art img {
     transition: transform 1s;
   }
-  .card:hover .pattern {
-    transform: rotate(24deg) scale(1.16);
-  }
-  .card:hover img {
-    transform: scale(1.08);
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .pattern {
+      transform: rotate(24deg) scale(1.16);
+    }
+    .card:hover img {
+      transform: scale(1.08);
+    }
   }
   @supports (animation-timeline: scroll()) {
     header:after {

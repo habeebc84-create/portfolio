@@ -5,11 +5,16 @@ export default function Galaxy() {
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const phase = useRef(0);
+  const playback = useRef(null);
+  useEffect(() => {
+    playback.current?.(paused);
+  }, [paused]);
   useEffect(() => {
     const el = canvas.current,
       ctx = el.getContext("2d");
     if (!ctx) return;
+    let phase = 0;
+    const narrow = matchMedia("(max-width: 760px)");
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const reduce = () => {
       if (media.matches) setPaused(true);
@@ -55,7 +60,7 @@ export default function Galaxy() {
       ctx.save();
       ctx.fillStyle = "#ddd7ff99";
       for (const [x, y, d] of sky) ctx.fillRect(w * x, h * y, d, d);
-      const mobile = w < 760;
+      const mobile = narrow.matches;
       const R = mobile ? w * 0.65 : Math.min(w * 0.4, h * 0.81);
       ctx.translate(w * (mobile ? 0.53 : 0.775), h * (mobile ? 0.76 : 0.49));
       ctx.rotate(-0.54);
@@ -64,7 +69,7 @@ export default function Galaxy() {
       ctx.scale(1, 0.46);
       glow(R, "#5326a5ae");
       ctx.restore();
-      const angle = phase.current,
+      const angle = phase,
         c = Math.cos(angle),
         s = Math.sin(angle);
       const tilt = 0.51 + pitch,
@@ -104,32 +109,72 @@ export default function Galaxy() {
       draw();
     });
     resize.observe(el);
+    // Keep the last frame while scrolling. Resume without accumulating
+    // time spent off screen, paused, or in a background tab.
+    let visible = false,
+      stopped = media.matches,
+      scrolling = false,
+      idle;
     function tick(now) {
-      if (now - last > 40) {
-        phase.current += Math.min(now - last, 60) * 0.00009;
+      const elapsed = now - last;
+      if (elapsed >= 1000 / 30 - 1) {
+        phase += Math.min(elapsed, 60) * 0.00009;
         pitch += (target - pitch) * 0.1;
         last = now;
         draw();
       }
       frame = requestAnimationFrame(tick);
     }
-    const visibility = new IntersectionObserver(([entry]) => {
+    function sync() {
       cancelAnimationFrame(frame);
-      if (entry.isIntersecting && !paused) frame = requestAnimationFrame(tick);
-    });
+      if (visible && !stopped && !scrolling && !document.hidden) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    playback.current = (value) => {
+      stopped = value;
+      sync();
+    };
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { rootMargin: "-65px 0px 0px" },
+    );
     visibility.observe(el);
     const move = (e) => {
-      target = (e.clientY / innerHeight - 0.5) * 0.29;
+      if (!stopped && visible && !scrolling && e.pointerType === "mouse")
+        target = (e.clientY / innerHeight - 0.5) * 0.29;
     };
-    if (!paused) window.addEventListener("pointermove", move);
+    function onScroll() {
+      if (!visible || stopped) return;
+      if (!scrolling) {
+        scrolling = true;
+        sync();
+      }
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        scrolling = false;
+        sync();
+      }, 120);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", move);
+    document.addEventListener("visibilitychange", sync);
     return () => {
+      playback.current = null;
+      clearTimeout(idle);
       resize.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", sync);
       media.removeEventListener("change", reduce);
     };
-  }, [paused]);
+  }, []);
   return (
     <>
       <canvas ref={canvas} aria-hidden="true" />

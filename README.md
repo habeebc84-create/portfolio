@@ -15,6 +15,9 @@ npm run dev
 npm run build
 ```
 
+## Check the entrance
+Run `npx playwright install chromium` once and `npm test` to check click, keyboard, touch, reduced motion and shared links against the production build. Set `CHROMIUM_PATH` to use an existing Chromium executable. Set `PORTFOLIO_URL` to test a deployed site.
+
 ## Deploy
 Import this repo on Vercel with the Vite preset, or publish with GitHub Pages from the `dist` output after `npm run build`.
 

@@ -10,42 +10,42 @@ export function useReveals(filter) {
     preference.addEventListener("change", stop);
 
     // Animate on arrival only. Content stays readable without the observer.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let order = 0;
-        for (const { target, isIntersecting, boundingClientRect } of entries) {
-          if (!isIntersecting) continue;
-          observer.unobserve(target);
-          seen.current.add(target);
-          // Already visible content should never blink out on reload,
-          // history navigation or a fast jump to a section.
-          if (
-            preference.matches ||
-            boundingClientRect.top < innerHeight * 0.55 ||
-            target.matches(":focus-within")
-          )
-            continue;
-          const animation = target.animate(
-            [
-              { opacity: 0.35, transform: "translateY(16px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            {
-              duration: 400,
-              delay: Math.min(order++, 2) * 40,
-              easing: "cubic-bezier(.2,.8,.2,1)",
-              fill: "backwards",
-            },
-          );
-          active.add(animation);
-          animation.onfinish = animation.oncancel = () =>
-            active.delete(animation);
-        }
-      },
-      { rootMargin: "0px 0px 80px" },
-    );
+    const observer = new IntersectionObserver((entries) => {
+      let order = 0;
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        seen.current.add(target);
+        // Already visible content should never blink out on reload,
+        // history navigation or a fast jump to a section.
+        if (
+          preference.matches ||
+          (target.closest("#home") && document.querySelector(".passage")) ||
+          boundingClientRect.top < innerHeight * 0.55 ||
+          target.matches(":focus-within")
+        )
+          continue;
+        const animation = target.animate(
+          [
+            { opacity: 0.35, transform: "translateY(16px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          {
+            duration: 400,
+            delay: Math.min(order++, 2) * 40,
+            easing: "cubic-bezier(.2,.8,.2,1)",
+            fill: "backwards",
+          },
+        );
+        active.add(animation);
+        animation.onfinish = animation.oncancel = () =>
+          active.delete(animation);
+      }
+    });
     document
-      .querySelectorAll(".heading, article, .split > *, footer .wrap")
+      .querySelectorAll(
+        ".intro > *, .heading, article, .split > *, footer .wrap",
+      )
       .forEach((el) => {
         if (!seen.current.has(el)) observer.observe(el);
       });

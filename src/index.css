@@ -647,11 +647,6 @@ footer .actions a {
     transform: translateY(23px);
   }
 }
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
 @keyframes turn {
   to {
     transform: rotate(1turn);
@@ -666,21 +661,12 @@ footer .actions a {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .welcome-title > *,
+  .welcome-title > small,
   .links.open,
   .toolbox > div,
   dialog[open],
   details[open] p {
     animation: enter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  .welcome-title h1 {
-    animation-delay: 0.1s;
-  }
-  .welcome-title .enter {
-    animation-delay: 0.4s;
-  }
-  canvas {
-    animation: appear 1.3s backwards;
   }
   .brand:hover svg,
   .toolbox:hover svg {

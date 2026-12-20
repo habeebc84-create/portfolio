@@ -1,4 +1,5 @@
 import { useReveals, tiltCover } from "./motion";
+import Passage from "./Passage";
 import Galaxy from "./Galaxy";
 import { useRef, useEffect, useState } from "react";
 
@@ -361,11 +362,33 @@ function Mark() {
 }
 function Welcome() {
   const enter = useRef(null);
+  const [entering, setEntering] = useState(false);
+
+  function onEnter(event) {
+    // Keep native fragment navigation, focus transfer and browser history.
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    setEntering(true);
+  }
+
   useEffect(() => {
     function onKey(event) {
       if (
         event.key === "Enter" &&
         !event.repeat &&
+        !event.isComposing &&
+        !event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
         !event.defaultPrevented &&
         event.target === document.body &&
         window.scrollY < innerHeight / 2
@@ -378,45 +401,57 @@ function Welcome() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
   return (
-    <section id="welcome" aria-labelledby="welcome-name">
-      <picture>
-        <source
-          media="(max-width: 600px)"
-          srcSet="./photos/mountains-mobile.webp"
-        />
-        <img
-          className="landscape"
-          src="./photos/mountains.webp"
-          alt=""
-          width="2200"
-          height="1468"
-        />
-      </picture>
-      <div className="welcome-bar">
-        <div className="brand">
-          <Mark />
-          Habeeb
+    <>
+      <section
+        id="welcome"
+        className={entering ? "departing" : undefined}
+        aria-labelledby="welcome-name"
+      >
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            srcSet="./photos/mountains-mobile.webp"
+          />
+          <img
+            className="landscape"
+            src="./photos/mountains.webp"
+            alt=""
+            width="2200"
+            height="1468"
+          />
+        </picture>
+        <div className="meteors" aria-hidden="true">
+          <i />
+          <i />
+          <i />
         </div>
-        <small>Chennai, India</small>
-      </div>
-      <div className="welcome-title">
-        <small>AI &amp; ML Developer</small>
-        <h1 id="welcome-name">
-          C. Habeeb<span>.</span>
-        </h1>
-        <a ref={enter} href="#home" className="enter">
-          Enter Portfolio <Arrow down />
-        </a>
-      </div>
-      <div className="welcome-bar">
-        <a href={GITHUB}>
-          GitHub <Arrow />
-        </a>
-        <a href={socials.LinkedIn}>
-          LinkedIn <Arrow />
-        </a>
-      </div>
-    </section>
+        <div className="welcome-bar">
+          <div className="brand">
+            <Mark />
+            Habeeb
+          </div>
+          <small>Chennai, India</small>
+        </div>
+        <div className="welcome-title">
+          <small>AI &amp; ML Developer</small>
+          <h1 id="welcome-name">
+            C. Habeeb<span>.</span>
+          </h1>
+          <a ref={enter} href="#home" className="enter" onClick={onEnter}>
+            Enter Portfolio <Arrow down />
+          </a>
+        </div>
+        <div className="welcome-bar">
+          <a href={GITHUB}>
+            GitHub <Arrow />
+          </a>
+          <a href={socials.LinkedIn}>
+            LinkedIn <Arrow />
+          </a>
+        </div>
+      </section>
+      {entering && <Passage finish={setEntering} />}
+    </>
   );
 }
 function Cover({ p }) {
@@ -789,9 +824,7 @@ export default function App() {
               Open to internships
             </small>
             <h2>
-              AI &amp; ML
-              <br />
-              <span>Developer.</span>
+              <span>AI &amp; ML</span> <span>Developer.</span>
             </h2>
             <p>
               I build web applications and machine learning tools, from

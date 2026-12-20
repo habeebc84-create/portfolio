@@ -389,6 +389,10 @@ function Portfolio() {
   }, [])
 
   useEffect(() => {
+    // The initial fragment may be resolved before React mounts the sections.
+    const initialSection = document.getElementById(window.location.hash.slice(1))
+    initialSection?.scrollIntoView()
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const finePointer = window.matchMedia('(pointer: fine)').matches
 
@@ -416,12 +420,17 @@ function Portfolio() {
     // reliably. Route every in-page link through Lenis instead.
     const anchorHandler = (e) => {
       const link = e.target.closest('a[href^="#"]')
-      if (!link) return
-      const target = document.querySelector(link.getAttribute('href'))
+      if (!link || e.defaultPrevented || e.button !== 0 ||
+          e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const target = document.getElementById(link.hash.slice(1))
       if (!target) return
       e.preventDefault()
       setMenuOpen(false)
-      lenis.scrollTo(target, { offset: -80, duration: 1.2 })
+      if (window.location.hash !== link.hash) {
+        window.history.pushState(null, '', link.hash)
+      }
+      // Lenis already accounts for the section's scroll margin.
+      lenis.scrollTo(target, { duration: 1.2 })
     }
     document.addEventListener('click', anchorHandler)
 
@@ -576,10 +585,18 @@ function Portfolio() {
       <div className="cursor-ring" aria-hidden="true" />
       <div className="scroll-progress fixed inset-x-0 top-0 z-[60] h-1 origin-left scale-x-0 bg-gradient-to-r from-cyan-400 via-violet-400 to-pink-400" />
       <div className="cursor-glow pointer-events-none fixed left-0 top-0 z-0 hidden h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px] md:block" />
-      <nav className="nav-shell fixed inset-x-0 top-0 z-50">
+      <nav
+        aria-label="Main"
+        onKeyDown={(event) => {
+          if (menuOpen && event.key === 'Escape') {
+            setMenuOpen(false)
+            event.currentTarget.querySelector('button').focus()
+          }
+        }}
+        className="nav-shell fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <a href="#home" className="glass rounded-full px-4 py-2 font-display text-sm font-bold">C. HABEEB</a>
-          <div className="glass hidden items-center gap-5 rounded-full px-5 py-2 text-sm text-slate-300 md:flex">
+          <a href="#home" onClick={() => setMenuOpen(false)} className="glass rounded-full px-4 py-2 font-display text-sm font-bold">C. HABEEB</a>
+          <div className="glass hidden items-center gap-5 rounded-full px-5 py-2 text-sm text-slate-300 lg:flex">
             <a href="#about" className="hover:text-white">About</a>
             <a href="#skills" className="hover:text-white">Skills</a>
             <a href="#projects" className="hover:text-white">Projects</a>
@@ -587,12 +604,12 @@ function Portfolio() {
             <a href="#hackathons" className="hover:text-white">Hackathons</a>
             <a href="#contact" className="hover:text-white">Contact</a>
           </div>
-          <a href={GITHUB} target="_blank" rel="noreferrer" className="rounded-full bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-300">GitHub</a>
-          <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} className="glass rounded-full px-4 py-2 text-sm font-semibold md:hidden">☰ Menu</button>
+          <a href={GITHUB} target="_blank" rel="noreferrer" className="hidden min-[360px]:block rounded-full bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-300">GitHub</a>
+          <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} className="glass rounded-full px-4 py-2 text-sm font-semibold lg:hidden">☰ Menu</button>
         </div>
         {menuOpen && (
-          <div className="mx-auto max-w-6xl px-5 sm:px-8 md:hidden">
-            <div className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-[#0a1120f5] px-5 py-4 text-sm text-slate-200 shadow-2xl shadow-black/60 backdrop-blur-xl">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:hidden">
+            <div className="flex max-h-[calc(100dvh-5rem)] flex-col gap-3 overflow-y-auto rounded-3xl border border-white/10 bg-[#0a1120f5] px-5 py-4 text-sm text-slate-200 shadow-2xl shadow-black/60 backdrop-blur-xl">
               {[['#about', 'About'], ['#skills', 'Skills'], ['#projects', 'Projects'], ['#achievements', 'Achievements'], ['#hackathons', 'Hackathons'], ['#contact', 'Contact']].map(([href, label]) => (
                 <a key={href} href={href} onClick={() => setMenuOpen(false)} className="hover:text-white">{label}</a>
               ))}
@@ -617,7 +634,7 @@ function Portfolio() {
               <span key={i} aria-hidden="true" className={`hero-letter ${ch === '.' ? 'text-gradient' : ''}`}>{ch === ' ' ? '\u00a0' : ch}</span>
             ))}
           </h1>
-          <p className="hero-in mt-4 flex min-h-[1.75rem] items-center gap-2 text-lg font-semibold text-cyan-200 sm:text-xl" aria-live="polite">
+          <p className="hero-in mt-4 flex min-h-[1.75rem] items-center gap-2 text-lg font-semibold text-cyan-200 sm:text-xl">
             <span className="role-dot" aria-hidden="true" />
             {ROLES[roleIndex]}
           </p>

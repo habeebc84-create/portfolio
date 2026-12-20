@@ -558,6 +558,8 @@ footer .actions a {
     height: 65px;
   }
   .menu {
+    order: 3;
+    min-height: 44px;
     display: block;
     font-size: 13px;
   }
@@ -574,6 +576,8 @@ footer .actions a {
     display: none;
   }
   .links.open {
+    max-height: calc(100dvh - 65px);
+    overflow-y: auto;
     display: grid;
     position: absolute;
     top: 100%;
@@ -767,4 +771,17 @@ footer .actions a {
   .card {
     transform: none;
   }
+}
+.manual {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.manual input {
+  width: min(100%, 360px);
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel);
+  font: inherit;
 }

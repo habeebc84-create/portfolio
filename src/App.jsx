@@ -289,7 +289,7 @@ const certificates = [
     source: "Unstop",
   },
   {
-    name: "3SVK SEASON: 2 - Evaluation Round of “National Cloud",
+    name: "3SVK Season 2 — Evaluation Round",
     type: "Certificate of Participation",
     date: "Aug 2026",
     source: "Unstop",
@@ -408,6 +408,7 @@ function Work() {
           <article key={p.name}>
             <button
               className="card"
+              aria-haspopup="dialog"
               onClick={() => select(p)}
               onPointerMove={tiltCover}
               onPointerLeave={(e) =>
@@ -592,14 +593,20 @@ function Profile() {
   );
 }
 function Contact() {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState("");
+  const timer = useRef();
+  const address = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      clearTimeout(timer.current);
+      setStatus("Copied!");
+      timer.current = setTimeout(() => setStatus(""), 2200);
     } catch {
-      window.location.href = "mailto:" + email;
+      clearTimeout(timer.current);
+      setStatus("Select and copy the email address below.");
+      requestAnimationFrame(() => address.current?.select());
     }
   }
   return (
@@ -614,9 +621,20 @@ function Contact() {
             {email} <Arrow />
           </a>
           <button className="secondary" onClick={copy} aria-live="polite">
-            {copied ? "Copied!" : "Copy email"}
+            {status === "Copied!" ? status : "Copy email"}
           </button>
         </div>
+        {status && status !== "Copied!" && (
+          <label className="manual" role="status">
+            {status}
+            <input
+              ref={address}
+              readOnly
+              value={email}
+              onFocus={(e) => e.target.select()}
+            />
+          </label>
+        )}
         <div className="social">
           {Object.entries(socials).map(([name, url]) => (
             <a key={name} href={url}>
@@ -632,6 +650,23 @@ function Contact() {
 }
 export default function App() {
   const [open, setOpen] = useState(false);
+  const nav = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const desktop = matchMedia("(min-width: 761px)");
+    const close = () => setOpen(false);
+    const outside = (e) => {
+      if (!nav.current?.contains(e.target)) close();
+    };
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
   useEffect(() => {
     const id = location.hash.slice(1);
     document.fonts.ready.then(() => {
@@ -643,13 +678,15 @@ export default function App() {
     <>
       <header
         onKeyDown={(e) => {
-          if (e.key === "Escape") {
+          if (open && e.key === "Escape") {
             setOpen(false);
             e.currentTarget.querySelector("button").focus();
           }
         }}
       >
         <nav
+          ref={nav}
+          aria-label="Main"
           className="wrap"
           onClick={(e) => {
             if (e.target.closest("a")) setOpen(false);
@@ -659,7 +696,15 @@ export default function App() {
             <Mark />
             Habeeb
           </a>
-          <div className={"links " + (open ? "open" : "")}>
+          <button
+            className="menu"
+            aria-controls="section-links"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+          <div id="section-links" className={"links " + (open ? "open" : "")}>
             {Object.entries(sections).map(([id, name]) => (
               <a href={"#" + id} key={id}>
                 {name}
@@ -669,13 +714,6 @@ export default function App() {
           <a className="secondary" href="#contact">
             Let’s talk <Arrow />
           </a>
-          <button
-            className="menu"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? "Close" : "Menu"}
-          </button>
         </nav>
       </header>
       <main>

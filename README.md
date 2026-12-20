@@ -1,10 +1,8 @@
 # C. Habeeb — AI & ML Developer Portfolio
 
-React and Vite portfolio with Manrope and Instrument Serif hosted locally.
+React and Vite portfolio using Manrope and Space Grotesk. A projected star field responds to pointer movement and pauses off screen. Reduced motion starts paused.
 
-The interactive Three.js sculpture loads separately. Drag to rotate or pause the animation. Reduced motion starts paused. Browsers without WebGL 2 display a static rendering.
-
-Project filters separate source repositories and concepts. Open a project summary for details and links.
+Filter the project gallery and open project details for source and demo links. Skills are grouped by category, with a separate certificate archive.
 
 ## Run locally
 ```bash

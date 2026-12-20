@@ -1,6 +1,6 @@
 import { useReveals, tiltCover } from "./motion";
-import Knot from "./Knot";
-import { useEffect, useState } from "react";
+import Galaxy from "./Galaxy";
+import { useRef, useEffect, useState } from "react";
 
 const GITHUB = "https://github.com/habeebc84-create";
 
@@ -334,72 +334,317 @@ const Arrow = ({ down = false }) => (
   </svg>
 );
 
-function Project({ p, index }) {
+const email = "habeeb.c84@gmail.com";
+const artwork = ["Yatra", "HSN", "</>", "Swagath", "☀", "◈", "◉", "Aa", "⇄"];
+function Mark() {
   return (
-    <article className={index < 2 ? "feature" : ""}>
-      {index < 2 && (
-        <a
-          className="cover"
-          onPointerMove={tiltCover}
-          onPointerLeave={(e) => e.currentTarget.style.removeProperty("--tilt")}
-          href={p.repo}
-          aria-label={"Open " + p.name + " on GitHub"}
-        >
-          <img src={index ? "./steel.svg" : "./travel.svg"} alt="" />
-          <span>
-            {index ? "HSN" : "Yatra"}
-            <small>{index ? "CEMENT & STEEL" : "KARNATAKA · AI"}</small>
-          </span>
-          <i>
-            <Arrow />
-          </i>
-        </a>
-      )}
-      <details>
-        <summary>
-          <div>
-            <small>
-              {p.status} &nbsp; / &nbsp; {p.tag}
-            </small>
-            <h3>{p.name}</h3>
-          </div>
-        </summary>
-        <p>{p.desc}</p>
-        <p className="tech">{p.tech.join(" · ")}</p>
-        <div className="actions">
-          {p.repo && (
-            <a href={p.repo}>
-              View source <Arrow />
-            </a>
-          )}
-          {p.demo && (
-            <a href={p.demo}>
-              Live demo <Arrow />
-            </a>
-          )}
-        </div>
-      </details>
-    </article>
+    <svg width="34" height="34" viewBox="-18 -18 36 36" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => (
+        <path
+          key={i}
+          d="M0 -2 4 -16"
+          stroke="currentColor"
+          strokeWidth="3.6"
+          transform={"rotate(" + i * 30 + ")"}
+        />
+      ))}
+    </svg>
   );
 }
-
-export default function App() {
-  const [menu, setMenu] = useState(false);
+function Cover({ p }) {
+  const i = projects.indexOf(p);
+  return (
+    <div className={"art art" + i} aria-hidden="true">
+      {i < 2 ? (
+        <img alt="" src={i === 0 ? "./travel.svg" : "./steel.svg"} />
+      ) : (
+        <div className="pattern">
+          {Array.from({ length: 20 }, (_, n) => (
+            <i key={n} style={{ "--n": n }} />
+          ))}
+        </div>
+      )}
+      <strong>{artwork[i]}</strong>
+    </div>
+  );
+}
+function Work() {
   const [filter, setFilter] = useState("All");
+  const [selected, select] = useState(null);
+  const dialog = useRef(null);
   useReveals(filter);
   useEffect(() => {
-    const jump = () =>
-      document
-        .getElementById(location.hash.slice(1))
-        ?.scrollIntoView({ behavior: "instant" });
-    document.fonts.ready.then(jump);
+    if (selected) dialog.current.showModal();
+  }, [selected]);
+  const choices = ["All", "Source available", "Concepts"];
+  const visible = projects.filter(
+    (p) =>
+      filter === "All" ||
+      (filter === "Concepts" ? p.status === "Concept" : p.repo),
+  );
+  return (
+    <section id="projects" className="wrap">
+      <div className="heading">
+        <div>
+          <small>01 / Portfolio</small>
+          <h2>
+            Selected work<span>.</span>
+          </h2>
+        </div>
+        <div className="filters">
+          {choices.map((f) => (
+            <button
+              key={f}
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid">
+        {visible.map((p) => (
+          <article key={p.name}>
+            <button
+              className="card"
+              onClick={() => select(p)}
+              onPointerMove={tiltCover}
+              onPointerLeave={(e) =>
+                e.currentTarget.style.removeProperty("--tilt")
+              }
+            >
+              <Cover p={p} />
+              <div className="caption">
+                <small>
+                  {p.status} · {p.tag}
+                </small>
+                <h3>{p.name}</h3>
+                <Arrow />
+              </div>
+            </button>
+          </article>
+        ))}
+      </div>
+      <details>
+        <summary>More ideas I’m exploring</summary>
+        {exploring.map((x) => (
+          <p key={x}>{x}</p>
+        ))}
+      </details>
+      <dialog
+        ref={dialog}
+        aria-labelledby="project-title"
+        onClose={() => select(null)}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+      >
+        {selected && (
+          <div>
+            <button
+              className="close"
+              aria-label="Close project"
+              onClick={() => dialog.current.close()}
+            >
+              ×
+            </button>
+            <Cover p={selected} />
+            <div className="info">
+              <small>
+                {selected.status} · {selected.tag}
+              </small>
+              <h3 id="project-title">{selected.name}</h3>
+              <p>{selected.desc}</p>
+              <Tags items={selected.tech} />
+              <div className="actions">
+                {selected.repo && (
+                  <a className="primary" href={selected.repo}>
+                    View source <Arrow />
+                  </a>
+                )}
+                {selected.demo && (
+                  <a href={selected.demo}>
+                    Live demo <Arrow />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
+}
+function Tags({ items }) {
+  return (
+    <div className="tags">
+      {items.map((x) => (
+        <span key={x}>{x}</span>
+      ))}
+    </div>
+  );
+}
+function Profile() {
+  const [group, setGroup] = useState(skillGroups[0]);
+  const [all, setAll] = useState(false);
+  return (
+    <>
+      <section className="wrap split" id="about">
+        <div>
+          <small>02 / About</small>
+          <h2>
+            Behind the code<span>.</span>
+          </h2>
+          <p>
+            I’m Habeeb, a computer science student at Saveetha School of
+            Engineering in Chennai. My B.Tech focuses on artificial intelligence
+            and machine learning.
+          </p>
+          <p>
+            I like working across the whole application. For Karnataka Yatra,
+            that meant turning destination data into daily itineraries,
+            estimating travel costs and building an interface in three
+            languages.
+          </p>
+          <details>
+            <summary>What I bring to a team</summary>
+            <Tags items={strengths} />
+          </details>
+        </div>
+        <div className="stats">
+          {[
+            [projects.length, "Portfolio projects"],
+            [projects.filter((p) => p.repo).length, "Linked repositories"],
+            [certificates.length, "Certificates"],
+            ["2029", "Expected graduation"],
+          ].map(([n, label]) => (
+            <div key={label}>
+              <strong>{n}</strong>
+              {label}
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="wrap split" id="skills">
+        <div>
+          <small>03 / Skills</small>
+          <h2>
+            My toolkit<span>.</span>
+          </h2>
+          <div className="categories">
+            {skillGroups.map((g) => (
+              <button
+                key={g.title}
+                aria-pressed={group === g}
+                onClick={() => setGroup(g)}
+              >
+                {g.title}
+                <Arrow />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="toolbox" aria-live="polite">
+          <Mark />
+          <div key={group.title}>
+            <h3>{group.title}</h3>
+            <Tags items={group.items} />
+          </div>
+        </div>
+      </section>
+      <section className="wrap split" id="achievements">
+        <div>
+          <small>04 / Achievements</small>
+          <h2>
+            Milestones<span>.</span>
+          </h2>
+          <div id="hackathons">
+            <h3>Hackathons</h3>
+            {hackathons.map((h) => (
+              <p key={h}>{h}</p>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3>Certificates</h3>
+          {(all ? certificates : certificates.slice(0, 4)).map((c) => (
+            <div className="record" key={c.name}>
+              <small>
+                {c.source} / {c.date}
+              </small>
+              <h4>{c.name}</h4>
+              <p>{c.type}</p>
+            </div>
+          ))}
+          <button
+            className="secondary"
+            aria-expanded={all}
+            onClick={() => setAll(!all)}
+          >
+            {all
+              ? "Show fewer"
+              : "View all " + certificates.length + " certificates"}
+          </button>
+        </div>
+      </section>
+    </>
+  );
+}
+function Contact() {
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = "mailto:" + email;
+    }
+  }
+  return (
+    <footer id="contact">
+      <div className="wrap">
+        <small>05 / Contact</small>
+        <h2>
+          Let’s build <span>together.</span>
+        </h2>
+        <div className="actions">
+          <a href={"mailto:" + email}>
+            {email} <Arrow />
+          </a>
+          <button className="secondary" onClick={copy} aria-live="polite">
+            {copied ? "Copied!" : "Copy email"}
+          </button>
+        </div>
+        <div className="social">
+          {Object.entries(socials).map(([name, url]) => (
+            <a key={name} href={url}>
+              {name}
+              <Arrow />
+            </a>
+          ))}
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+export default function App() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    document.fonts.ready.then(() => {
+      if (id && location.hash.slice(1) === id)
+        document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    });
   }, []);
   return (
     <>
       <header
         onKeyDown={(e) => {
           if (e.key === "Escape") {
-            setMenu(false);
+            setOpen(false);
             e.currentTarget.querySelector("button").focus();
           }
         }}
@@ -407,175 +652,66 @@ export default function App() {
         <nav
           className="wrap"
           onClick={(e) => {
-            if (e.target.closest("a")) setMenu(false);
+            if (e.target.closest("a")) setOpen(false);
           }}
         >
-          <a href="#home" className="logo" aria-label="C. Habeeb home">
-            CH<b>.</b>
+          <a className="brand" href="#home">
+            <Mark />
+            Habeeb
           </a>
-          <div className={menu ? "links open" : "links"}>
-            {Object.entries(sections).map(([id, label]) => (
-              <a key={id} href={"#" + id}>
-                {label}
+          <div className={"links " + (open ? "open" : "")}>
+            {Object.entries(sections).map(([id, name]) => (
+              <a href={"#" + id} key={id}>
+                {name}
               </a>
             ))}
           </div>
-          <a href="#contact" className="talk">
-            Let's talk <Arrow />
+          <a className="secondary" href="#contact">
+            Let’s talk <Arrow />
           </a>
           <button
             className="menu"
-            aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
           >
-            {menu ? "Close" : "Menu"}
+            {open ? "Close" : "Menu"}
           </button>
         </nav>
       </header>
-      <main className="wrap">
+      <main>
         <section id="home">
-          <div className="intro">
+          <Galaxy />
+          <div className="wrap intro">
             <small>
-              <i className="dot" />
-              Available for internships
+              <i />
+              Open to internships
             </small>
-            <h1 aria-label="C. Habeeb">
-              {"C. Habeeb".split("").map((letter, i) => (
-                <span aria-hidden="true" key={i} style={{ "--index": i }}>
-                  {letter === " " ? "\u00a0" : letter}
-                </span>
-              ))}
+            <h1>
+              C. Habeeb<span>.</span>
             </h1>
-            <em>AI &amp; ML Developer</em>
+            <h2>AI &amp; ML Developer</h2>
             <p>
-              I’m a developer in Chennai building AI travel planners and
-              computer vision tools.
+              I build web applications and machine learning tools, from
+              multilingual trip planners to facial expression recognition.
             </p>
             <div className="actions">
-              <a className="pill" href="#projects">
+              <a className="primary" href="#projects">
                 Explore work <Arrow down />
               </a>
-              <a href={GITHUB}>
+              <a className="secondary" href={GITHUB}>
                 GitHub <Arrow />
               </a>
             </div>
           </div>
-          <Knot />
-        </section>
-        <section id="projects">
-          <div className="heading">
-            <h2>
-              Selected work<b>.</b>
-            </h2>
-            <div className="filters" role="group" aria-label="Filter projects">
-              {["All", "Source available", "Concepts"].map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setFilter(f)}
-                  aria-pressed={filter === f}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="gallery">
-            {projects.map(
-              (p, i) =>
-                (filter === "All" ||
-                  (filter === "Concepts"
-                    ? p.status === "Concept"
-                    : p.repo)) && <Project key={p.name} p={p} index={i} />,
-            )}
-          </div>
-          <details>
-            <summary>Ideas in development</summary>
-            <p>{exploring.join(" · ")}</p>
-          </details>
-        </section>
-        <section id="about" className="split">
-          <h2>
-            About me<b>.</b>
-          </h2>
-          <div>
-            <h3>
-              I’m a computer science student at Saveetha School of Engineering,
-              SIMATS, Chennai.
-            </h3>
-            <p>
-              My B.Tech focuses on artificial intelligence and machine learning.
-              I enjoy turning models into tools people can use, from the first
-              data experiments to the interface and deployment.
-            </p>
-            <small>Expected graduation · 2029</small>
-            <details>
-              <summary>Strengths</summary>
-              <p>{strengths.join(" · ")}</p>
-            </details>
+          <div className="base wrap">
+            <small>Chennai, India &nbsp; / &nbsp; IST</small>
+            <a href="#projects">Scroll to explore ↓</a>
           </div>
         </section>
-        <section id="skills" className="split">
-          <h2>
-            Skills<b>.</b>
-          </h2>
-          <div>
-            {skillGroups.map((g) => (
-              <details key={g.title}>
-                <summary>{g.title}</summary>
-                <p>{g.items.join(" · ")}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-        <section id="achievements" className="split">
-          <h2>
-            Achievements<b>.</b>
-          </h2>
-          <div>
-            <h3>Shipped products</h3>
-            <p>
-              Karnataka Yatra AI covers 34 destinations in three languages. I
-              also built a client storefront for HSN Cement &amp; Steel and a
-              12-page product site for CodeSentinel AI.
-            </p>
-            <div id="hackathons">
-              <h3>Hackathons</h3>
-              <p>{hackathons.join(" · ")}</p>
-            </div>
-            <h3>Certificates ({certificates.length})</h3>
-            {certificates.map((c) => (
-              <details key={c.name}>
-                <summary>{c.name}</summary>
-                <p>
-                  {c.type} · {c.source} · {c.date}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Work />
+        <Profile />
       </main>
-      <footer id="contact">
-        <div className="wrap">
-          <small>
-            <i className="dot" />
-            Available for internships
-          </small>
-          <h2>
-            Let’s <em>talk.</em>
-          </h2>
-          <a className="email" href="mailto:habeeb.c84@gmail.com">
-            habeeb.c84@gmail.com <Arrow />
-          </a>
-          <div className="actions">
-            {Object.entries(socials).map(([label, url]) => (
-              <a key={label} href={url}>
-                {label} <Arrow />
-              </a>
-            ))}
-            <a href="#home">Back to top ↑</a>
-          </div>
-        </div>
-      </footer>
+      <Contact />
     </>
   );
 }

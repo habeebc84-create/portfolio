@@ -1,112 +1,168 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from "react";
 
-const { sin, cos, PI } = Math
-// Trace a trefoil and build a circular cross-section normal to each tangent.
-function curve(t) {
-  const r = 1 + 0.41 * cos(3 * t)
-  return [r * cos(2 * t), r * sin(2 * t), 0.55 * sin(3 * t)]
+// Studio strip lights reflected in the surface, in view space.
+const vertexShader = `
+varying vec3 n;
+varying vec3 p;
+void main(){
+  n = normalMatrix * normal;
+  p = (modelViewMatrix * vec4(position,1.)).xyz;
+  gl_Position = projectionMatrix * vec4(p,1.);
+}`;
+const fragmentShader = `
+varying vec3 n;
+varying vec3 p;
+float band(float t,float w,float blur){
+  return 1.-smoothstep(w,w+blur,abs(t));
 }
-
-function makeTube() {
-  return Array.from({ length: 270 }, (_, i) => {
-    const t = i * 2 * PI / 270
-    const center = curve(t)
-    const tangent = curve(t + 0.001).map((v, k) => v - center[k])
-    const [x, y, z] = tangent.map(v => v / Math.hypot(...tangent))
-    const h = Math.hypot(x, y)
-    const normal = [-y / h, x / h, 0]
-    const binormal = [-z * x / h, -z * y / h, h]
-    const rim = Array.from({ length: 36 }, (_, j) => {
-      const a = j * PI / 18
-      return center.map((v, k) => v + 0.31 * (normal[k] * cos(a) + binormal[k] * sin(a)))
-    })
-    return { center, rim, hue: 224 + 44 * sin(2 * t + 0.5), i }
-  })
-}
+void main(){
+  vec3 N=normalize(n);
+  vec3 v=normalize(-p);
+  vec3 r=reflect(-v,N);
+  float t=r.y+.32*r.x-.15*r.z;
+  float sky=smoothstep(-.08,.36,t);
+  vec3 c=mix(vec3(.065,.07,.08),vec3(.87,.89,.93),sky);
+  c+=vec3(.71,.70,.67)*smoothstep(.02,.68,-t);
+  c+=.4*band(t-.42,.06,.19);
+  c*=1.-.94*band(t+.44,.08,.24);
+  c+=.64*band(t+.66,.018,.12);
+  c*=1.-.85*band(r.x+.55*r.z-.5,.06,.28);
+  c+=.85*band(r.x+.55*r.z-.33,.018,.057);
+  c+=.68*band(t+.13,.012,.034);
+  c*=1.-.66*band(r.x-.35*r.z+.68,.02,.22);
+  c+=.7*band(r.x-.35*r.z+.78,.015,.09);
+  c=mix(c,vec3(1.,.26,.05),.83*band(t+.23,.025,.065)*smoothstep(-.3,.65,r.x));
+  c*=.64+.36*smoothstep(-1.,.9,p.z+6.);
+  c+=.18*pow(1.-max(dot(N,v),0.),4.);
+  gl_FragColor=vec4(c,1.);
+}`;
 
 export default function Knot() {
-  const canvas = useRef(null)
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const rotation = useRef({ x: -0.33, y: 0.22 })
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [ready, setReady] = useState(false);
+  const motion = useRef(playing);
   useEffect(() => {
-    const el = canvas.current
-    const ctx = el.getContext('2d')
-    if (!ctx) return
-    const tube = makeTube()
-    let frame, previous = 0, drag
-    const angles = rotation.current
-    function draw() {
-      const size = el.width
-      ctx.setTransform(size / 4, 0, 0, size / 4, size / 2, size / 2)
-      ctx.clearRect(-2, -2, 4, 4)
-      ctx.rotate(-0.41)
-      const cx = cos(angles.x), sx = sin(angles.x), cy = cos(angles.y), sy = sin(angles.y)
-      function rotate([x, y, z]) {
-        const depth = z * cy - x * sy
-        return [x * cy + z * sy, y * cx - depth * sx, y * sx + depth * cx]
+    motion.current = playing;
+  }, [playing]);
+  useEffect(() => {
+    const canvas = ref.current;
+    let disposed = false,
+      cleanup;
+    async function mount() {
+      const THREE = await import("./studio");
+      if (
+        disposed ||
+        !canvas.getContext("webgl2", { alpha: true, antialias: true })
+      )
+        return;
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+      });
+      const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 20);
+      camera.position.z = 6;
+      const scene = new THREE.Scene();
+      const mesh = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(1, 0.42, 320, 64, 2, 3),
+        new THREE.ShaderMaterial({ vertexShader, fragmentShader }),
+      );
+      scene.add(mesh);
+      mesh.rotation.set(0.34, -0.24, 0.57, "YXZ");
+      let last = 0,
+        drag,
+        visible = false;
+      const render = () => renderer.render(scene, camera);
+      function tick(now) {
+        if (!visible || !motion.current || drag) return;
+        if (now - last < 32) return;
+        mesh.rotation.z += Math.min(now - last, 50) * 0.00012;
+        last = now;
+        render();
       }
-      // Paint distant slices first so near loops occlude the far side.
-      for (const ring of tube) ring.depth = rotate(ring.center)[2]
-      tube.sort((a, b) => a.depth - b.depth)
-      for (const { rim, hue, depth, i } of tube) {
-        ctx.beginPath()
-        for (const point of rim) {
-          const [x, y, z] = rotate(point)
-          const scale = 7 / (7 - z)
-          ctx.lineTo(x * scale, y * scale)
-        }
-        ctx.closePath()
-        ctx.fillStyle = 'rgba(6,12,31,.16)'
-        ctx.fill()
-        ctx.strokeStyle = `hsl(${hue} 100% ${60 + depth * 14}% / ${0.72 + depth * 0.15})`
-        ctx.lineWidth = i % 9 === 0 ? 0.012 : 0.006
-        ctx.stroke()
-      }
+      const resize = new ResizeObserver(() => {
+        const s = Math.min(1200, canvas.clientWidth * devicePixelRatio);
+        renderer.setSize(s, s, false);
+        render();
+        setReady(true);
+      });
+      resize.observe(canvas);
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+      });
+      observer.observe(canvas);
+      renderer.setAnimationLoop(tick);
+      canvas.onpointerdown = (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        drag = e;
+      };
+      canvas.onlostpointercapture = () => {
+        drag = null;
+      };
+      canvas.onpointermove = (e) => {
+        if (!drag || drag.pointerId !== e.pointerId) return;
+        mesh.rotation.y += (e.clientX - drag.clientX) * 0.009;
+        mesh.rotation.x += (e.clientY - drag.clientY) * 0.009;
+        drag = e;
+        render();
+      };
+      cleanup = () => {
+        resize.disconnect();
+        observer.disconnect();
+        renderer.setAnimationLoop(null);
+        mesh.geometry.dispose();
+        mesh.material.dispose();
+        renderer.dispose();
+        canvas.onpointerdown =
+          canvas.onpointermove =
+          canvas.onlostpointercapture =
+            null;
+      };
     }
-    function tick(now) {
-      if (now - previous >= 32 && !drag) {
-        angles.y += Math.min(now - previous, 60) * 0.00023
-        previous = now
-        draw()
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    const visibility = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame)
-      if (entry.isIntersecting && !paused) frame = requestAnimationFrame(tick)
-    })
-    visibility.observe(el)
-    const resize = new ResizeObserver(() => {
-      el.width = el.height = Math.min(1100, el.clientWidth * devicePixelRatio)
-      draw()
-    })
-    resize.observe(el)
-    el.onpointerdown = e => {
-      el.setPointerCapture(e.pointerId)
-      drag = e
-    }
-    el.onpointermove = e => {
-      if (!drag || drag.pointerId !== e.pointerId) return
-      angles.y += (e.clientX - drag.clientX) * 0.01
-      angles.x += (e.clientY - drag.clientY) * 0.01
-      drag = e
-      draw()
-    }
-    el.onlostpointercapture = () => { drag = null }
+    mount().catch(() => setReady(false));
     return () => {
-      visibility.disconnect()
-      resize.disconnect()
-      cancelAnimationFrame(frame)
-      el.onpointerdown = el.onpointermove = el.onlostpointercapture = null
-    }
-  }, [paused])
+      disposed = true;
+      cleanup?.();
+    };
+  }, []);
   return (
-    <figure className="knot">
-      <canvas ref={canvas} aria-label="A three-dimensional trefoil knot drawn with cyan and violet rings" />
-      <figcaption>
-        <span>Drag to rotate</span>
-        <button onClick={() => setPaused(!paused)}>{paused ? '▶ Play' : 'Ⅱ Pause'}</button>
-      </figcaption>
+    <figure>
+      <canvas
+        style={
+          ready
+            ? undefined
+            : {
+                background: "url(./chrome.webp) center/contain no-repeat",
+                cursor: "auto",
+              }
+        }
+        ref={ref}
+        aria-label="Polished chrome trefoil sculpture"
+      />
+      {ready && (
+        <figcaption>
+          <button
+            aria-label={playing ? "Pause rotation" : "Play rotation"}
+            onClick={() => setPlaying(!playing)}
+          >
+            {playing ? (
+              <svg width="12" height="12" viewBox="0 0 12 12">
+                <path
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  d="M4 1v10M8 1v10"
+                />
+              </svg>
+            ) : (
+              "▶"
+            )}
+          </button>{" "}
+          Drag to rotate
+        </figcaption>
+      )}
     </figure>
-  )
+  );
 }

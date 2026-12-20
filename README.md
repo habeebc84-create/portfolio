@@ -1,15 +1,10 @@
 # C. Habeeb — AI & ML Developer Portfolio
 
-React and Vite portfolio using Tailwind CSS, GSAP, ScrollTrigger and Lenis.
+React and Vite portfolio with Manrope and Instrument Serif hosted locally.
 
-## Design system (from the UI/UX Pro Max approach)
-- Product type: personal portfolio / personal brand
-- Style: Minimalism, dark mode, subtle glassmorphism, restrained gradients
-- Background: #070b14 · Text: #e6edf7 · Accent: cyan #22d3ee + violet #a78bfa (used sparingly)
-- Typography: Space Grotesk for headings, Inter for body
-- The hero renders a rotating 3D trefoil with Canvas. Drag to rotate or pause the animation. Reduced motion starts paused.
-- Project filters show all work, projects with source links or concepts. Section links support browser history.
-- Responsive: mobile-first, 375px / 768px / 1024px / 1440px
+The interactive Three.js sculpture loads separately. Drag to rotate or pause the animation. Reduced motion starts paused. Browsers without WebGL 2 display a static rendering.
+
+Project filters separate source repositories and concepts. Open a project summary for details and links.
 
 ## Run locally
 ```bash

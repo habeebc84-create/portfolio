@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+<defs>
+ <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#ff8e50"/><stop offset="1" stop-color="#c32b08"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#17171b"/><stop offset="1" stop-color="#686361"/></linearGradient>
+ <pattern id="ribs" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="#111" d="M0 0h10v14H0z"/></pattern>
+ <filter id="grain"><feTurbulence baseFrequency=".5" numOctaves="3"/></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h900v600H0z"/>
+<g transform="translate(-65 172) skewY(-25)">
+<path fill="url(#metal)" d="M0 0h335v740H0z"/>
+<path fill="url(#ribs)" d="M0 0h335v740H0z"/>
+<path fill="#161618" d="M335 0l210 214v600H335Z"/>
+</g>
+<g transform="translate(667 135) skewY(32)">
+<path fill="url(#metal)" d="M0 0h335v740H0z"/>
+<path fill="url(#ribs)" d="M0 0h335v740H0z"/>
+<path fill="#111114" d="M0 0l-470 453v600H0Z"/>
+</g>
+<path fill="#222226" d="M0 379 210 482 632 405 900 521v79H0Z"/>
+<path fill="url(#ribs)" d="M210 482 632 405v195H210Z"/>
+<path filter="url(#grain)" opacity=".18" d="M0 0h900v600H0z"/>
+</svg>

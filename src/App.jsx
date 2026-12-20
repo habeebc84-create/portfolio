@@ -1,3 +1,5 @@
+import Certificates from "./Certificates";
+import unstop from "./unstop.json";
 import { useReveals, tiltCover } from "./motion";
 import Passage from "./Passage";
 import Galaxy from "./Galaxy";
@@ -224,85 +226,21 @@ const hackathons = [
   "OOSC 4.0 Hackathon",
 ];
 
-// Certificates issued, by name — 13 listed.
-const certificates = [
-  {
-    name: "ProduScope 2026: The Product Case Study Competition",
-    type: "Certificate of Participation",
-    date: "Oct 2026",
-    source: "Unstop",
-  },
-  {
-    name: "CODEFUSION 2k26",
-    type: "Certificate of Participation",
-    date: "Oct 2026",
-    source: "Unstop",
-  },
-  {
-    name: "Round 1 - Assessment of TVS Credit E.P.I.C 8.0 — IT Challenge",
-    type: "Certificate of Participation",
-    date: "Oct 2026",
-    source: "Unstop",
-  },
+const courses = [
   {
     name: "Introduction to Generative AI",
-    type: "Course certificate",
     date: "Oct 2026",
     source: "Google",
   },
   {
-    name: "IdeaForge of Buildathon 2026",
-    type: "Certificate of Participation",
-    date: "Aug 2026",
-    source: "Unstop",
-  },
-  {
-    name: "Sangyan Hackathon",
-    type: "Certificate of Excellence in Submission through Unstop",
-    date: "Oct 2026",
-    source: "Unstop",
-  },
-  {
-    name: "NeuraMorphix HackForge 2026",
-    type: "Certificate of Participation",
-    date: "Oct 2026",
-    source: "Unstop",
-  },
-  {
-    name: "Omnikon National Hackathon 2026",
-    type: "Certificate of Participation",
-    date: "Sep 2026",
-    source: "Unstop",
-  },
-  {
     name: "AI Foundations",
-    type: "Course certificate",
     date: "Aug 2026",
     source: "OpenAI",
   },
   {
     name: "Claude Academy: Introduction to Claude Cowork",
-    type: "Course certificate",
     date: "Aug 2026",
     source: "Anthropic",
-  },
-  {
-    name: "OOSC 4.0 Hackathon of Opportunity Open Source Conference (OOSC) - 4.0",
-    type: "Certificate of Participation",
-    date: "Aug 2026",
-    source: "Unstop",
-  },
-  {
-    name: "HackDevengers 1.0 of HackDevengers",
-    type: "Certificate of Participation",
-    date: "Aug 2026",
-    source: "Unstop",
-  },
-  {
-    name: "3SVK Season 2 — Evaluation Round",
-    type: "Certificate of Participation",
-    date: "Aug 2026",
-    source: "Unstop",
   },
 ];
 
@@ -327,7 +265,7 @@ const sections = {
   projects: "Work",
   about: "About",
   skills: "Skills",
-  achievements: "Achievements",
+  certificates: "Certificates",
 };
 const Arrow = ({ down = false }) => (
   <svg
@@ -586,7 +524,6 @@ function Tags({ items }) {
 }
 function Profile() {
   const [group, setGroup] = useState(skillGroups[0]);
-  const [all, setAll] = useState(false);
   return (
     <>
       <section className="wrap split" id="about">
@@ -615,7 +552,7 @@ function Profile() {
           {[
             [projects.length, "Portfolio projects"],
             [projects.filter((p) => p.repo).length, "Linked repositories"],
-            [certificates.length, "Certificates"],
+            [unstop.length + courses.length, "Certificates"],
             ["2029", "Expected graduation"],
           ].map(([n, label]) => (
             <div key={label}>
@@ -652,39 +589,26 @@ function Profile() {
           </div>
         </div>
       </section>
-      <section className="wrap split" id="achievements">
-        <div>
-          <small>04 / Achievements</small>
-          <h2>
-            Milestones<span>.</span>
-          </h2>
+      <section className="wrap" id="achievements">
+        <Certificates records={unstop} profile={socials.Unstop} />
+        <div className="split credentials-extra">
+          <div>
+            <h3>Other course certificates</h3>
+            {courses.map((c) => (
+              <div className="record" key={c.name}>
+                <small>
+                  {c.source} / {c.date}
+                </small>
+                <h4>{c.name}</h4>
+              </div>
+            ))}
+          </div>
           <div id="hackathons">
             <h3>Hackathons</h3>
             {hackathons.map((h) => (
               <p key={h}>{h}</p>
             ))}
           </div>
-        </div>
-        <div>
-          <h3>Certificates</h3>
-          {(all ? certificates : certificates.slice(0, 4)).map((c) => (
-            <div className="record" key={c.name}>
-              <small>
-                {c.source} / {c.date}
-              </small>
-              <h4>{c.name}</h4>
-              <p>{c.type}</p>
-            </div>
-          ))}
-          <button
-            className="secondary"
-            aria-expanded={all}
-            onClick={() => setAll(!all)}
-          >
-            {all
-              ? "Show fewer"
-              : "View all " + certificates.length + " certificates"}
-          </button>
         </div>
       </section>
     </>

@@ -2,7 +2,7 @@
 
 React and Vite portfolio using Manrope and Space Grotesk. A projected star field responds to pointer movement and pauses off screen. Reduced motion starts paused.
 
-Filter the project gallery and open project details for source and demo links. Skills are grouped by category, with a separate certificate archive.
+Filter the project gallery and open project details for source and demo links. Skills are grouped by category. The [certificate gallery](https://portfolio-ochre-nu-22.vercel.app/#certificates) shows public certificates from [Habeeb’s Unstop profile](https://unstop.com/u/habeec96039).
 
 ## Run locally
 ```bash
@@ -15,24 +15,23 @@ npm run dev
 npm run build
 ```
 
-## Check the entrance
-Run `npx playwright install chromium` once and `npm test` to check click, keyboard, touch, reduced motion and shared links against the production build. Set `CHROMIUM_PATH` to use an existing Chromium executable. Set `PORTFOLIO_URL` to test a deployed site.
+## Browser tests
+Run `npx playwright install chromium` once and `npm test` to check click, keyboard, touch, reduced motion, shared links and certificate previews against the production build. Set `CHROMIUM_PATH` to use an existing Chromium executable. Set `PORTFOLIO_URL` to test a deployed site.
 
 ## Deploy
 Import this repo on Vercel with the Vite preset, or publish with GitHub Pages from the `dist` output after `npm run build`.
 
-## Finished on 2026-10-27 — fetched from Habeeb's real GitHub repos
+## Portfolio sources
 - [x] LinkedIn URL: https://www.linkedin.com/in/habeeb-c-727a34385/
 - [x] Profile links: GitHub (habeebc84-create), portfolio repo, tripplanner repo, Unstop (habeec96039), Instagram (@c_habeeb_12), LinkedIn
 - [x] Professional email: habeeb.c84@gmail.com
-- [x] Project source links, fetched and verified 2026-10-27: Karnataka Yatra AI → tripplanner, HSN Cement & Steel → 2027, CodeSentinel AI → ai-powerd-check (live: https://ai-powerd-check.vercel.app), ReturnRoute → return-route, Swagath → swagath
-- [x] 13 certificates listed by exact title, issuer and month (supplied by Habeeb 2026-10-26)
-- [ ] Still open, not invented: the 14th certificate, which event is the 1 hackathon win, resume PDF, CGPA, certificate verification URLs
+- [x] Project source links, fetched and verified on 2026-10-27 — Karnataka Yatra AI → tripplanner, HSN Cement & Steel → 2027, CodeSentinel AI → ai-powerd-check (live: https://ai-powerd-check.vercel.app), ReturnRoute → return-route, Swagath → swagath
 
-## Honesty notes built into the site
-- Project status is labelled, not inflated: proposed concepts are marked Concept.
-- Hackathon entries are participation only, with no win claimed.
-- No LinkedIn, email, CGPA or certificate verification link is shown unless it is verified.
+## Certificates
+
+The gallery lists 30 Unstop records. Each entry in `src/unstop.json` uses the issuer's certificate ID for the public preview link and its matching screenshot in `public/certificates/`. Multiple rounds of one event can have distinct certificates. The Sangyan entry follows the participation wording on the team certificate itself.
+
+The three separately listed courses in `src/App.jsx` have no public certificate links yet. The displayed total combines both lists.
 
 ## Photography
 

@@ -1,6 +1,11 @@
 import Certificates from "./Certificates";
 import unstop from "./unstop.json";
-import { useReveals, tiltCover } from "./motion";
+import {
+  useReveals,
+  tiltCover,
+  resetTilt,
+  useSectionIndicator,
+} from "./motion";
 import Passage from "./Passage";
 import Galaxy from "./Galaxy";
 import { useRef, useEffect, useState } from "react";
@@ -408,7 +413,7 @@ function Work() {
   const [filter, setFilter] = useState("All");
   const [selected, select] = useState(null);
   const dialog = useRef(null);
-  useReveals(filter);
+  useReveals("#projects article", filter);
   useEffect(() => {
     if (selected) dialog.current.showModal();
   }, [selected]);
@@ -447,9 +452,9 @@ function Work() {
               aria-haspopup="dialog"
               onClick={() => select(p)}
               onPointerMove={tiltCover}
-              onPointerLeave={(e) =>
-                e.currentTarget.style.removeProperty("--tilt")
-              }
+              onPointerLeave={resetTilt}
+              onPointerCancel={resetTilt}
+              onBlur={resetTilt}
             >
               <Cover p={p} />
               <div className="caption">
@@ -673,6 +678,10 @@ function Contact() {
 export default function App() {
   const [open, setOpen] = useState(false);
   const nav = useRef(null);
+  useSectionIndicator(nav);
+  useReveals(
+    ".intro > *, .heading, .split > :not(.stats), .stats > div, footer .wrap",
+  );
   useEffect(() => {
     if (!open) return;
     const desktop = matchMedia("(min-width: 761px)");
@@ -680,21 +689,52 @@ export default function App() {
     const outside = (e) => {
       if (!nav.current?.contains(e.target)) close();
     };
+    window.addEventListener("scroll", close, { passive: true });
     desktop.addEventListener("change", close);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     return () => {
+      window.removeEventListener("scroll", close);
       desktop.removeEventListener("change", close);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
     };
   }, [open]);
   useEffect(() => {
+    // Reserve space only where a visible scrollbar would shift the layout
+    // when a dialog locks the document.
+    const root = document.documentElement;
+    if (root.clientWidth < window.innerWidth)
+      root.style.scrollbarGutter = "stable";
+
+    // Back/Forward can change the section while a native dialog has the
+    // rest of the page inert. Release it before the browser restores scroll.
+    const closeOverlays = () => {
+      setOpen(false);
+      document.querySelector("dialog[open]")?.close();
+    };
+    window.addEventListener("popstate", closeOverlays);
+    window.addEventListener("hashchange", closeOverlays);
+
     const id = location.hash.slice(1);
-    document.fonts.ready.then(() => {
-      if (id && location.hash.slice(1) === id)
-        document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-    });
+    const target = document.getElementById(id);
+    const initialY = window.scrollY;
+    let cancelled = false;
+    if (target)
+      document.fonts.ready.then(() => {
+        if (
+          !cancelled &&
+          location.hash.slice(1) === id &&
+          window.scrollY === initialY
+        )
+          target.scrollIntoView({ behavior: "instant" });
+      });
+    return () => {
+      cancelled = true;
+      root.style.removeProperty("scrollbar-gutter");
+      window.removeEventListener("popstate", closeOverlays);
+      window.removeEventListener("hashchange", closeOverlays);
+    };
   }, []);
   return (
     <>

@@ -229,3 +229,15 @@
   aspect-ratio: 1.46;
   width: 100%;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .cert-viewer img,
+  .cert-detail {
+    animation: preview-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  @keyframes preview-in {
+    from {
+      opacity: 0.45;
+      translate: 0 6px;
+    }
+  }
+}

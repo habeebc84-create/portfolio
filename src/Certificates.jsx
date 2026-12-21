@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useReveals } from "./motion";
 import "./certificates.css";
 
 const perPage = 6;
@@ -35,6 +36,7 @@ function ExternalLink({ href, children }) {
 export default function Certificates({ records, profile }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
+  useReveals(".certificate", `${page}:${query}`);
   const [selected, setSelected] = useState(null);
   const [missing, setMissing] = useState(new Set());
   function markMissing(id) {
@@ -222,7 +224,7 @@ export default function Certificates({ records, profile }) {
                   alt={"Certificate of " + active.type + " for " + active.title}
                 />
               )}
-              <div className="cert-detail">
+              <div key={"detail-" + active.id} className="cert-detail">
                 <h3 id="cert-title">{active.title}</h3>
                 <p>
                   {active.issuer} · {dateOf(active)}

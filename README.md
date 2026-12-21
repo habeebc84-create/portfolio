@@ -1,6 +1,6 @@
 # C. Habeeb — AI & ML Developer Portfolio
 
-React and Vite portfolio using Manrope and Space Grotesk. A projected star field responds to pointer movement and pauses off screen. Reduced motion starts paused.
+React and Vite portfolio using Manrope and Space Grotesk. The entrance leads into an interactive galaxy that pauses during scrolling and off screen. Visitors can pause it manually. Reduced motion skips the transition and starts the galaxy paused.
 
 Filter the project gallery and open project details for source and demo links. Skills are grouped by category. The [certificate gallery](https://portfolio-ochre-nu-22.vercel.app/#certificates) shows public certificates from [Habeeb’s Unstop profile](https://unstop.com/u/habeec96039).
 
@@ -16,7 +16,7 @@ npm run build
 ```
 
 ## Browser tests
-Run `npx playwright install chromium` once and `npm test` to check click, keyboard, touch, reduced motion, shared links and certificate previews against the production build. Set `CHROMIUM_PATH` to use an existing Chromium executable. Set `PORTFOLIO_URL` to test a deployed site.
+Run `npx playwright install chromium` once and `npm test` to check click, keyboard, touch, reduced motion, shared links, short screens, menu dismissal, browser history and certificate previews against the production build. Set `CHROMIUM_PATH` to use an existing Chromium executable. Set `PORTFOLIO_URL` to test a deployed site.
 
 ## Deploy
 Import this repo on Vercel with the Vite preset, or publish with GitHub Pages from the `dist` output after `npm run build`.

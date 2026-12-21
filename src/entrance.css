@@ -240,3 +240,26 @@
     transform: scale(1.55) rotate(-13deg);
   }
 }
+@media (min-width: 560px) and (orientation: landscape) and (max-height: 690px) {
+  #home canvas {
+    transform-origin: 77.5% 49%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #welcome {
+      view-timeline: --landing block;
+    }
+    #welcome picture {
+      animation: landscape-scroll linear both;
+      animation-timeline: --landing;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes landscape-scroll {
+      to {
+        translate: 0 16%;
+        opacity: 0.32;
+      }
+    }
+  }
+}

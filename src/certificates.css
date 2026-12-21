@@ -120,6 +120,7 @@
 .cert-pages {
   margin-top: 24px;
 }
+.cert-controls button:disabled,
 .cert-pages button:disabled {
   opacity: 0.42;
   pointer-events: none;
@@ -213,4 +214,18 @@
   .cert-open span {
     transition: none;
   }
+}
+
+.preview-missing {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: #cecbe0;
+  background: #1b1927;
+  border-radius: 10px;
+}
+.certificate .preview-missing {
+  aspect-ratio: 1.46;
+  width: 100%;
 }

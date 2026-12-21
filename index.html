@@ -16,9 +16,32 @@
     <meta name="twitter:title" content="C. Habeeb — AI & ML Developer" />
     <meta name="twitter:description" content="Building intelligent solutions with AI, machine learning and modern web technologies." />
     <title>C. Habeeb — AI &amp; ML Developer</title>
+    <style>
+      .basic-portfolio { max-width: 720px; margin: 8vh auto; padding: 24px; font: 16px/1.6 system-ui, sans-serif; }
+      .basic-portfolio h1 { font-size: 42px; }
+      .basic-portfolio a { display: inline; text-decoration: underline; margin-right: 16px; }
+      .basic-portfolio li { margin-block: 12px; }
+      .basic-portfolio details { margin-top: 24px; }
+      @media (scripting: enabled) {
+        .basic-portfolio { animation: show-basic 0s 1.5s backwards; }
+        @keyframes show-basic { from { visibility: hidden; } }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="basic-portfolio">
+        <h1>C. Habeeb</h1>
+        <p>AI &amp; ML Developer · Chennai, India</p>
+        <a href="./">Reload portfolio</a>
+        <a href="https://github.com/habeebc84-create">GitHub</a>
+        <a href="mailto:habeeb.c84@gmail.com">Email</a>
+        <details>
+          <summary>View Unstop certificates</summary>
+          <ol><!-- public-certificate-links --></ol>
+        </details>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -41,6 +41,9 @@ test("search and paging work on phones", async ({ page }) => {
   await expect(page.locator(".certificate")).toHaveCount(1);
   await page.locator(".certificate").click();
   await expect(page.getByRole("dialog")).toHaveAccessibleName("CSS with AI");
+  for (const name of ["Previous certificate", "Next certificate"]) {
+    await expect(page.getByRole("button", { name })).toBeDisabled();
+  }
   await page.getByRole("button", { name: "Close certificate" }).click();
   await input.fill("unmatched certificate");
   await page.getByRole("button", { name: "Clear search" }).click();
@@ -52,4 +55,41 @@ test("search and paging work on phones", async ({ page }) => {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("certificate links remain usable when the site script fails", async ({
+  page,
+}) => {
+  await page.route("**/*.js", (route) => route.abort());
+  await page.goto("/#certificates");
+  await page.getByText("View Unstop certificates", { exact: true }).click();
+  const links = page.locator(".basic-portfolio ol a");
+  await expect(links).toHaveCount(records.length);
+  expect(await links.evaluateAll((nodes) => nodes.map((a) => a.href))).toEqual(
+    records.map((r) => "https://unstop.com/certificate-preview/" + r.id),
+  );
+});
+
+test("a missing preview offers the original certificate", async ({ page }) => {
+  await page.route("**/certificates/" + records[0].id + ".png", (route) =>
+    route.abort(),
+  );
+  await page.goto("/#certificates");
+  await page.locator(".certificate").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("status")).toContainText("Open the original");
+  await expect(
+    dialog.getByRole("link", { name: "Open on Unstop" }),
+  ).toHaveAttribute(
+    "href",
+    "https://unstop.com/certificate-preview/" + records[0].id,
+  );
+  await expect(
+    dialog.getByRole("link", { name: "View full size" }),
+  ).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Next certificate" }).click();
+  await expect(dialog.getByRole("img")).toHaveAttribute(
+    "src",
+    "./certificates/" + records[1].id + ".png",
+  );
 });

@@ -36,6 +36,10 @@ export default function Certificates({ records, profile }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState(null);
+  const [missing, setMissing] = useState(new Set());
+  function markMissing(id) {
+    setMissing((previous) => new Set(previous).add(id));
+  }
   const results = useRef(null);
   const viewer = useRef(null);
   const terms = query.trim().toLowerCase().split(/\s+/);
@@ -65,6 +69,7 @@ export default function Certificates({ records, profile }) {
     results.current.scrollIntoView({ block: "start" });
   }
   function step(delta) {
+    if (filtered.length < 2) return;
     setSelected((selected + delta + filtered.length) % filtered.length);
   }
   return (
@@ -112,7 +117,17 @@ export default function Certificates({ records, profile }) {
             aria-haspopup="dialog"
             onClick={() => setSelected(start + index)}
           >
-            <img loading="lazy" decoding="async" src={imageOf(record)} alt="" />
+            {missing.has(record.id) ? (
+              <span className="preview-missing">Preview unavailable</span>
+            ) : (
+              <img
+                loading="lazy"
+                decoding="async"
+                src={imageOf(record)}
+                onError={() => markMissing(record.id)}
+                alt=""
+              />
+            )}
             <span className="cert-summary">
               <small>
                 {record.type} · {dateOf(record)}
@@ -169,13 +184,21 @@ export default function Certificates({ records, profile }) {
       >
         <div>
           <div className="cert-controls">
-            <button onClick={() => step(-1)} aria-label="Previous certificate">
+            <button
+              disabled={filtered.length < 2}
+              onClick={() => step(-1)}
+              aria-label="Previous certificate"
+            >
               ←
             </button>
             <span aria-live="polite">
               {selected + 1} of {filtered.length}
             </span>
-            <button onClick={() => step(1)} aria-label="Next certificate">
+            <button
+              disabled={filtered.length < 2}
+              onClick={() => step(1)}
+              aria-label="Next certificate"
+            >
               →
             </button>
             <button
@@ -187,11 +210,18 @@ export default function Certificates({ records, profile }) {
           </div>
           {active && (
             <>
-              <img
-                key={active.id}
-                src={imageOf(active)}
-                alt={"Certificate of " + active.type + " for " + active.title}
-              />
+              {missing.has(active.id) ? (
+                <div className="preview-missing" role="status">
+                  Open the original certificate on Unstop.
+                </div>
+              ) : (
+                <img
+                  key={active.id}
+                  src={imageOf(active)}
+                  onError={() => markMissing(active.id)}
+                  alt={"Certificate of " + active.type + " for " + active.title}
+                />
+              )}
               <div className="cert-detail">
                 <h3 id="cert-title">{active.title}</h3>
                 <p>
@@ -201,9 +231,11 @@ export default function Certificates({ records, profile }) {
                   <ExternalLink href={original(active)}>
                     Open on Unstop
                   </ExternalLink>
-                  <ExternalLink href={imageOf(active)}>
-                    View full size
-                  </ExternalLink>
+                  {!missing.has(active.id) && (
+                    <ExternalLink href={imageOf(active)}>
+                      View full size
+                    </ExternalLink>
+                  )}
                 </div>
               </div>
             </>

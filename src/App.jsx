@@ -686,15 +686,20 @@ export default function App() {
     if (!open) return;
     const desktop = matchMedia("(min-width: 761px)");
     const close = () => setOpen(false);
+    // Scroll events queued before the click can arrive after the menu opens.
+    const openedAt = window.scrollY;
+    const onScroll = () => {
+      if (window.scrollY !== openedAt) close();
+    };
     const outside = (e) => {
       if (!nav.current?.contains(e.target)) close();
     };
-    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     desktop.addEventListener("change", close);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
     return () => {
-      window.removeEventListener("scroll", close);
+      window.removeEventListener("scroll", onScroll);
       desktop.removeEventListener("change", close);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);

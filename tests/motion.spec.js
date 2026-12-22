@@ -8,6 +8,29 @@ test.describe("mobile navigation", () => {
     reducedMotion: "reduce",
   });
 
+  test("a pending scroll event cannot dismiss a newly opened menu", async ({
+    page,
+  }) => {
+    await page.goto("/#home");
+    const menu = page.locator(".menu");
+    await expect(page.locator(".intro .primary")).toBeInViewport();
+    await menu.evaluate(
+      (button) =>
+        new Promise((resolve) => {
+          window.addEventListener(
+            "scroll",
+            () => requestAnimationFrame(() => resolve()),
+            { once: true },
+          );
+          window.scrollBy(0, 30);
+          button.click();
+        }),
+    );
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await page.locator('nav [href="#projects"]').tap();
+    await expect(page.locator("#projects h2")).toBeInViewport();
+  });
+
   test("manual scrolling closes the menu and updates the active section", async ({
     page,
   }) => {

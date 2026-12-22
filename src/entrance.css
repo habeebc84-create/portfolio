@@ -103,12 +103,12 @@
     background: radial-gradient(
       ellipse at center,
       #aba1ff 0%,
-      #6249b8 3%,
-      #251747 14%,
+      #32568d 3%,
+      #112340 14%,
       #0c091c 49%,
       #06060f
     );
-    animation: flight 1.18s linear both;
+    animation: flight 0.94s linear both;
   }
   .passage svg {
     position: absolute;
@@ -127,34 +127,34 @@
   .passage ~ main .intro .actions,
   .passage ~ main .base {
     animation: enter 0.52s cubic-bezier(0.15, 0.77, 0.24, 1) backwards;
-    animation-delay: 0.35s;
+    animation-delay: 0.22s;
   }
   .passage ~ main .intro h2 span {
     animation-name: line-in;
-    animation-delay: 0.39s;
+    animation-delay: 0.26s;
   }
   .passage ~ main .intro h2 span + span {
-    animation-delay: 0.46s;
+    animation-delay: 0.32s;
   }
   .passage ~ main .intro p {
-    animation-delay: 0.52s;
+    animation-delay: 0.36s;
   }
   .passage ~ main .intro .actions,
   .passage ~ main .base {
-    animation-delay: 0.6s;
+    animation-delay: 0.4s;
   }
   #home {
     overflow: clip;
   }
-  #home canvas {
+  #home .sky {
     transform-origin: 77.5% 49%;
   }
-  .passage ~ main canvas {
-    animation: galaxy-in 0.8s cubic-bezier(0.22, 0.85, 0.27, 1) 0.34s backwards;
+  .passage ~ main .sky {
+    animation: galaxy-in 0.63s cubic-bezier(0.22, 0.85, 0.27, 1) 0.27s backwards;
   }
 }
 @media (max-width: 760px) {
-  #home canvas {
+  #home .sky {
     transform-origin: 53% 76%;
   }
 }
@@ -219,7 +219,7 @@
     transform: scale(0.18);
   }
   to {
-    transform: scale(3);
+    transform: scale(1.45);
   }
 }
 @keyframes line-in {
@@ -237,29 +237,11 @@
 @keyframes galaxy-in {
   from {
     opacity: 0.16;
-    transform: scale(1.55) rotate(-13deg);
+    transform: scale(1.16) rotate(-6deg);
   }
 }
 @media (min-width: 560px) and (orientation: landscape) and (max-height: 690px) {
-  #home canvas {
+  #home .sky {
     transform-origin: 77.5% 49%;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    #welcome {
-      view-timeline: --landing block;
-    }
-    #welcome picture {
-      animation: landscape-scroll linear both;
-      animation-timeline: --landing;
-      animation-range: exit 0% exit 100%;
-    }
-    @keyframes landscape-scroll {
-      to {
-        translate: 0 16%;
-        opacity: 0.32;
-      }
-    }
   }
 }

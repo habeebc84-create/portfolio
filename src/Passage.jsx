@@ -12,8 +12,8 @@ function trails(count, length) {
     return `M${(x * distance).toFixed(1)} ${(y * distance).toFixed(1)} l${(x * streak).toFixed(1)} ${(y * streak).toFixed(1)}`;
   }).join(" ");
 }
-const far = trails(320, 0.05);
-const near = trails(150, 0.23);
+const far = trails(135, 0.05);
+const near = trails(72, 0.23);
 
 export default function Passage({ finish }) {
   useEffect(() => {

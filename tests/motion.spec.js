@@ -97,7 +97,7 @@ for (const [width, height] of [
     await page.locator(".enter").click();
     await expect(page.locator(".intro .primary")).toBeInViewport({ ratio: 1 });
     await expect(page.locator(".orbit")).toBeInViewport({ ratio: 1 });
-    await expect(page.locator("canvas")).toBeInViewport({ ratio: 0.98 });
+    await expect(page.locator(".sky")).toBeInViewport({ ratio: 0.98 });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
@@ -117,4 +117,29 @@ test("switching to reduced motion interrupts the flight and pauses the galaxy", 
   ).toBeInViewport();
   await page.locator(".intro .primary").click();
   await expect(page.locator("#projects h2")).toBeInViewport();
+});
+
+test("the galaxy rotates without redrawing the star field", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.draws = 0;
+    const draw = CanvasRenderingContext2D.prototype.fillRect;
+    CanvasRenderingContext2D.prototype.fillRect = function (...args) {
+      window.draws++;
+      return draw.apply(this, args);
+    };
+  });
+  await page.goto("/#home");
+  await expect.poll(() => page.evaluate(() => window.draws)).toBeGreaterThan(0);
+  const disk = page.locator(".spiral canvas");
+  const transform = () => disk.evaluate((el) => getComputedStyle(el).transform);
+  const before = await page.evaluate(() => window.draws);
+  const initial = await transform();
+  await expect.poll(transform).not.toBe(initial);
+  await page.getByRole("button", { name: "Pause galaxy" }).click();
+  await expect(disk).toHaveCSS("animation-play-state", "paused");
+  await page.getByRole("button", { name: "Play galaxy" }).click();
+  await expect(disk).toHaveCSS("animation-play-state", "running");
+  expect(await page.evaluate(() => window.draws)).toBe(before);
 });

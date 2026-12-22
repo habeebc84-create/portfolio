@@ -357,6 +357,7 @@ function Welcome() {
           />
           <img
             className="landscape"
+            fetchpriority="high"
             src="./photos/mountains.webp"
             alt=""
             width="2200"
@@ -373,18 +374,27 @@ function Welcome() {
             <Mark />
             Habeeb
           </div>
-          <small>Chennai, India</small>
+          <div className="shortcuts">
+            <a href="#projects">Work</a>
+            <a href="#about">About</a>
+            <a href="#certificates">Certificates</a>
+          </div>
+          <a className="availability" href="#contact">
+            <i /> Open to internships
+          </a>
         </div>
         <div className="welcome-title">
           <small>AI &amp; ML Developer</small>
           <h1 id="welcome-name">
-            C. Habeeb<span>.</span>
+            C. <em>Habeeb</em>
+            <span>.</span>
           </h1>
           <a ref={enter} href="#home" className="enter" onClick={onEnter}>
             Enter Portfolio <Arrow down />
           </a>
         </div>
         <div className="welcome-bar">
+          <small className="location">Chennai, India &nbsp; / &nbsp; IST</small>
           <a href={GITHUB}>
             GitHub <Arrow />
           </a>
@@ -404,6 +414,7 @@ function Cover({ p }) {
         alt=""
         loading="lazy"
         decoding="async"
+        fetchpriority="low"
         src={"./photos/" + p.photo + ".webp"}
       />
     </div>
@@ -457,13 +468,18 @@ function Work() {
               onBlur={resetTilt}
             >
               <Cover p={p} />
+              <span className="project-number" aria-hidden="true">
+                {String(projects.indexOf(p) + 1).padStart(2, "0")}
+              </span>
               <div className="caption">
                 <small>
                   {p.status} · {p.tag}
                 </small>
                 <h3>{p.name}</h3>
-                <Arrow />
               </div>
+              <span className="project-arrow" aria-hidden="true">
+                <Arrow />
+              </span>
             </button>
           </article>
         ))}
@@ -641,7 +657,10 @@ function Contact() {
       <div className="wrap">
         <small>05 / Contact</small>
         <h2>
-          Let’s build <span>together.</span>
+          Let’s build{" "}
+          <span>
+            <em>together.</em>
+          </span>
         </h2>
         <div className="actions">
           <a href={"mailto:" + email}>
@@ -793,7 +812,10 @@ export default function App() {
               Open to internships
             </small>
             <h2>
-              <span>AI &amp; ML</span> <span>Developer.</span>
+              <span>AI &amp; ML</span>{" "}
+              <span>
+                <em>Developer.</em>
+              </span>
             </h2>
             <p>
               I build web applications and machine learning tools, from

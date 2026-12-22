@@ -1,6 +1,6 @@
 # C. Habeeb — AI & ML Developer Portfolio
 
-React and Vite portfolio using Manrope and Space Grotesk. The entrance leads into an interactive galaxy that pauses during scrolling and off screen. Visitors can pause it manually. Reduced motion skips the transition and starts the galaxy paused.
+React and Vite portfolio using Manrope and Space Grotesk. The entrance leads into an interactive galaxy that pauses off screen. A single canvas texture rotates in perspective using CSS. Visitors can pause it manually. Reduced motion skips the transition and starts the galaxy paused.
 
 Filter the project gallery and open project details for source and demo links. Skills are grouped by category. The [certificate gallery](https://portfolio-ochre-nu-22.vercel.app/#certificates) shows public certificates from [Habeeb’s Unstop profile](https://unstop.com/u/habeec96039).
 

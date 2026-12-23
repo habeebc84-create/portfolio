@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 // Fixed geometry keeps the flight reproducible. Two planes move independently
 // so the nearer stars clear the viewport faster than the distant ones.
@@ -17,7 +17,7 @@ const near = trails(72, 0.23);
 
 export default function Passage({ finish }) {
   const overlay = useRef(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const layer = overlay.current;
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const cancel = (event) => {
@@ -26,11 +26,18 @@ export default function Passage({ finish }) {
       if (event.type === "keydown" && event.key === "Enter") return;
       finish(false);
     };
-    // Only the outer flight owns the transition. Its child trails finish earlier.
-    const cancelled = (event) => {
-      if (event.target === layer) finish(false);
+    // Subscribe before paint. An animation cancelled before its first
+    // frame may reject finished without dispatching animationcancel.
+    let mounted = true;
+    const complete = () => {
+      if (mounted) finish(false);
     };
-    layer.addEventListener("animationcancel", cancelled);
+    const flight = layer
+      .getAnimations?.()
+      .find((a) => a.animationName === "flight");
+    flight?.finished.then(complete, complete);
+    // Also release the cover when a browser extension suppresses animations.
+    const fallback = window.setTimeout(complete, 1250);
     const events = [
       "wheel",
       "pointerdown",
@@ -43,7 +50,8 @@ export default function Passage({ finish }) {
       window.addEventListener(event, cancel, { passive: true });
     media.addEventListener("change", cancel);
     return () => {
-      layer.removeEventListener("animationcancel", cancelled);
+      mounted = false;
+      window.clearTimeout(fallback);
       for (const event of events) window.removeEventListener(event, cancel);
       media.removeEventListener("change", cancel);
     };

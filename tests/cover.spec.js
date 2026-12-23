@@ -22,9 +22,9 @@ test("sky choices change the cover without navigating away", async ({
 test("the featured project follows the selected filter", async ({ page }) => {
   await page.goto("/#projects");
   for (const [filter, title] of [
-    ["Concepts", "Smart Weather"],
-    ["Source available", "Karnataka Yatra"],
-    ["All", "Karnataka Yatra"],
+    ["Concepts", "AI Invoice"],
+    ["Source available", "CodeSentinel AI"],
+    ["All", "CodeSentinel AI"],
   ]) {
     await page.getByRole("button", { name: filter, exact: true }).click();
     const feature = page.locator(".featured");
@@ -34,5 +34,55 @@ test("the featured project follows the selected filter", async ({ page }) => {
       new RegExp(title),
     );
     await page.keyboard.press("Escape");
+  }
+});
+
+test("selected work shows five projects with their available links", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#projects");
+  const cards = page.locator("#projects .card");
+  const projects = [
+    [
+      "CodeSentinel AI",
+      "ai-powerd-check",
+      "https://ai-powerd-check.vercel.app",
+    ],
+    ["AI Invoice", null, null],
+    [
+      "Karnataka Yatra AI",
+      "tripplanner",
+      "https://tripplanner-ten-silk.vercel.app/",
+    ],
+    [
+      "HSN Cement & Steel",
+      "2027",
+      "https://hsncementandsteel-sigma.vercel.app/",
+    ],
+    ["ReturnRoute", "return-route", null],
+  ];
+  await expect(cards).toHaveCount(5);
+  await cards
+    .first()
+    .locator(".product-shot")
+    .evaluate((img) => img.decode());
+  for (const [index, [title, repo, demo]] of projects.entries()) {
+    const card = cards.nth(index);
+    await expect(card.locator("h3")).toContainText(title);
+    await card.click();
+    const viewer = page.getByRole("dialog");
+    await expect(viewer.locator("h3")).toContainText(title);
+    const source = viewer.getByRole("link", { name: "View source" });
+    const live = viewer.getByRole("link", { name: "Live demo" });
+    if (repo)
+      await expect(source).toHaveAttribute(
+        "href",
+        "https://github.com/habeebc84-create/" + repo,
+      );
+    else await expect(source).toHaveCount(0);
+    if (demo) await expect(live).toHaveAttribute("href", demo);
+    else await expect(live).toHaveCount(0);
+    await viewer.getByRole("button", { name: "Close project" }).click();
   }
 });

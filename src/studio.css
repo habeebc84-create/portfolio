@@ -824,3 +824,47 @@ footer {
     height: 44px;
   }
 }
+
+/* Let the featured project's real interface sit above the background photo. */
+.card .art .product-shot {
+  z-index: 2;
+  width: 48%;
+  height: auto;
+  right: 3.5%;
+  top: 50%;
+  translate: 0 -50%;
+  border: 1px solid #ffffff47;
+  border-radius: 12px;
+  box-shadow: 0 22px 50px #0009;
+}
+.card:has(.product-shot) .caption {
+  width: 49%;
+}
+.card:has(.product-shot) .art::before {
+  background: linear-gradient(100deg, #080a12fa, #0b111acc 56%, #0e19268c);
+}
+@media (min-width: 761px) {
+  .grid article:last-child:nth-child(even) {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .featured .card:has(.product-shot) .caption {
+    padding: 22px;
+  }
+  .featured .card:has(.product-shot) h3 {
+    font-size: 4.1vw;
+  }
+}
+@media (max-width: 700px) {
+  .card .art .product-shot {
+    width: calc(100% - 42px);
+    top: 64px;
+    right: 21px;
+    translate: none;
+  }
+  .card:has(.product-shot) .caption {
+    width: 100%;
+    padding-top: calc(56.25vw + 58px);
+  }
+}

@@ -84,6 +84,41 @@ const skillGroups = [
 
 const projects = [
   {
+    photo: "code",
+    summary:
+      "A code review dashboard preview that shows how developers can spot issues in a pull request and compare suggested fixes.",
+    name: "CodeSentinel AI",
+    tag: "AI · Code Review · SaaS",
+    status: "Built",
+    desc: "AI-powered code review and vulnerability detection platform — a Next.js 15 marketing site with a static dashboard preview, covering features, how it works, pricing, docs and blog.",
+    tech: [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Recharts",
+    ],
+    repo: "https://github.com/habeebc84-create/ai-powerd-check",
+    demo: "https://ai-powerd-check.vercel.app",
+  },
+  {
+    photo: "invoice",
+    summary:
+      "A proposed tool for small businesses to read invoices, check GST details and flag uncertain entries for review.",
+    name: "AI Invoice & Document Processing for Indian SMBs",
+    tag: "AI Automation · FinTech",
+    status: "Concept",
+    desc: "A concept for extracting invoice data with OCR, identifying suppliers and invoice numbers, and validating GST fields (GSTIN, CGST, SGST, IGST) with human review for uncertain extractions.",
+    tech: [
+      "Python",
+      "OCR",
+      "Document models",
+      "REST APIs",
+      "Databases",
+      "Web dashboard",
+    ],
+  },
+  {
     photo: "plans",
     summary:
       "A multilingual trip planner that turns a travel budget and interests into a day-by-day route through Karnataka.",
@@ -100,6 +135,7 @@ const projects = [
       "Weather APIs",
     ],
     repo: "https://github.com/habeebc84-create/tripplanner",
+    demo: "https://tripplanner-ten-silk.vercel.app/",
   },
   {
     photo: "build",
@@ -115,96 +151,7 @@ const projects = [
       "Deployment",
     ],
     repo: "https://github.com/habeebc84-create/2027",
-  },
-  {
-    photo: "code",
-    name: "CodeSentinel AI",
-    tag: "AI · Code Review · SaaS",
-    status: "Built",
-    desc: "AI-powered code review and vulnerability detection platform — a Next.js 15 marketing site with a static dashboard preview, covering features, how it works, pricing, docs and blog.",
-    tech: [
-      "Next.js 15",
-      "TypeScript",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Recharts",
-    ],
-    repo: "https://github.com/habeebc84-create/ai-powerd-check",
-    demo: "https://ai-powerd-check.vercel.app",
-  },
-  {
-    photo: "food",
-    name: "Swagath Multicuisine Restaurant",
-    tag: "Web · Restaurant",
-    status: "Built",
-    desc: "Official website for Swagath Multicuisine Restaurant, Kalikiri, Andhra Pradesh — full menu, Rayalaseema cuisine, tandoori and Hyderabadi dum biryani, catering and bulk orders, bookings, gallery and staff admin.",
-    tech: ["Node.js", "Static website", "Vercel"],
-    repo: "https://github.com/habeebc84-create/swagath",
-  },
-  {
-    photo: "weather",
-    summary:
-      "A proposed dashboard for comparing live weather conditions with rainfall predictions across districts.",
-    name: "Smart Weather Dashboard & Rainfall Prediction",
-    tag: "AI · Weather Analytics",
-    status: "Concept",
-    desc: "A proposed dashboard combining weather APIs, meteorological data, machine learning and visualisation for current weather, rainfall prediction, district-level analytics and water-resource insights.",
-    tech: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Python",
-      "ML",
-      "Open-Meteo",
-      "OpenWeather",
-    ],
-  },
-  {
-    photo: "network",
-    name: "Cloud-Based Cyber Threat Detection",
-    tag: "Cybersecurity · AI",
-    status: "Concept",
-    desc: "A proposed SOC-style monitoring system that analyses network traffic with ML models to classify malicious activity, with a threat dashboard, alert details and model-performance visualisation.",
-    tech: [
-      "Python",
-      "FastAPI",
-      "React",
-      "Random Forest",
-      "SVM",
-      "KNN",
-      "CNN-LSTM",
-      "NSL-KDD",
-      "CICIDS2017",
-    ],
-  },
-  {
-    photo: "face",
-    name: "Facial Expression Recognition",
-    tag: "Computer Vision · Deep Learning",
-    status: "Project",
-    desc: "A computer vision project classifying facial expressions — happiness, sadness, anger, surprise, fear, disgust and neutral — from images or video frames, with confidence-score visualisation.",
-    tech: [
-      "Python",
-      "OpenCV",
-      "ML / Deep learning",
-      "React interface (planned)",
-    ],
-  },
-  {
-    photo: "invoice",
-    name: "AI Invoice & Document Processing for Indian SMBs",
-    tag: "AI Automation · FinTech",
-    status: "Concept",
-    desc: "A concept for extracting invoice data with OCR, identifying suppliers and invoice numbers, and validating GST fields (GSTIN, CGST, SGST, IGST) with human review for uncertain extractions.",
-    tech: [
-      "Python",
-      "OCR",
-      "Document models",
-      "REST APIs",
-      "Databases",
-      "Web dashboard",
-    ],
+    demo: "https://hsncementandsteel-sigma.vercel.app/",
   },
   {
     photo: "ride",
@@ -215,16 +162,6 @@ const projects = [
     tech: ["Kotlin", "Android", "Firebase Auth"],
     repo: "https://github.com/habeebc84-create/return-route",
   },
-];
-
-const exploring = [
-  "Deepfake Detection & Image Authenticity Verification",
-  "Smart Expense Tracker & Budget Management",
-  "AI-Powered Food Platform — CuisineAI",
-  "AI Translation App — LinguaFlow",
-  "Lexicon Dictionary Application",
-  "Meeting Carbon Footprint Calculator",
-  "SmartTravel System using YOLOv8 for obstacle detection",
 ];
 
 const hackathons = [
@@ -415,7 +352,7 @@ function Welcome() {
     </>
   );
 }
-function Cover({ p }) {
+function Cover({ p, showcase = false }) {
   return (
     <div className="art" aria-hidden="true">
       <img
@@ -425,6 +362,17 @@ function Cover({ p }) {
         fetchpriority="low"
         src={"./photos/" + p.photo + ".webp"}
       />
+      {showcase && p.photo === "code" && (
+        <img
+          className="product-shot"
+          loading="lazy"
+          decoding="async"
+          src="./photos/codesentinel.jpg"
+          width="1280"
+          height="800"
+          alt=""
+        />
+      )}
     </div>
   );
 }
@@ -479,7 +427,7 @@ function Work() {
               onPointerCancel={resetTilt}
               onBlur={resetTilt}
             >
-              <Cover p={p} />
+              <Cover p={p} showcase />
               <span className="project-number" aria-hidden="true">
                 {String(projects.indexOf(p) + 1).padStart(2, "0")}
               </span>
@@ -502,12 +450,6 @@ function Work() {
           </article>
         ))}
       </div>
-      <details>
-        <summary>More ideas I’m exploring</summary>
-        {exploring.map((x) => (
-          <p key={x}>{x}</p>
-        ))}
-      </details>
       <dialog
         ref={dialog}
         aria-labelledby="project-title"
@@ -590,7 +532,7 @@ function Profile() {
         </div>
         <div className="stats">
           {[
-            [projects.length, "Portfolio projects"],
+            [projects.length, "Selected projects"],
             [projects.filter((p) => p.repo).length, "Linked repositories"],
             [unstop.length, "Selected certificates"],
             ["2029", "Expected graduation"],

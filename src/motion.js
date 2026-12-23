@@ -111,18 +111,37 @@ export function useSectionIndicator(nav) {
   }, [nav]);
 }
 
+// Coalesce pointer samples into one layout read per frame, even on high-polling mice.
+const pending = new WeakMap();
 export function resetTilt(event) {
+  const el = event.currentTarget;
+  cancelAnimationFrame(pending.get(el));
+  pending.delete(el);
   event.currentTarget.style.removeProperty("--tilt");
   event.currentTarget.style.removeProperty("--light");
 }
 
 export function tiltCover(event) {
   if (event.pointerType !== "mouse" || matchMedia(reduced).matches) return;
-  const el = event.currentTarget;
-  // The card's own bounds change during rotation, so use its stable grid cell.
-  const box = el.parentElement.getBoundingClientRect();
-  const x = (event.clientX - box.left) / box.width - 0.5;
-  const y = (event.clientY - box.top) / box.height - 0.5;
-  el.style.setProperty("--tilt", `rotateX(${-y * 9}deg) rotateY(${x * 9}deg)`);
-  el.style.setProperty("--light", `${(x + 0.5) * 100}% ${(y + 0.5) * 100}%`);
+  const { currentTarget: el, clientX, clientY } = event;
+  cancelAnimationFrame(pending.get(el));
+  pending.set(
+    el,
+    requestAnimationFrame(() => {
+      pending.delete(el);
+      if (!el.isConnected) return;
+      // The card's own bounds change during rotation, so use its stable grid cell.
+      const box = el.parentElement.getBoundingClientRect();
+      const x = (clientX - box.left) / box.width - 0.5;
+      const y = (clientY - box.top) / box.height - 0.5;
+      el.style.setProperty(
+        "--tilt",
+        `rotateX(${-y * 9}deg) rotateY(${x * 9}deg)`,
+      );
+      el.style.setProperty(
+        "--light",
+        `${(x + 0.5) * 100}% ${(y + 0.5) * 100}%`,
+      );
+    }),
+  );
 }

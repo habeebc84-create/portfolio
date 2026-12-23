@@ -11,7 +11,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .welcome-title h1 {
-    animation: title-rise 950ms cubic-bezier(0.2, 0.8, 0.24, 1) 80ms backwards;
+    animation: title-rise 720ms cubic-bezier(0.2, 0.8, 0.24, 1) 80ms backwards;
   }
   .welcome-title h1 span {
     display: inline-block;
@@ -31,10 +31,13 @@
   .welcome-bar {
     animation: enter 0.8s ease-out 0.12s backwards;
   }
+  .welcome-title p {
+    animation: enter 0.46s ease-out 0.18s backwards;
+  }
   .welcome-title .enter {
     position: relative;
     overflow: hidden;
-    animation: enter 0.66s cubic-bezier(0.2, 0.8, 0.2, 1) 0.38s backwards;
+    animation: enter 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) 0.24s backwards;
   }
   .enter::before {
     content: "";
@@ -174,12 +177,10 @@
   from {
     opacity: 0;
     transform: translateY(0.26em) scale(0.95);
-    clip-path: inset(0 0 90% 0);
   }
   to {
     opacity: 1;
     transform: none;
-    clip-path: inset(-20%);
   }
 }
 @keyframes dot-in {
@@ -226,12 +227,10 @@
   from {
     opacity: 0;
     transform: translateY(0.38em);
-    clip-path: inset(0 0 92% 0);
   }
   to {
     opacity: 1;
     transform: none;
-    clip-path: inset(-20%);
   }
 }
 @keyframes galaxy-in {

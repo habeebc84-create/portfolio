@@ -29,9 +29,7 @@ Import this repo on Vercel with the Vite preset, or publish with GitHub Pages fr
 
 ## Certificates
 
-The gallery lists 30 Unstop records. Each entry in `src/unstop.json` uses the issuer's certificate ID for the public preview link and its matching screenshot in `public/certificates/`. Multiple rounds of one event can have distinct certificates. The Sangyan entry follows the participation wording on the team certificate itself.
-
-The three separately listed courses in `src/App.jsx` have no public certificate links yet. The displayed total combines both lists.
+The portfolio shows five highlights from `src/unstop.json`. The first entry is featured. Each record links to its original on Unstop and a preview in `public/certificates/`. The other 25 records and images are preserved under `archive/certificates/` outside the deployed site.
 
 ## Photography
 

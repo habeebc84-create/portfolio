@@ -143,3 +143,43 @@ test("the galaxy rotates without redrawing the star field", async ({
   await expect(disk).toHaveCSS("animation-play-state", "running");
   expect(await page.evaluate(() => window.draws)).toBe(before);
 });
+
+test("cancelling the entrance animation restores the cover and allows re-entry", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator(".enter").click();
+  await page
+    .locator(".passage")
+    .evaluate((el) =>
+      el.getAnimations().forEach((animation) => animation.cancel()),
+    );
+  await expect(page.locator(".passage")).toHaveCount(0);
+  await expect(page.locator("#welcome")).not.toHaveClass(/departing/);
+  await page.goBack();
+  await page.locator(".enter").click();
+  await expect(page.locator("#home")).toBeFocused();
+  await expect(page.locator(".passage")).toHaveCount(0);
+});
+test("certificate slides follow keyboard direction and respect reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/#certificates");
+  await page.locator(".certificate").first().click();
+  const viewer = page.getByRole("dialog");
+  const slide = viewer.locator(".cert-slide");
+  await expect(slide).toHaveCSS("animation-name", "none");
+  for (const [key, dir] of [
+    ["ArrowRight", "1"],
+    ["ArrowLeft", "-1"],
+  ]) {
+    await page.keyboard.press(key);
+    await expect(viewer).toHaveAttribute("data-direction", dir);
+    await expect(slide).toHaveCSS("animation-name", "preview-in");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.press("ArrowRight");
+  await expect(slide).toHaveCSS("animation-name", "none");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".certificate").first()).toBeFocused();
+});

@@ -235,24 +235,6 @@ const hackathons = [
   "OOSC 4.0 Hackathon",
 ];
 
-const courses = [
-  {
-    name: "Introduction to Generative AI",
-    date: "Oct 2026",
-    source: "Google",
-  },
-  {
-    name: "AI Foundations",
-    date: "Aug 2026",
-    source: "OpenAI",
-  },
-  {
-    name: "Claude Academy: Introduction to Claude Cowork",
-    date: "Aug 2026",
-    source: "Anthropic",
-  },
-];
-
 const strengths = [
   "Problem-solving and analytical thinking",
   "AI-powered software development",
@@ -373,7 +355,7 @@ function Welcome() {
             height="1281"
           />
         </picture>
-        <div className="sun" aria-hidden="true">
+        <div key={scene} className="sun" aria-hidden="true">
           <i />
         </div>
         <div className="meteors" aria-hidden="true">
@@ -610,7 +592,7 @@ function Profile() {
           {[
             [projects.length, "Portfolio projects"],
             [projects.filter((p) => p.repo).length, "Linked repositories"],
-            [unstop.length + courses.length, "Certificates"],
+            [unstop.length, "Selected certificates"],
             ["2029", "Expected graduation"],
           ].map(([n, label]) => (
             <div key={label}>
@@ -655,25 +637,12 @@ function Profile() {
       </section>
       <section className="wrap" id="achievements">
         <Certificates records={unstop} profile={socials.Unstop} />
-        <div className="split credentials-extra">
-          <div>
-            <h3>Other course certificates</h3>
-            {courses.map((c) => (
-              <div className="record" key={c.name}>
-                <small>
-                  {c.source} / {c.date}
-                </small>
-                <h4>{c.name}</h4>
-              </div>
-            ))}
-          </div>
-          <div id="hackathons">
-            <h3>Hackathons</h3>
-            {hackathons.map((h) => (
-              <p key={h}>{h}</p>
-            ))}
-          </div>
-        </div>
+        <details id="hackathons">
+          <summary>Hackathons I’ve entered</summary>
+          {hackathons.map((h) => (
+            <p key={h}>{h}</p>
+          ))}
+        </details>
       </section>
     </>
   );

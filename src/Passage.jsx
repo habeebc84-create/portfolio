@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 // Fixed geometry keeps the flight reproducible. Two planes move independently
 // so the nearer stars clear the viewport faster than the distant ones.
@@ -16,7 +16,9 @@ const far = trails(135, 0.05);
 const near = trails(72, 0.23);
 
 export default function Passage({ finish }) {
+  const overlay = useRef(null);
   useEffect(() => {
+    const layer = overlay.current;
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const cancel = (event) => {
       // Following the Enter link itself fires popstate in Chromium.
@@ -24,11 +26,24 @@ export default function Passage({ finish }) {
       if (event.type === "keydown" && event.key === "Enter") return;
       finish(false);
     };
-    const events = ["wheel", "touchstart", "popstate", "pagehide", "keydown"];
+    // Only the outer flight owns the transition. Its child trails finish earlier.
+    const cancelled = (event) => {
+      if (event.target === layer) finish(false);
+    };
+    layer.addEventListener("animationcancel", cancelled);
+    const events = [
+      "wheel",
+      "pointerdown",
+      "touchstart",
+      "popstate",
+      "pagehide",
+      "keydown",
+    ];
     for (const event of events)
       window.addEventListener(event, cancel, { passive: true });
     media.addEventListener("change", cancel);
     return () => {
+      layer.removeEventListener("animationcancel", cancelled);
       for (const event of events) window.removeEventListener(event, cancel);
       media.removeEventListener("change", cancel);
     };
@@ -36,6 +51,7 @@ export default function Passage({ finish }) {
 
   return (
     <div
+      ref={overlay}
       className="passage"
       aria-hidden="true"
       onAnimationEnd={(event) => {

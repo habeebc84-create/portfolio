@@ -533,10 +533,7 @@ footer h2 {
 }
 @media (prefers-reduced-motion: no-preference) {
   .sun {
-    transition:
-      width 0.6s,
-      box-shadow 0.6s;
-    animation: sunrise 1.3s ease-out backwards;
+    animation: sunrise 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
   @keyframes sunrise {
     from {

@@ -10,6 +10,9 @@ test("every Unstop entry has its own image and verification link", async ({
 }) => {
   await page.goto("/#certificates");
   const cards = page.locator(".certificate");
+  await expect(cards).toHaveCount(5);
+  await expect(cards.first()).toContainText("Featured certificate");
+  await expect(cards.first()).toContainText("CSS with AI");
   await expect(cards.first()).toBeInViewport();
   await cards.first().click();
   const viewer = page.getByRole("dialog");
@@ -32,24 +35,19 @@ test("every Unstop entry has its own image and verification link", async ({
   await page.keyboard.press("Escape");
   await expect(cards.first()).toBeFocused();
 });
-test("search and paging work on phones", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 760 });
+test("five highlights wrap in both directions on phones", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/#certificates");
-  await page.getByRole("button", { name: "Next", exact: true }).click();
-  const input = page.getByRole("searchbox");
-  await input.fill("css with ai");
-  await expect(page.locator(".certificate")).toHaveCount(1);
-  await page.locator(".certificate").click();
-  await expect(page.getByRole("dialog")).toHaveAccessibleName("CSS with AI");
-  for (const name of ["Previous certificate", "Next certificate"]) {
-    await expect(page.getByRole("button", { name })).toBeDisabled();
-  }
-  await page.getByRole("button", { name: "Close certificate" }).click();
-  await input.fill("unmatched certificate");
-  await page.getByRole("button", { name: "Clear search" }).click();
-  await expect(page.locator(".certificate").first()).toContainText(
-    records[0].title,
-  );
+  await page.locator(".certificate").first().click();
+  const viewer = page.getByRole("dialog");
+  await viewer.getByRole("button", { name: "Previous certificate" }).click();
+  await expect(viewer).toHaveAccessibleName(records[4].title);
+  await viewer.getByRole("button", { name: "Next certificate" }).click();
+  await expect(viewer).toHaveAccessibleName("CSS with AI");
+  await viewer.getByRole("button", { name: "Close certificate" }).click();
+  await expect(
+    page.getByRole("link", { name: "View all on Unstop" }),
+  ).toHaveAttribute("href", "https://unstop.com/u/habeec96039");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

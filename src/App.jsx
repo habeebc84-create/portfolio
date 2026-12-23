@@ -85,6 +85,8 @@ const skillGroups = [
 const projects = [
   {
     photo: "plans",
+    summary:
+      "A multilingual trip planner that turns a travel budget and interests into a day-by-day route through Karnataka.",
     name: "Karnataka Yatra AI",
     tag: "Generative AI · Travel",
     status: "Built",
@@ -141,6 +143,8 @@ const projects = [
   },
   {
     photo: "weather",
+    summary:
+      "A proposed dashboard for comparing live weather conditions with rainfall predictions across districts.",
     name: "Smart Weather Dashboard & Rainfall Prediction",
     tag: "AI · Weather Analytics",
     status: "Concept",
@@ -290,20 +294,24 @@ const Arrow = ({ down = false }) => (
 const email = "habeeb.c84@gmail.com";
 function Mark() {
   return (
-    <svg width="34" height="34" viewBox="-18 -18 36 36" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, i) => (
-        <path
-          key={i}
-          d="M0 -2 4 -16"
-          stroke="currentColor"
-          strokeWidth="3.6"
-          transform={"rotate(" + i * 30 + ")"}
-        />
-      ))}
+    <svg
+      width="36"
+      height="36"
+      viewBox="0 0 40 40"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      <circle cx="20" cy="20" r="14" />
+      <ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(-36 20 20)" />
+      <circle cx="32" cy="8" r="2.5" fill="currentColor" />
     </svg>
   );
 }
+const scenes = ["Eclipse", "Aurora", "Starlight"];
 function Welcome() {
+  const [scene, setScene] = useState(0);
   const enter = useRef(null);
   const [entering, setEntering] = useState(false);
 
@@ -347,6 +355,7 @@ function Welcome() {
     <>
       <section
         id="welcome"
+        data-scene={scenes[scene]}
         className={entering ? "departing" : undefined}
         aria-labelledby="welcome-name"
       >
@@ -360,10 +369,13 @@ function Welcome() {
             fetchpriority="high"
             src="./photos/mountains.webp"
             alt=""
-            width="2200"
-            height="1468"
+            width="1920"
+            height="1281"
           />
         </picture>
+        <div className="sun" aria-hidden="true">
+          <i />
+        </div>
         <div className="meteors" aria-hidden="true">
           <i />
           <i />
@@ -389,12 +401,26 @@ function Welcome() {
             C. <em>Habeeb</em>
             <span>.</span>
           </h1>
+          <p>I build web apps and machine learning tools in Chennai, India.</p>
           <a ref={enter} href="#home" className="enter" onClick={onEnter}>
             Enter Portfolio <Arrow down />
           </a>
         </div>
         <div className="welcome-bar">
-          <small className="location">Chennai, India &nbsp; / &nbsp; IST</small>
+          <div className="scene-picker" role="group" aria-label="Choose sky">
+            {scenes.map((name, index) => (
+              <button
+                key={name}
+                aria-label={name}
+                title={name}
+                aria-pressed={scene === index}
+                onClick={() => setScene(index)}
+              >
+                <span />
+              </button>
+            ))}
+            <small aria-live="polite">{scenes[scene]}</small>
+          </div>
           <a href={GITHUB}>
             GitHub <Arrow />
           </a>
@@ -440,7 +466,8 @@ function Work() {
         <div>
           <small>01 / Portfolio</small>
           <h2>
-            Selected work<span>.</span>
+            Selected <em>work</em>
+            <span>.</span>
           </h2>
         </div>
         <div className="filters">
@@ -456,8 +483,11 @@ function Work() {
         </div>
       </div>
       <div className="grid">
-        {visible.map((p) => (
-          <article key={p.name}>
+        {visible.map((p, index) => (
+          <article
+            key={p.name}
+            className={index === 0 ? "featured" : undefined}
+          >
             <button
               className="card"
               aria-haspopup="dialog"
@@ -476,6 +506,12 @@ function Work() {
                   {p.status} · {p.tag}
                 </small>
                 <h3>{p.name}</h3>
+                {index === 0 && <p>{p.summary || p.desc}</p>}
+                <div className="stack">
+                  {p.tech.slice(0, 3).map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
               </div>
               <span className="project-arrow" aria-hidden="true">
                 <Arrow />
@@ -551,7 +587,8 @@ function Profile() {
         <div>
           <small>02 / About</small>
           <h2>
-            Behind the code<span>.</span>
+            Behind the <em>code</em>
+            <span>.</span>
           </h2>
           <p>
             I’m Habeeb, a computer science student at Saveetha School of
@@ -587,7 +624,8 @@ function Profile() {
         <div>
           <small>03 / Skills</small>
           <h2>
-            My toolkit<span>.</span>
+            My <em>toolkit</em>
+            <span>.</span>
           </h2>
           <div className="categories">
             {skillGroups.map((g) => (
@@ -603,7 +641,12 @@ function Profile() {
           </div>
         </div>
         <div className="toolbox" aria-live="polite">
-          <Mark />
+          <div className="tool-head">
+            <Mark />
+            <small>
+              {String(skillGroups.indexOf(group) + 1).padStart(2, "0")} / 07
+            </small>
+          </div>
           <div key={group.title}>
             <h3>{group.title}</h3>
             <Tags items={group.items} />
@@ -818,8 +861,8 @@ export default function App() {
               </span>
             </h2>
             <p>
-              I build web applications and machine learning tools, from
-              multilingual trip planners to facial expression recognition.
+              I study computer science at Saveetha and build tools for travel
+              planning and computer vision.
             </p>
             <div className="actions">
               <a className="primary" href="#projects">

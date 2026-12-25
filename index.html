@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cheppali Habeeb — B.Tech CSE (AI &amp; ML) @ SIMATS '29</title>
-<meta name="description" content="Cheppali Habeeb builds AI products and full-stack apps. 6 live projects: Real-Time Object Detection, FocusEd AI, HSN Cement & Steel, Campus Complaint, LiveQuiz Arena, INTERACT.">
+<meta name="description" content="Cheppali Habeeb builds AI products and full-stack apps. 6 live projects: HSN Cement & Steel, Real-Time Object Detection, FocusEd AI, Campus Complaint, LiveQuiz Arena, INTERACT.">
 <meta property="og:title" content="Cheppali Habeeb — AI & ML Developer">
 <meta property="og:description" content="B.Tech CSE (AI & ML) @ SIMATS '29. I build AI products & full-stack apps — 6 live projects.">
 <meta property="og:type" content="website">
@@ -15,51 +15,71 @@
 <meta name="theme-color" content="#f7f9fc">
 <link rel="canonical" href="https://portfolio-ochre-nu-22.vercel.app/">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314539e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314539e'/%3E%3Cstop offset='1' stop-color='%2314919b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <style>
-  :root{--ink:#10233f;--muted:#4d5d73;--accent:#14539e;--accent2:#0f447f;--bg:#f7f9fc;--card:#ffffff;--line:#dbe4ef;--chip:#eaf1f9;--good:#0d7a4a}
+  :root{--ink:#10233f;--muted:#46586e;--accent:#14539e;--accent2:#0f447f;--teal:#0e7c86;--bg:#f7f9fc;--card:#fff;--line:#dbe4ef;--chip:#eaf1f9;--good:#0b6e42;--grad:linear-gradient(92deg,#14539e,#0e7c86 55%,#7a4fd0)}
   *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
   a{color:var(--accent)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
-  .brand{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* top bar */
+  header.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(20,83,158,.28)}
   .brand span{color:var(--accent)}
-  nav .links{display:flex;gap:20px;flex-wrap:wrap}
-  nav .links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
-  nav .links a:hover{color:var(--accent)}
-  .hero{padding:64px 0 40px}
-  .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
-  h1{font-size:clamp(44px,8vw,68px);line-height:1.05;margin:12px 0 16px;font-weight:800;letter-spacing:-.01em}
-  .bio{font-size:clamp(20px,3.2vw,26px);font-weight:700;max-width:780px;line-height:1.35}
-  .sub{color:var(--muted);max-width:720px;margin-top:14px}
+  .brand .logo{color:#fff}
+  nav.links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  nav.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:8px 11px;border-radius:999px;transition:background .2s,color .2s}
+  nav.links a:hover{color:var(--accent);background:var(--chip)}
+  nav.links a.resume-btn{background:var(--accent);color:#fff;padding:9px 18px;font-weight:700;box-shadow:0 6px 16px rgba(20,83,158,.25)}
+  nav.links a.resume-btn:hover{background:var(--accent2);color:#fff}
+  /* hero */
+  .hero{position:relative;padding:64px 0 34px;overflow:clip}
+  .hero::before{content:"";position:absolute;inset:-40px -20px auto;height:560px;background:radial-gradient(520px 300px at 12% 20%,rgba(20,83,158,.14),transparent 65%),radial-gradient(520px 320px at 88% 8%,rgba(14,124,134,.14),transparent 65%),radial-gradient(420px 260px at 55% 0%,rgba(122,79,208,.10),transparent 65%);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 14px rgba(16,35,63,.06)}
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block}
+  h1{font-size:clamp(46px,7.6vw,74px);line-height:1.03;margin:18px 0 16px;font-weight:800;letter-spacing:-.02em}
+  h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bio{font-size:clamp(20px,3vw,26px);font-weight:700;max-width:760px;line-height:1.35}
+  .sub{color:var(--muted);max-width:700px;margin-top:14px}
   .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-  .btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
   .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:var(--accent2);box-shadow:0 8px 22px rgba(20,83,158,.25)}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(20,83,158,.28)}
   .btn-ghost{background:#fff;color:var(--accent);border:1.5px solid #b9cbe0}
-  .btn-ghost:hover{border-color:var(--accent)}
-  .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:42px 0 8px}
-  .proof div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 10px;text-align:center;transition:transform .25s ease,box-shadow .25s ease}
-  .proof div:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(16,35,63,.08)}
-  .proof b{display:block;font-size:32px;color:var(--accent);font-weight:800}
+  .btn-ghost:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(16,35,63,.08)}
+  /* hero visual (original graphic) */
+  .hero-art{position:relative}
+  .hero-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(16,35,63,.13)}
+  .hero-card .bar{display:flex;gap:7px;margin-bottom:16px}
+  .hero-card .bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .hero-card svg{width:100%;height:auto;display:block;border-radius:16px}
+  .float-chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 15px;font-weight:800;font-size:14px;box-shadow:0 14px 34px rgba(16,35,63,.14);display:flex;gap:8px;align-items:center}
+  .float-chip small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+  .fc1{top:-16px;left:-14px}
+  .fc2{bottom:-18px;right:-10px}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .float-chip{animation:floaty 5s ease-in-out infinite}
+  .fc2{animation-delay:2.2s}
+  /* proof */
+  .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:52px 0 8px;position:relative}
+  .proof div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 10px;text-align:center;transition:transform .25s,box-shadow .25s}
+  .proof div:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(16,35,63,.09)}
+  .proof b{display:block;font-size:34px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .proof span{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-  section{padding:52px 0 8px}
-  h2{font-size:clamp(30px,4.8vw,42px);margin-bottom:8px;font-weight:800}
+  section{padding:56px 0 8px}
+  .sec-kicker{color:var(--teal);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+  h2{font-size:clamp(30px,4.8vw,42px);margin:6px 0 8px;font-weight:800;letter-spacing:-.01em}
   .lede{color:var(--muted);max-width:720px;margin-bottom:28px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
-  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(16,35,63,.10)}
-  .card .art{height:190px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:54px;font-weight:800;letter-spacing:.02em;text-align:center;padding:16px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-  .a-object{background:linear-gradient(135deg,#0b3a63,#14919b)}
-  .a-focus{background:linear-gradient(135deg,#3d2f66,#8e6cc8)}
-  .a-hsn{background:linear-gradient(135deg,#5a3d16,#b07a2a)}
-  .a-complaint{background:linear-gradient(135deg,#0d4d2e,#3fa46a)}
-  .a-quiz{background:linear-gradient(135deg,#7a3408,#e08a3c)}
-  .a-interact{background:linear-gradient(135deg,#5b1ea8,#4a6cf7)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(16,35,63,.12)}
+  .card .art{height:196px;position:relative;display:flex;align-items:flex-end;padding:18px;color:#fff;overflow:hidden}
+  .card .art svg{position:absolute;inset:0;width:100%;height:100%}
+  .card .art .art-title{position:relative;font-size:34px;font-weight:800;letter-spacing:.01em;text-shadow:0 2px 16px rgba(0,0,0,.4);line-height:1.1}
   .card .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
   .tag{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
   .card h3{font-size:24px;line-height:1.25;font-weight:800}
@@ -73,55 +93,125 @@
   .visit{font-weight:800;text-decoration:none;color:var(--accent)}
   .visit:hover{text-decoration:underline}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
   .panel h3{font-size:20px;margin-bottom:12px}
   .panel ul{padding-left:20px;color:var(--muted)}
   .panel li{margin:7px 0}
   .panel li b{color:var(--ink)}
+  .edu-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .edu-item:last-child{border-bottom:0;padding-bottom:2px}
+  .edu-item:first-child{padding-top:2px}
+  .edu-ico{flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:var(--chip);display:grid;place-items:center;font-size:22px}
+  .edu-item h3{margin-bottom:2px}
+  .edu-item p{color:var(--muted)}
+  .edu-item .score{display:inline-block;margin-top:6px;background:#e7f4ec;color:var(--good);font-weight:800;font-size:13.5px;padding:4px 11px;border-radius:999px}
   .skills{display:flex;flex-wrap:wrap;gap:9px}
-  .skills span{background:#fff;border:1px solid var(--line);padding:8px 15px;border-radius:999px;font-weight:600;font-size:15px}
+  .skills span{background:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,border-color .2s,color .2s}
+  .skills span:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
   .certs{columns:2;column-gap:28px;color:var(--muted);padding-left:20px}
   .certs li{margin:7px 0;break-inside:avoid}
-  .contact{background:#10233f;border-radius:22px;padding:44px 32px;margin:60px 0;text-align:center}
+  .also{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .also a{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+  .also a:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(16,35,63,.09)}
+  .also b{font-size:19px}
+  .also p{color:var(--muted);font-size:15px;margin-top:4px}
+  .resume-band{background:linear-gradient(120deg,#eaf1f9,#e6f3f3);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+  .resume-band h2{margin:0 0 6px}
+  .resume-band p{color:var(--muted);max-width:560px}
+  .contact{background:linear-gradient(135deg,#10233f,#14539e 70%,#0e7c86);border-radius:24px;padding:48px 32px;margin:60px 0;text-align:center}
   .contact h2{color:#fff}
-  .contact p{color:#c4d3e6;max-width:600px;margin:8px auto 24px}
-  .contact .btn-ghost{background:transparent;color:#fff;border-color:#5b7699}
+  .contact p{color:#d5e2f2;max-width:600px;margin:8px auto 24px}
+  .contact .btn-ghost{background:transparent;color:#fff;border-color:#7d9cc0}
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14.5px}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;font-weight:800;z-index:50;border-radius:0 0 10px 0}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;font-weight:800;z-index:60;border-radius:0 0 10px 0}
   .skip:focus{left:0}
   .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
   .js .reveal.in{opacity:1;transform:none}
-  @media(max-width:760px){.grid,.cols{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr}.certs{columns:1}.hero{padding:44px 0 30px}}
+  /* phone bottom round bar */
+  .bottombar{display:none}
+  @media(max-width:900px){
+    nav.links a:not(.resume-btn){display:none}
+    .hero-grid{grid-template-columns:1fr;gap:52px}
+    .hero{padding:44px 0 26px}
+  }
+  @media(max-width:760px){
+    .grid,.cols,.also{grid-template-columns:1fr}
+    .proof{grid-template-columns:1fr 1fr}
+    .certs{columns:1}
+    body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .bottombar{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;background:rgba(16,35,63,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:8px;gap:2px;box-shadow:0 18px 44px rgba(16,35,63,.35);max-width:calc(100vw - 24px)}
+    .bottombar a{display:flex;flex-direction:column;align-items:center;gap:1px;color:#c4d3e6;text-decoration:none;font-size:11px;font-weight:700;padding:7px 15px;border-radius:999px;line-height:1.15}
+    .bottombar a svg{width:21px;height:21px}
+    .bottombar a.active{background:#fff;color:var(--accent)}
+    .fc1{left:2px}.fc2{right:2px}
+    footer{padding-bottom:18px}
+  }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .js .reveal{opacity:1;transform:none;transition:none}
-    .card,.proof div,.btn{transition:none}
-    .card:hover,.proof div:hover,.btn:hover{transform:none}
+    .card,.proof div,.btn,.skills span,.also a{transition:none}
+    .card:hover,.proof div:hover,.btn:hover,.skills span:hover,.also a:hover{transform:none}
+    .float-chip{animation:none}
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
-<header><div class="wrap"><nav aria-label="Main">
-  <a class="brand" href="#top">Cheppali <span>Habeeb</span></a>
-  <div class="links">
-    <a href="#projects">Projects</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-    <a href="resume.html">Resume ↓</a>
-  </div>
-</nav></div></header>
 
-<main class="wrap" id="top">
+<header class="topbar"><div class="wrap"><div class="topbar-in">
+  <a class="brand" href="#home" aria-label="Cheppali Habeeb — home"><span class="logo" aria-hidden="true">H</span>Cheppali&nbsp;<span>Habeeb</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+    <a class="resume-btn" href="resume.html">Resume ↓</a>
+  </nav>
+</div></div></header>
+
+<main class="wrap" id="home">
   <div class="hero">
-    <p class="kicker">AI &amp; ML Developer · Chennai, India · Open to internships</p>
-    <h1>Cheppali <span class="hl">Habeeb</span></h1>
-    <p class="bio">B.Tech CSE (AI &amp; ML) @ SIMATS '29 — I build AI products &amp; full-stack apps, and ship them live.</p>
-    <p class="sub">Second-year B.Tech in Computer Science and Engineering (AI &amp; ML) at Saveetha School of Engineering, SIMATS. Below are my 6 best projects — every one is live, click and try it.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#projects">View 6 live projects</a>
-      <a class="btn btn-ghost" href="resume.html">View resume</a>
-      <a class="btn btn-ghost" href="https://github.com/habeebc84-create" target="_blank" rel="noreferrer">GitHub</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/habeeb-c-727a34385/" target="_blank" rel="noreferrer">LinkedIn</a>
+    <div class="hero-grid">
+      <div>
+        <p class="kicker"><i aria-hidden="true"></i>AI &amp; ML Developer · Chennai · Open to internships</p>
+        <h1>Cheppali <span class="hl">Habeeb</span></h1>
+        <p class="bio">B.Tech CSE (AI &amp; ML) @ SIMATS '29 — I build AI products &amp; full-stack apps, and ship them live.</p>
+        <p class="sub">Second-year B.Tech in Computer Science and Engineering (AI &amp; ML) at Saveetha School of Engineering, SIMATS. Below are my 6 best projects — every one is live, click and try it.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">View 6 live projects</a>
+          <a class="btn btn-ghost" href="resume.html">View resume</a>
+          <a class="btn btn-ghost" href="https://github.com/habeebc84-create" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/habeeb-c-727a34385/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="float-chip fc1">🚀<span>6 live projects<small>click &amp; try them</small></span></div>
+        <div class="hero-card">
+          <div class="bar"><i style="background:#f26d6d"></i><i style="background:#f5b84c"></i><i style="background:#3fa46a"></i></div>
+          <svg viewBox="0 0 520 360" role="img" aria-label="Illustration of an AI developer dashboard">
+            <defs>
+              <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14539e"/><stop offset=".55" stop-color="#0e7c86"/><stop offset="1" stop-color="#7a4fd0"/></linearGradient>
+              <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eaf1f9"/><stop offset="1" stop-color="#e6f3f3"/></linearGradient>
+            </defs>
+            <rect width="520" height="360" fill="url(#hg2)"/>
+            <circle cx="452" cy="52" r="86" fill="#14539e" opacity=".12"/>
+            <circle cx="52" cy="318" r="72" fill="#0e7c86" opacity=".14"/>
+            <rect x="34" y="34" width="300" height="196" rx="18" fill="#10233f"/>
+            <text x="58" y="76" font-family="monospace" font-size="17" fill="#7dd3e8">model = YOLOv8()</text>
+            <text x="58" y="106" font-family="monospace" font-size="17" fill="#ffffff">results = model(camera)</text>
+            <text x="58" y="136" font-family="monospace" font-size="17" fill="#a7c7a0">✓ 4,585 labels ready</text>
+            <text x="58" y="166" font-family="monospace" font-size="17" fill="#f5b84c">ship_live() 🚀</text>
+            <rect x="58" y="186" width="150" height="26" rx="13" fill="url(#hg)"/>
+            <text x="133" y="204" font-family="Arial" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">DEPLOYED ✓</text>
+            <rect x="356" y="96" width="132" height="104" rx="16" fill="#ffffff"/>
+            <circle cx="422" cy="132" r="24" fill="none" stroke="url(#hg)" stroke-width="9" stroke-dasharray="112 40" stroke-linecap="round"/>
+            <text x="422" y="180" font-family="Arial" font-size="15" font-weight="bold" fill="#10233f" text-anchor="middle">125 tests ✓</text>
+            <rect x="34" y="252" width="452" height="74" rx="16" fill="#ffffff"/>
+            <polyline points="58,306 118,286 178,296 238,268 298,278 358,258 418,266 462,250" fill="none" stroke="url(#hg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="462" cy="250" r="7" fill="#0e7c86"/>
+            <text x="58" y="276" font-family="Arial" font-size="14" font-weight="bold" fill="#46586e">PROJECTS SHIPPED LIVE</text>
+          </svg>
+        </div>
+        <div class="float-chip fc2">🏆<span>2 hackathons<small>submitted Dec 2026</small></span></div>
+      </div>
     </div>
     <div class="proof" aria-label="Proof numbers">
       <div><b data-count="6">6</b><span>Live projects</span></div>
@@ -132,37 +222,70 @@
     <p style="color:var(--muted);font-size:13.5px">*105 tests on FocusEd AI + 20 on Campus Complaint, verified Dec 2026.</p>
   </div>
 
+  <section id="about">
+    <p class="sec-kicker">About</p>
+    <h2>Builder first, student always</h2>
+    <div class="cols">
+      <div class="panel reveal">
+        <p style="color:var(--muted)">I'm a second-year <b style="color:var(--ink)">B.Tech CSE (AI &amp; ML)</b> student at Saveetha School of Engineering, SIMATS, Chennai. I learn by shipping: computer-vision apps that run in the browser, full-stack portals with real logins and databases, a live storefront for a real business, and hackathon products submitted under deadline.</p>
+        <p style="color:var(--muted);margin-top:12px">Everything on this page is live and clickable — no concepts dressed up as products.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>Quick facts</h3>
+        <ul>
+          <li><b>Studying:</b> B.Tech CSE (AI &amp; ML), SIMATS — 2nd Year, 2025–2029</li>
+          <li><b>Focus:</b> AI products, computer vision, full-stack web</li>
+          <li><b>Based in:</b> Chennai, Tamil Nadu, India</li>
+          <li><b>Open to:</b> internships &amp; collaborations</li>
+          <li><b>Languages:</b> English, Hindi, Telugu</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <p class="sec-kicker">Education</p>
+    <h2>School, college &amp; branch</h2>
+    <p class="lede">Where I studied and what I'm studying now.</p>
+    <div class="panel reveal">
+      <div class="edu-item">
+        <div class="edu-ico" aria-hidden="true">🎓</div>
+        <div>
+          <h3>B.Tech – Computer Science and Engineering (AI &amp; ML)</h3>
+          <p><b style="color:var(--ink)">Saveetha School of Engineering, SIMATS</b> (Saveetha Institute of Medical and Technical Sciences), Chennai, Tamil Nadu</p>
+          <p>Currently Pursuing · 2nd Year · 2025–2029</p>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-ico" aria-hidden="true">📚</div>
+        <div>
+          <h3>Intermediate (12th)</h3>
+          <p><b style="color:var(--ink)">Narayana Junior College</b>, Nellore, Andhra Pradesh</p>
+          <span class="score">CGPA 8.27</span>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-ico" aria-hidden="true">🏫</div>
+        <div>
+          <h3>SSC (10th)</h3>
+          <p><b style="color:var(--ink)">Z P H S Devapatla</b>, Devapatla, Annamayya District, Andhra Pradesh</p>
+          <span class="score">Marks 949</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="projects">
+    <p class="sec-kicker">Projects</p>
     <h2>Best 6 projects — all live</h2>
     <p class="lede">Real products, not concepts. Each card links to the working site.</p>
     <div class="grid">
 
       <article class="card reveal">
-        <div class="art a-object" aria-hidden="true">YOLO</div>
-        <div class="body">
-          <p class="tag">Computer vision · AI in browser</p>
-          <h3>Real-Time Object Detection</h3>
-          <p>Detects objects live in your browser — no server needed. Type any object name and Grounding DINO finds it; expanded mode recognises 4,585 labels with YOLOE.</p>
-          <div class="nums"><span>4,585 labels</span><span>Runs in browser</span><span>10-page dashboard</span></div>
-          <p class="tech">YOLOv8 · ONNX · Grounding DINO · React · FastAPI</p>
-          <div class="foot"><span class="live">Live</span><a class="visit" href="https://object-detection-system-cyan.vercel.app" target="_blank" rel="noreferrer">Try detection →</a></div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3d16"/><stop offset="1" stop-color="#b07a2a"/></linearGradient></defs><rect width="560" height="220" fill="url(#p1)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g fill="#fff" opacity=".28"><rect x="356" y="92" width="34" height="96" rx="5"/><rect x="398" y="66" width="34" height="122" rx="5"/><rect x="440" y="104" width="34" height="84" rx="5"/></g><path d="M340 188 L560 188" stroke="#fff" stroke-width="4" opacity=".5"/></svg>
+          <span class="art-title">HSN 🏗️</span>
         </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="art a-focus" aria-hidden="true">FocusEd</div>
-        <div class="body">
-          <p class="tag">AI · Education</p>
-          <h3>FocusEd AI</h3>
-          <p>AI-powered homework portal for students and teachers — assignments, uploads, dashboards and an AI tutor, built accessibility-first.</p>
-          <div class="nums"><span>105 tests passing</span><span>Accessible UI</span></div>
-          <p class="tech">React · TypeScript · Tailwind CSS · SQLite</p>
-          <div class="foot"><span class="live">Live</span><a class="visit" href="https://focused-ai.vercel.app/" target="_blank" rel="noreferrer">Visit site →</a></div>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="art a-hsn" aria-hidden="true">HSN</div>
         <div class="body">
           <p class="tag">Client work · E-commerce</p>
           <h3>HSN Cement &amp; Steel</h3>
@@ -174,7 +297,40 @@
       </article>
 
       <article class="card reveal">
-        <div class="art a-complaint" aria-hidden="true">Complaint</div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a63"/><stop offset="1" stop-color="#14919b"/></linearGradient></defs><rect width="560" height="220" fill="url(#p2)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g fill="none" stroke="#7dd3e8" stroke-width="4"><rect x="368" y="58" width="118" height="92" rx="10"/><path d="M368 84 L340 84 M486 84 L514 84 M427 58 L427 34"/></g><circle cx="427" cy="104" r="22" fill="none" stroke="#fff" stroke-width="5"/><circle cx="427" cy="104" r="7" fill="#fff"/><rect x="386" y="160" width="82" height="22" rx="11" fill="#0b6e42"/><text x="427" y="175" font-family="Arial" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">person 98%</text></svg>
+          <span class="art-title">YOLO 👁️</span>
+        </div>
+        <div class="body">
+          <p class="tag">Computer vision · AI in browser</p>
+          <h3>Real-Time Object Detection</h3>
+          <p>Detects objects live in your browser — no server needed. Type any object name and Grounding DINO finds it; expanded mode recognises 4,585 labels with YOLOE.</p>
+          <div class="nums"><span>4,585 labels</span><span>Runs in browser</span><span>10-page dashboard</span></div>
+          <p class="tech">YOLOv8 · ONNX · Grounding DINO · React · FastAPI</p>
+          <div class="foot"><span class="live">Live</span><a class="visit" href="https://object-detection-system-cyan.vercel.app" target="_blank" rel="noreferrer">Try detection →</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d2f66"/><stop offset="1" stop-color="#8e6cc8"/></linearGradient></defs><rect width="560" height="220" fill="url(#p3)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><rect x="372" y="44" width="128" height="140" rx="14" fill="#fff" opacity=".92"/><rect x="390" y="66" width="92" height="12" rx="6" fill="#8e6cc8"/><rect x="390" y="92" width="92" height="9" rx="4" fill="#c9bce8"/><rect x="390" y="110" width="64" height="9" rx="4" fill="#c9bce8"/><circle cx="398" cy="148" r="12" fill="#0b6e42"/><path d="M392 148 l5 5 l9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="418" y="142" width="56" height="11" rx="5" fill="#3d2f66" opacity=".55"/></svg>
+          <span class="art-title">FocusEd 📖</span>
+        </div>
+        <div class="body">
+          <p class="tag">AI · Education</p>
+          <h3>FocusEd AI</h3>
+          <p>AI-powered homework portal for students and teachers — assignments, uploads, dashboards and an AI tutor, built accessibility-first.</p>
+          <div class="nums"><span>105 tests passing</span><span>Accessible UI</span></div>
+          <p class="tech">React · TypeScript · Tailwind CSS · SQLite</p>
+          <div class="foot"><span class="live">Live</span><a class="visit" href="https://focused-ai.vercel.app/" target="_blank" rel="noreferrer">Visit site →</a></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d4d2e"/><stop offset="1" stop-color="#3fa46a"/></linearGradient></defs><rect width="560" height="220" fill="url(#p4)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g fill="#fff"><rect x="368" y="120" width="30" height="66" rx="6" opacity=".55"/><rect x="408" y="92" width="30" height="94" rx="6" opacity=".75"/><rect x="448" y="62" width="30" height="124" rx="6"/></g><path d="M356 186 L512 186" stroke="#fff" stroke-width="4" opacity=".6"/><path d="M372 104 L420 78 L466 48" stroke="#f5b84c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="466" cy="48" r="7" fill="#f5b84c"/></svg>
+          <span class="art-title">Complaint 🛠️</span>
+        </div>
         <div class="body">
           <p class="tag">Full-stack · Spring Boot</p>
           <h3>Digital Campus Complaint System</h3>
@@ -186,7 +342,10 @@
       </article>
 
       <article class="card reveal">
-        <div class="art a-quiz" aria-hidden="true">LiveQuiz</div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3408"/><stop offset="1" stop-color="#e08a3c"/></linearGradient></defs><rect width="560" height="220" fill="url(#p5)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g font-family="Arial" font-weight="bold" text-anchor="middle"><rect x="356" y="104" width="52" height="82" rx="10" fill="#fff" opacity=".55"/><rect x="416" y="66" width="52" height="120" rx="10" fill="#fff"/><rect x="476" y="126" width="52" height="60" rx="10" opacity=".75" fill="#fff"/><text x="442" y="112" font-size="30" fill="#7a3408">1</text><text x="382" y="140" font-size="24" fill="#7a3408">2</text><text x="502" y="158" font-size="24" fill="#7a3408">3</text></g><path d="M348 186 L536 186" stroke="#fff" stroke-width="4" opacity=".6"/></svg>
+          <span class="art-title">LiveQuiz ⚡</span>
+        </div>
         <div class="body">
           <p class="tag">Hackathon · Real-time app</p>
           <h3>LiveQuiz Arena</h3>
@@ -198,7 +357,10 @@
       </article>
 
       <article class="card reveal">
-        <div class="art a-interact" aria-hidden="true">INTERACT</div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b1ea8"/><stop offset="1" stop-color="#4a6cf7"/></linearGradient></defs><rect width="560" height="220" fill="url(#p6)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><rect x="404" y="34" width="10" height="152" rx="5" fill="#fff" opacity=".85"/><path d="M409 40 L478 66 L409 92 Z" fill="#f5b84c"/><circle cx="409" cy="34" r="10" fill="#fff"/><g fill="#fff" opacity=".8"><circle cx="352" cy="70" r="5"/><circle cx="500" cy="130" r="6"/><circle cx="462" cy="166" r="4"/><circle cx="366" cy="150" r="4"/></g></svg>
+          <span class="art-title">INTERACT 🎤</span>
+        </div>
         <div class="body">
           <p class="tag">Hackathon · Website</p>
           <h3>INTERACT — The Stage Is Yours</h3>
@@ -208,35 +370,33 @@
           <div class="foot"><span class="live">Live</span><a class="visit" href="https://habeebc84-create.github.io/INTERACT/" target="_blank" rel="noreferrer">Visit site →</a></div>
         </div>
       </article>
-
     </div>
-    <p style="color:var(--muted);margin-top:22px">Also live: <a href="https://devapatla-one.vercel.app/" target="_blank" rel="noreferrer">Devapatla One</a> (demo marketplace) · <a href="https://multi-core-cpu-scheduling-simulator.vercel.app/" target="_blank" rel="noreferrer">CPU Scheduling Simulator</a></p>
   </section>
 
+  <section id="also-live">
+    <p class="sec-kicker">More work</p>
+    <h2>Also live</h2>
+    <p class="lede">Two more working sites beyond the best 6.</p>
+    <div class="also">
+      <a class="reveal" href="https://devapatla-one.vercel.app/" target="_blank" rel="noreferrer"><b>Devapatla One →</b><p>Demo marketplace for a local town — labelled demo, checkout disabled.</p><span class="live">Live demo</span></a>
+      <a class="reveal" href="https://multi-core-cpu-scheduling-simulator.vercel.app/" target="_blank" rel="noreferrer"><b>CPU Scheduling Simulator →</b><p>Interactive multi-core CPU scheduling visualiser for OS concepts.</p><span class="live">Live</span></a>
+    </div>
+  </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <p class="lede">Where I study and what I'm studying.</p>
-    <div class="panel reveal">
-      <h3>B.Tech – Computer Science and Engineering (AI &amp; ML)</h3>
-      <ul>
-        <li><b>Saveetha School of Engineering, SIMATS</b> (Saveetha Institute of Medical and Technical Sciences), Chennai, Tamil Nadu</li>
-        <li>Currently Pursuing · 2nd Year · 2025–2029</li>
-      </ul>
-      <h3 style="margin-top:22px">Intermediate (12th)</h3>
-      <ul>
-        <li><b>Narayana Junior College</b>, Nellore, Andhra Pradesh</li>
-        <li>CGPA 8.27</li>
-      </ul>
-      <h3 style="margin-top:22px">SSC (10th)</h3>
-      <ul>
-        <li><b>Z P H S Devapatla</b>, Devapatla, Annamayya District, Andhra Pradesh</li>
-        <li>Marks 949</li>
-      </ul>
+  <section id="skills">
+    <p class="sec-kicker">Skills</p>
+    <h2>Skills &amp; stack</h2>
+    <p class="lede">Used across the live projects above.</p>
+    <div class="skills">
+      <span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span>
+      <span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Node.js</span><span>FastAPI</span>
+      <span>Spring Boot</span><span>MySQL</span><span>Postgres</span><span>Computer Vision</span><span>YOLOv8</span>
+      <span>ONNX</span><span>Machine Learning</span><span>REST APIs</span><span>Git &amp; GitHub</span><span>Vercel</span>
     </div>
   </section>
 
   <section id="achievements">
+    <p class="sec-kicker">Achievements</p>
     <h2>Achievements &amp; certificates</h2>
     <p class="lede">Named and dated, labelled honestly — participation is participation, submissions are submissions.</p>
     <div class="cols">
@@ -280,14 +440,14 @@
     </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <p class="lede">Used across the live projects above.</p>
-    <div class="skills">
-      <span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span>
-      <span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Node.js</span><span>FastAPI</span>
-      <span>Spring Boot</span><span>MySQL</span><span>Postgres</span><span>Computer Vision</span><span>YOLOv8</span>
-      <span>ONNX</span><span>Machine Learning</span><span>REST APIs</span><span>Git &amp; GitHub</span><span>Vercel</span>
+  <section id="resume">
+    <div class="resume-band reveal">
+      <div>
+        <p class="sec-kicker">Resume</p>
+        <h2>One page, only real work</h2>
+        <p>Education, 6 live projects, hackathon submissions and skills — view it in the browser or save it as PDF.</p>
+      </div>
+      <a class="btn btn-primary" href="resume.html">Open resume ↓</a>
     </div>
   </section>
 
@@ -298,42 +458,66 @@
       <a class="btn btn-primary" href="mailto:ch4225519@gmail.com">ch4225519@gmail.com</a>
       <a class="btn btn-ghost" href="resume.html">Resume</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/habeeb-c-727a34385/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/habeebc84-create" target="_blank" rel="noreferrer">GitHub</a>
     </div>
   </div>
 </main>
 
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
   <span>© 2026 Cheppali Habeeb · B.Tech CSE (AI &amp; ML) @ SIMATS '29</span>
-  <a href="#top">Back to top ↑</a>
+  <a href="#home">Back to top ↑</a>
 </div></footer>
+
+<nav class="bottombar" aria-label="Quick navigation">
+  <a href="#home" data-sec="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a>
+  <a href="#projects" data-sec="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Projects</a>
+  <a href="#education" data-sec="education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>Education</a>
+  <a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a>
+</nav>
+
 <script>
 (function(){
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=document.querySelectorAll('.reveal');
-  if(reduced||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
-    });
-  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  els.forEach(function(e,i){e.style.transitionDelay=(i%2)*70+'ms';io.observe(e);});
-  // animated counters
-  var counters=document.querySelectorAll('[data-count]');
-  var cio=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting)return;
-      var el=en.target,target=+el.getAttribute('data-count'),t0=Date.now();
-      cio.unobserve(el);
-      var iv=setInterval(function(){
-        var k=Math.min((Date.now()-t0)/1100,1),eased=1-Math.pow(1-k,3);
-        el.textContent=Math.round(target*eased).toLocaleString('en-IN');
-        if(k>=1)clearInterval(iv);
-      },30);
-      setTimeout(function(){clearInterval(iv);el.textContent=target.toLocaleString('en-IN');},1600);
-    });
-  },{threshold:.5});
-  counters.forEach(function(c){cio.observe(c);});
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')});},4000);
+  if(reduced||!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(e,i){e.style.transitionDelay=(i%2)*60+'ms';io.observe(e);});
+    setTimeout(function(){els.forEach(function(e){e.classList.add('in')});},4000);
+    var counters=document.querySelectorAll('[data-count]');
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var el=en.target,target=+el.getAttribute('data-count'),t0=Date.now();
+        cio.unobserve(el);
+        var iv=setInterval(function(){
+          var k=Math.min((Date.now()-t0)/1100,1),eased=1-Math.pow(1-k,3);
+          el.textContent=Math.round(target*eased).toLocaleString('en-IN');
+          if(k>=1)clearInterval(iv);
+        },30);
+        setTimeout(function(){clearInterval(iv);el.textContent=target.toLocaleString('en-IN');},1600);
+      });
+    },{threshold:.5});
+    counters.forEach(function(c){cio.observe(c);});
+  }
+  // bottom bar active state
+  var links=document.querySelectorAll('.bottombar a');
+  var secs=['home','projects','education','contact'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if('IntersectionObserver' in window&&links.length){
+    var sio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-sec')===en.target.id)});
+        }
+      });
+    },{rootMargin:'-35% 0px -55% 0px'});
+    secs.forEach(function(s){sio.observe(s)});
+  }
 })();
 </script>
 </body>

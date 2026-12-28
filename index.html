@@ -9,7 +9,12 @@
 <meta property="og:description" content="B.Tech CSE (AI & ML) @ SIMATS '29. I build AI products & full-stack apps — 6 live projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio-ochre-nu-22.vercel.app/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://portfolio-ochre-nu-22.vercel.app/photos/code.webp">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://portfolio-ochre-nu-22.vercel.app/photos/code.webp">
+<link rel="preload" as="image" href="images/hsn-800.svg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Cheppali Habeeb","jobTitle":"AI & ML Developer","email":"mailto:ch4225519@gmail.com","url":"https://portfolio-ochre-nu-22.vercel.app/","sameAs":["https://github.com/habeebc84-create","https://www.linkedin.com/in/habeeb-c-727a34385/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Saveetha School of Engineering, SIMATS"}}</script>
 <meta name="twitter:title" content="Cheppali Habeeb — AI &amp; ML Developer">
 <meta name="twitter:description" content="B.Tech CSE (AI &amp; ML) @ SIMATS '29. I build AI products &amp; full-stack apps — 6 live projects.">
 <meta name="theme-color" content="#f7f9fc">
@@ -154,6 +159,36 @@
     .card:hover,.proof div:hover,.btn:hover,.skills span:hover,.also a:hover{transform:none}
     .float-chip{animation:none}
   }
+
+  /* === Landing upgrade 28 Dec 2026 (original code; ScrollTide-inspired patterns) === */
+  .hero{padding:56px 0 40px;min-height:min(92svh,880px);display:flex;flex-direction:column;justify-content:center}
+  .hero h1{font-size:clamp(52px,8.5vw,104px);line-height:.98;letter-spacing:-.03em}
+  .hero .bio{font-size:clamp(20px,2.6vw,27px)}
+  .wordmark{position:absolute;inset:auto 0 -18px;font-weight:900;font-size:clamp(90px,17vw,240px);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(20,83,158,.13);white-space:nowrap;pointer-events:none;user-select:none}
+  .dotfield{position:absolute;inset:0;background-image:radial-gradient(rgba(20,83,158,.20) 1.2px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:radial-gradient(560px 380px at var(--mx,70%) var(--my,30%),#000 0%,transparent 70%);mask-image:radial-gradient(560px 380px at var(--mx,70%) var(--my,30%),#000 0%,transparent 70%);pointer-events:none}
+  .wall{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;position:relative}
+  .wall figure{display:flex;flex-direction:column;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px rgba(16,35,63,.16);background:#fff}
+  .wall figure:first-child{grid-row:span 2}
+  .wall img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top left;aspect-ratio:16/10}
+  .wall figure:first-child img{aspect-ratio:auto;min-height:100%}
+  .wall figcaption{font-size:12.5px;font-weight:700;color:var(--muted);padding:8px 12px;background:#fff}
+  .art{position:relative}
+  .art img.shot{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .art img.shot{transform:scale(1.045)}
+  .art .real-badge{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.94);color:var(--accent2);font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(16,35,63,.18)}
+  .also a{padding:0;overflow:hidden}
+  .also img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;object-position:top}
+  .also .also-body{padding:16px 20px 20px}
+  .about-photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+  .about-photo img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+  .about-photo figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;background:#fff}
+  .marquee{overflow:hidden;border-block:1px solid var(--line);background:#fff;padding:14px 0;margin:8px 0 0}
+  .marquee-in{display:flex;gap:44px;width:max-content;animation:slide 30s linear infinite;font-weight:800;color:var(--accent2);white-space:nowrap}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .footer-word{font-weight:900;font-size:clamp(56px,11vw,150px);line-height:.95;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(20,83,158,.28);text-align:center;padding:34px 0 6px;user-select:none}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+  @media(max-width:860px){.hero{min-height:auto;padding-top:36px}.wall{grid-template-columns:1fr 1fr}.wall figure:first-child{grid-column:span 2}}
+  @media(prefers-reduced-motion:reduce){.marquee-in{animation:none}.art img.shot{transition:none}.card:hover .art img.shot{transform:none}}
 </style>
 </head>
 <body>
@@ -168,7 +203,7 @@
 </div></div></header>
 
 <main class="wrap" id="home">
-  <div class="hero">
+  <div class="hero" id="landing"><div class="dotfield" aria-hidden="true"></div><div class="wordmark" aria-hidden="true">HABEEB</div>
     <div class="hero-grid">
       <div>
         <p class="kicker"><i aria-hidden="true"></i>AI &amp; ML Developer · Chennai · Open to internships</p>
@@ -182,37 +217,15 @@
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/habeeb-c-727a34385/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="float-chip fc1">🚀<span>6 live projects<small>click &amp; try them</small></span></div>
-        <div class="hero-card">
-          <div class="bar"><i style="background:#f26d6d"></i><i style="background:#f5b84c"></i><i style="background:#3fa46a"></i></div>
-          <svg viewBox="0 0 520 360" role="img" aria-label="Illustration of an AI developer dashboard">
-            <defs>
-              <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14539e"/><stop offset=".55" stop-color="#0e7c86"/><stop offset="1" stop-color="#7a4fd0"/></linearGradient>
-              <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eaf1f9"/><stop offset="1" stop-color="#e6f3f3"/></linearGradient>
-            </defs>
-            <rect width="520" height="360" fill="url(#hg2)"/>
-            <circle cx="452" cy="52" r="86" fill="#14539e" opacity=".12"/>
-            <circle cx="52" cy="318" r="72" fill="#0e7c86" opacity=".14"/>
-            <rect x="34" y="34" width="300" height="196" rx="18" fill="#10233f"/>
-            <text x="58" y="76" font-family="monospace" font-size="17" fill="#7dd3e8">model = YOLOv8()</text>
-            <text x="58" y="106" font-family="monospace" font-size="17" fill="#ffffff">results = model(camera)</text>
-            <text x="58" y="136" font-family="monospace" font-size="17" fill="#a7c7a0">✓ 4,585 labels ready</text>
-            <text x="58" y="166" font-family="monospace" font-size="17" fill="#f5b84c">ship_live() 🚀</text>
-            <rect x="58" y="186" width="150" height="26" rx="13" fill="url(#hg)"/>
-            <text x="133" y="204" font-family="Arial" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">DEPLOYED ✓</text>
-            <rect x="356" y="96" width="132" height="104" rx="16" fill="#ffffff"/>
-            <circle cx="422" cy="132" r="24" fill="none" stroke="url(#hg)" stroke-width="9" stroke-dasharray="112 40" stroke-linecap="round"/>
-            <text x="422" y="180" font-family="Arial" font-size="15" font-weight="bold" fill="#10233f" text-anchor="middle">125 tests ✓</text>
-            <rect x="34" y="252" width="452" height="74" rx="16" fill="#ffffff"/>
-            <polyline points="58,306 118,286 178,296 238,268 298,278 358,258 418,266 462,250" fill="none" stroke="url(#hg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="462" cy="250" r="7" fill="#0e7c86"/>
-            <text x="58" y="276" font-family="Arial" font-size="14" font-weight="bold" fill="#46586e">PROJECTS SHIPPED LIVE</text>
-          </svg>
+      <div class="hero-art">
+        <div class="wall" aria-label="Real screenshots of my live projects">
+          <figure><img src="images/hsn-800.svg" srcset="images/hsn-480.svg 480w, images/hsn-800.svg 800w" sizes="(max-width:860px) 92vw, 420px" width="800" height="450" alt="Real screenshot of the live HSN Cement and Steel storefront" fetchpriority="high"><figcaption>HSN Cement &amp; Steel — live client storefront</figcaption></figure>
+          <figure><img src="images/detection-800.svg" srcset="images/detection-480.svg 480w, images/detection-800.svg 800w" sizes="(max-width:860px) 46vw, 300px" width="800" height="450" alt="Real screenshot of the Real-Time Object Detection workspace" loading="lazy"><figcaption>Object Detection — runs in browser</figcaption></figure>
+          <figure><img src="images/interact-800.svg" srcset="images/interact-480.svg 480w, images/interact-800.svg 800w" sizes="(max-width:860px) 46vw, 300px" width="800" height="450" alt="Real screenshot of the INTERACT hackathon website" loading="lazy"><figcaption>INTERACT — hackathon entry</figcaption></figure>
         </div>
+        <div class="float-chip fc1">🚀<span>6 live projects<small>real screenshots, click &amp; try</small></span></div>
         <div class="float-chip fc2">🏆<span>2 hackathons<small>submitted Dec 2026</small></span></div>
-      </div>
-    </div>
+      </div></div>
     <div class="proof" aria-label="Proof numbers">
       <div><b data-count="6">6</b><span>Live projects</span></div>
       <div><b data-count="125">125</b><span>Tests passing*</span></div>
@@ -222,11 +235,12 @@
     <p style="color:var(--muted);font-size:13.5px">*105 tests on FocusEd AI + 20 on Campus Complaint, verified Dec 2026.</p>
   </div>
 
+  <div class="marquee" aria-hidden="true"><div class="marquee-in"><span>AI PRODUCTS</span><span>COMPUTER VISION</span><span>FULL-STACK APPS</span><span>SHIPPED LIVE</span><span>CHENNAI · SIMATS '29</span><span>AI PRODUCTS</span><span>COMPUTER VISION</span><span>FULL-STACK APPS</span><span>SHIPPED LIVE</span><span>CHENNAI · SIMATS '29</span></div></div>
   <section id="about">
     <p class="sec-kicker">About</p>
     <h2>Builder first, student always</h2>
     <div class="cols">
-      <div class="panel reveal">
+      <div class="panel reveal"><figure class="about-photo"><img src="images/code-1000.svg" srcset="images/code-640.svg 640w, images/code-1000.svg 1000w" sizes="(max-width:860px) 92vw, 520px" width="1000" height="664" alt="Real photo of code on a laptop screen" loading="lazy"><figcaption>Code on screen — photo by Luis Gomes on Pexels (free licence). Not a photo of me.</figcaption></figure>
         <p style="color:var(--muted)">I'm a second-year <b style="color:var(--ink)">B.Tech CSE (AI &amp; ML)</b> student at Saveetha School of Engineering, SIMATS, Chennai. I learn by shipping: computer-vision apps that run in the browser, full-stack portals with real logins and databases, a live storefront for a real business, and hackathon products submitted under deadline.</p>
         <p style="color:var(--muted);margin-top:12px">Everything on this page is live and clickable — no concepts dressed up as products.</p>
       </div>
@@ -282,10 +296,7 @@
     <div class="grid">
 
       <article class="card reveal">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3d16"/><stop offset="1" stop-color="#b07a2a"/></linearGradient></defs><rect width="560" height="220" fill="url(#p1)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g fill="#fff" opacity=".28"><rect x="356" y="92" width="34" height="96" rx="5"/><rect x="398" y="66" width="34" height="122" rx="5"/><rect x="440" y="104" width="34" height="84" rx="5"/></g><path d="M340 188 L560 188" stroke="#fff" stroke-width="4" opacity=".5"/></svg>
-          <span class="art-title">HSN 🏗️</span>
-        </div>
+        <div class="art"><img class="shot" src="images/hsn-800.svg" srcset="images/hsn-480.svg 480w, images/hsn-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the live HSN Cement and Steel website" loading="lazy"><span class="art-title">HSN 🏗️</span><span class="real-badge">● Real screenshot</span></div>
         <div class="body">
           <p class="tag">Client work · E-commerce</p>
           <h3>HSN Cement &amp; Steel</h3>
@@ -297,10 +308,7 @@
       </article>
 
       <article class="card reveal">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a63"/><stop offset="1" stop-color="#14919b"/></linearGradient></defs><rect width="560" height="220" fill="url(#p2)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g fill="none" stroke="#7dd3e8" stroke-width="4"><rect x="368" y="58" width="118" height="92" rx="10"/><path d="M368 84 L340 84 M486 84 L514 84 M427 58 L427 34"/></g><circle cx="427" cy="104" r="22" fill="none" stroke="#fff" stroke-width="5"/><circle cx="427" cy="104" r="7" fill="#fff"/><rect x="386" y="160" width="82" height="22" rx="11" fill="#0b6e42"/><text x="427" y="175" font-family="Arial" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">person 98%</text></svg>
-          <span class="art-title">YOLO 👁️</span>
-        </div>
+        <div class="art"><img class="shot" src="images/detection-800.svg" srcset="images/detection-480.svg 480w, images/detection-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the Real-Time Object Detection dashboard" loading="lazy"><span class="art-title">YOLO 👁️</span><span class="real-badge">● Real screenshot</span></div>
         <div class="body">
           <p class="tag">Computer vision · AI in browser</p>
           <h3>Real-Time Object Detection</h3>
@@ -312,10 +320,7 @@
       </article>
 
       <article class="card reveal">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d2f66"/><stop offset="1" stop-color="#8e6cc8"/></linearGradient></defs><rect width="560" height="220" fill="url(#p3)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><rect x="372" y="44" width="128" height="140" rx="14" fill="#fff" opacity=".92"/><rect x="390" y="66" width="92" height="12" rx="6" fill="#8e6cc8"/><rect x="390" y="92" width="92" height="9" rx="4" fill="#c9bce8"/><rect x="390" y="110" width="64" height="9" rx="4" fill="#c9bce8"/><circle cx="398" cy="148" r="12" fill="#0b6e42"/><path d="M392 148 l5 5 l9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="418" y="142" width="56" height="11" rx="5" fill="#3d2f66" opacity=".55"/></svg>
-          <span class="art-title">FocusEd 📖</span>
-        </div>
+        <div class="art"><img class="shot" src="images/focused-800.svg" srcset="images/focused-480.svg 480w, images/focused-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the FocusEd AI homework portal" loading="lazy"><span class="art-title">FocusEd 📖</span><span class="real-badge">● Real screenshot</span></div>
         <div class="body">
           <p class="tag">AI · Education</p>
           <h3>FocusEd AI</h3>
@@ -327,10 +332,7 @@
       </article>
 
       <article class="card reveal">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d4d2e"/><stop offset="1" stop-color="#3fa46a"/></linearGradient></defs><rect width="560" height="220" fill="url(#p4)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g fill="#fff"><rect x="368" y="120" width="30" height="66" rx="6" opacity=".55"/><rect x="408" y="92" width="30" height="94" rx="6" opacity=".75"/><rect x="448" y="62" width="30" height="124" rx="6"/></g><path d="M356 186 L512 186" stroke="#fff" stroke-width="4" opacity=".6"/><path d="M372 104 L420 78 L466 48" stroke="#f5b84c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="466" cy="48" r="7" fill="#f5b84c"/></svg>
-          <span class="art-title">Complaint 🛠️</span>
-        </div>
+        <div class="art"><img class="shot" src="images/complaint-800.svg" srcset="images/complaint-480.svg 480w, images/complaint-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the Digital Campus Complaint System" loading="lazy"><span class="art-title">Complaint 🛠️</span><span class="real-badge">● Real screenshot</span></div>
         <div class="body">
           <p class="tag">Full-stack · Spring Boot</p>
           <h3>Digital Campus Complaint System</h3>
@@ -342,10 +344,7 @@
       </article>
 
       <article class="card reveal">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3408"/><stop offset="1" stop-color="#e08a3c"/></linearGradient></defs><rect width="560" height="220" fill="url(#p5)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><g font-family="Arial" font-weight="bold" text-anchor="middle"><rect x="356" y="104" width="52" height="82" rx="10" fill="#fff" opacity=".55"/><rect x="416" y="66" width="52" height="120" rx="10" fill="#fff"/><rect x="476" y="126" width="52" height="60" rx="10" opacity=".75" fill="#fff"/><text x="442" y="112" font-size="30" fill="#7a3408">1</text><text x="382" y="140" font-size="24" fill="#7a3408">2</text><text x="502" y="158" font-size="24" fill="#7a3408">3</text></g><path d="M348 186 L536 186" stroke="#fff" stroke-width="4" opacity=".6"/></svg>
-          <span class="art-title">LiveQuiz ⚡</span>
-        </div>
+        <div class="art"><img class="shot" src="images/livequiz-800.svg" srcset="images/livequiz-480.svg 480w, images/livequiz-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the LiveQuiz Arena live quiz app" loading="lazy"><span class="art-title">LiveQuiz ⚡</span><span class="real-badge">● Real screenshot</span></div>
         <div class="body">
           <p class="tag">Hackathon · Real-time app</p>
           <h3>LiveQuiz Arena</h3>
@@ -357,10 +356,7 @@
       </article>
 
       <article class="card reveal">
-        <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="p6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b1ea8"/><stop offset="1" stop-color="#4a6cf7"/></linearGradient></defs><rect width="560" height="220" fill="url(#p6)"/><circle cx="492" cy="26" r="96" fill="#fff" opacity=".10"/><rect x="404" y="34" width="10" height="152" rx="5" fill="#fff" opacity=".85"/><path d="M409 40 L478 66 L409 92 Z" fill="#f5b84c"/><circle cx="409" cy="34" r="10" fill="#fff"/><g fill="#fff" opacity=".8"><circle cx="352" cy="70" r="5"/><circle cx="500" cy="130" r="6"/><circle cx="462" cy="166" r="4"/><circle cx="366" cy="150" r="4"/></g></svg>
-          <span class="art-title">INTERACT 🎤</span>
-        </div>
+        <div class="art"><img class="shot" src="images/interact-800.svg" srcset="images/interact-480.svg 480w, images/interact-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the INTERACT hackathon website" loading="lazy"><span class="art-title">INTERACT 🎤</span><span class="real-badge">● Real screenshot</span></div>
         <div class="body">
           <p class="tag">Hackathon · Website</p>
           <h3>INTERACT — The Stage Is Yours</h3>
@@ -378,8 +374,8 @@
     <h2>Also live</h2>
     <p class="lede">Two more working sites beyond the best 6.</p>
     <div class="also">
-      <a class="reveal" href="https://devapatla-one.vercel.app/" target="_blank" rel="noreferrer"><b>Devapatla One →</b><p>Demo marketplace for a local town — labelled demo, checkout disabled.</p><span class="live">Live demo</span></a>
-      <a class="reveal" href="https://multi-core-cpu-scheduling-simulator.vercel.app/" target="_blank" rel="noreferrer"><b>CPU Scheduling Simulator →</b><p>Interactive multi-core CPU scheduling visualiser for OS concepts.</p><span class="live">Live</span></a>
+      <a class="reveal" href="https://devapatla-one.vercel.app/" target="_blank" rel="noreferrer"><img src="images/devapatla-800.svg" srcset="images/devapatla-480.svg 480w, images/devapatla-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the Devapatla One demo marketplace" loading="lazy"><div class="also-body"><b>Devapatla One →</b><p>Demo marketplace for a local town — labelled demo, checkout disabled.</p><span class="live">Live demo</span></div></a>
+      <a class="reveal" href="https://multi-core-cpu-scheduling-simulator.vercel.app/" target="_blank" rel="noreferrer"><img src="images/cpu-800.svg" srcset="images/cpu-480.svg 480w, images/cpu-800.svg 800w" sizes="(max-width:860px) 92vw, 540px" width="800" height="450" alt="Real screenshot of the Multi-Core CPU Scheduling Simulator" loading="lazy"><div class="also-body"><b>CPU Scheduling Simulator →</b><p>Interactive multi-core CPU scheduling visualiser for OS concepts.</p><span class="live">Live</span></div></a>
     </div>
   </section>
 
@@ -463,9 +459,10 @@
   </div>
 </main>
 
+<div class="footer-word" aria-hidden="true">HABEEB</div>
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
   <span>© 2026 Cheppali Habeeb · B.Tech CSE (AI &amp; ML) @ SIMATS '29</span>
-  <a href="#home">Back to top ↑</a>
+  <a href="#home">Back to top ↑</a><span style="color:var(--muted);font-size:13px">Landing motion inspired by <a href="https://www.scrolltide.co/templates" target="_blank" rel="noreferrer">ScrollTide templates</a> · original code · project images are real screenshots</span>
 </div></footer>
 
 <nav class="bottombar" aria-label="Quick navigation">
@@ -504,6 +501,13 @@
       });
     },{threshold:.5});
     counters.forEach(function(c){cio.observe(c);});
+  }
+
+  var hero=document.getElementById('landing');
+  if(hero&&!reduced&&window.matchMedia('(pointer:fine)').matches){
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+      hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
   }
   // bottom bar active state
   var links=document.querySelectorAll('.bottombar a');

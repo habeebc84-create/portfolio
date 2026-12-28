@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio-ochre-nu-22.vercel.app/">
 <meta property="og:image" content="https://portfolio-ochre-nu-22.vercel.app/photos/code.webp">
-
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://portfolio-ochre-nu-22.vercel.app/photos/code.webp">
 <link rel="preload" as="image" href="images/hsn-800.svg" fetchpriority="high">
@@ -189,9 +189,65 @@
   a:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
   @media(max-width:860px){.hero{min-height:auto;padding-top:36px}.wall{grid-template-columns:1fr 1fr}.wall figure:first-child{grid-column:span 2}}
   @media(prefers-reduced-motion:reduce){.marquee-in{animation:none}.art img.shot{transition:none}.card:hover .art img.shot{transform:none}}
+
+  /* === v2 PREMIUM ANIMATED landing (28 Dec 2026, original code) === */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:80;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+  .aurora{position:absolute;inset:0;overflow:clip;pointer-events:none}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+  .aurora i:nth-child(1){width:520px;height:520px;left:-140px;top:-220px;background:radial-gradient(circle,#9fc6f2,transparent 65%);animation:drift1 14s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){width:460px;height:460px;right:-120px;top:-180px;background:radial-gradient(circle,#9fe0d8,transparent 65%);animation:drift2 17s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){width:380px;height:380px;left:42%;bottom:-260px;background:radial-gradient(circle,#d3bdf5,transparent 65%);animation:drift1 20s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{to{transform:translate(70px,46px) scale(1.12)}}
+  @keyframes drift2{to{transform:translate(-64px,58px) scale(1.08)}}
+  .glow{position:absolute;width:520px;height:520px;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(20,124,180,.16),transparent 62%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+  .hero:hover .glow{opacity:1}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .js .rise{animation:rise .85s cubic-bezier(.16,.8,.24,1) both}
+  .js .d1{animation-delay:.05s}.js .d2{animation-delay:.18s}.js .d3{animation-delay:.34s}.js .d4{animation-delay:.5s}.js .d5{animation-delay:.66s}.js .d6{animation-delay:.82s}
+  h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+  h1 .line>span{display:inline-block}
+  .js h1 .line>span{animation:lineUp 1s cubic-bezier(.16,.85,.24,1) both}
+  .js h1 .line:nth-child(2)>span{animation-delay:.16s}
+  @keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
+  .hero-art{perspective:1100px}
+  .wall{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
+  .wall figure{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  .wall figure:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 30px 64px rgba(16,35,63,.24);z-index:2}
+  @keyframes floatFig{0%,100%{translate:0 0}50%{translate:0 -9px}}
+  .wall figure{animation:floatFig 6.5s ease-in-out infinite}
+  .wall figure:nth-child(2){animation-delay:1.4s}.wall figure:nth-child(3){animation-delay:2.7s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;position:relative;overflow:hidden}
+  .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.45) 50%,transparent 68%);transform:translateX(-120%);transition:transform .7s ease}
+  .btn-primary:hover::after{transform:translateX(120%)}
+  .magnetic{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+  nav.links a{position:relative}
+  nav.links a:not(.resume-btn)::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2.5px;border-radius:99px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+  nav.links a:not(.resume-btn):hover::after,nav.links a.active::after{transform:scaleX(1)}
+  nav.links a.active{color:var(--accent)}
+  .proof div{position:relative;overflow:hidden}
+  .proof div::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease}
+  .proof div:hover::before{transform:scaleX(1)}
+  .card{position:relative}
+  .card::before{content:"";position:absolute;inset:0;border-radius:20px;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;z-index:3}
+  .card:hover::before{opacity:1}
+  .card:hover .art img.shot{transform:scale(1.08)}
+  .skills span{cursor:default}
+  .footer-word{transition:opacity .9s ease,transform .9s cubic-bezier(.16,.8,.24,1)}
+  .js .footer-word.reveal{transform:translateY(44px)}
+  .js .footer-word.reveal.in{transform:none}
+  .bottombar a{min-height:48px;justify-content:center}
+  .wordmark{will-change:transform}
+  @media(max-width:860px){.glow{display:none}.aurora i{opacity:.4}}
+  @media(prefers-reduced-motion:reduce){
+    .aurora i,.wall figure,.js .rise,.js h1 .line>span{animation:none!important}
+    .wall,.wall figure,.btn-primary::after,nav.links a::after,.proof div::before,.card::before,.footer-word{transition:none!important}
+    .glow{display:none}.progress{display:none}
+    .js .rise,.js .footer-word.reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#projects">Skip to projects</a>
 
 <header class="topbar"><div class="wrap"><div class="topbar-in">
@@ -203,21 +259,21 @@
 </div></div></header>
 
 <main class="wrap" id="home">
-  <div class="hero" id="landing"><div class="dotfield" aria-hidden="true"></div><div class="wordmark" aria-hidden="true">HABEEB</div>
+  <div class="hero" id="landing"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="glow" aria-hidden="true"></div><div class="dotfield" aria-hidden="true"></div><div class="wordmark" aria-hidden="true">HABEEB</div>
     <div class="hero-grid">
       <div>
-        <p class="kicker"><i aria-hidden="true"></i>AI &amp; ML Developer · Chennai · Open to internships</p>
-        <h1>Cheppali <span class="hl">Habeeb</span></h1>
-        <p class="bio">B.Tech CSE (AI &amp; ML) @ SIMATS '29 — I build AI products &amp; full-stack apps, and ship them live.</p>
-        <p class="sub">Second-year B.Tech in Computer Science and Engineering (AI &amp; ML) at Saveetha School of Engineering, SIMATS. Below are my 6 best projects — every one is live, click and try it.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#projects">View 6 live projects</a>
+        <p class="kicker rise d1"><i aria-hidden="true"></i>AI &amp; ML Developer · Chennai · Open to internships</p>
+        <h1><span class="line"><span>Cheppali</span></span><span class="line"><span class="hl">Habeeb</span></span></h1>
+        <p class="bio rise d3">B.Tech CSE (AI &amp; ML) @ SIMATS '29 — I build AI products &amp; full-stack apps, and ship them live.</p>
+        <p class="sub rise d4">Second-year B.Tech in Computer Science and Engineering (AI &amp; ML) at Saveetha School of Engineering, SIMATS. Below are my 6 best projects — every one is live, click and try it.</p>
+        <div class="cta rise d5">
+          <a class="btn btn-primary magnetic" href="#projects">View 6 live projects</a>
           <a class="btn btn-ghost" href="resume.html">View resume</a>
           <a class="btn btn-ghost" href="https://github.com/habeebc84-create" target="_blank" rel="noreferrer">GitHub</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/habeeb-c-727a34385/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
-      <div class="hero-art">
+      <div class="hero-art rise d3">
         <div class="wall" aria-label="Real screenshots of my live projects">
           <figure><img src="images/hsn-800.svg" srcset="images/hsn-480.svg 480w, images/hsn-800.svg 800w" sizes="(max-width:860px) 92vw, 420px" width="800" height="450" alt="Real screenshot of the live HSN Cement and Steel storefront" fetchpriority="high"><figcaption>HSN Cement &amp; Steel — live client storefront</figcaption></figure>
           <figure><img src="images/detection-800.svg" srcset="images/detection-480.svg 480w, images/detection-800.svg 800w" sizes="(max-width:860px) 46vw, 300px" width="800" height="450" alt="Real screenshot of the Real-Time Object Detection workspace" loading="lazy"><figcaption>Object Detection — runs in browser</figcaption></figure>
@@ -226,7 +282,7 @@
         <div class="float-chip fc1">🚀<span>6 live projects<small>real screenshots, click &amp; try</small></span></div>
         <div class="float-chip fc2">🏆<span>2 hackathons<small>submitted Dec 2026</small></span></div>
       </div></div>
-    <div class="proof" aria-label="Proof numbers">
+    <div class="proof rise d6" aria-label="Proof numbers">
       <div><b data-count="6">6</b><span>Live projects</span></div>
       <div><b data-count="125">125</b><span>Tests passing*</span></div>
       <div><b data-count="4585">4,585</b><span>Detection labels</span></div>
@@ -383,7 +439,7 @@
     <p class="sec-kicker">Skills</p>
     <h2>Skills &amp; stack</h2>
     <p class="lede">Used across the live projects above.</p>
-    <div class="skills">
+    <div class="skills reveal">
       <span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span>
       <span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Node.js</span><span>FastAPI</span>
       <span>Spring Boot</span><span>MySQL</span><span>Postgres</span><span>Computer Vision</span><span>YOLOv8</span>
@@ -459,7 +515,7 @@
   </div>
 </main>
 
-<div class="footer-word" aria-hidden="true">HABEEB</div>
+<div class="footer-word reveal" aria-hidden="true">HABEEB</div>
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
   <span>© 2026 Cheppali Habeeb · B.Tech CSE (AI &amp; ML) @ SIMATS '29</span>
   <a href="#home">Back to top ↑</a><span style="color:var(--muted);font-size:13px">Landing motion inspired by <a href="https://www.scrolltide.co/templates" target="_blank" rel="noreferrer">ScrollTide templates</a> · original code · project images are real screenshots</span>
@@ -521,6 +577,38 @@
       });
     },{rootMargin:'-35% 0px -55% 0px'});
     secs.forEach(function(s){sio.observe(s)});
+  }
+
+  /* v2 premium motion */
+  var prog=document.querySelector('.progress'),word=document.querySelector('.wordmark');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    if(prog)prog.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+    if(word&&!reduced)word.style.transform='translateX('+Math.min(h.scrollTop*.06,90)+'px)';
+  }
+  if(!reduced){addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});onScroll();}
+  var fine=window.matchMedia('(pointer:fine)').matches;
+  if(hero&&!reduced&&fine){
+    var wall=hero.querySelector('.wall'),glow=hero.querySelector('.glow');
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      if(glow)glow.style.transform='translate('+(e.clientX-r.left-260)+'px,'+(e.clientY-r.top-260)+'px)';
+      if(wall)wall.style.transform='rotateY('+((x-.5)*9)+'deg) rotateX('+((.5-y)*7)+'deg)';
+    });
+    hero.addEventListener('pointerleave',function(){if(wall)wall.style.transform='';});
+    document.querySelectorAll('.magnetic').forEach(function(b){
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();
+        b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28-2)+'px)';});
+      b.addEventListener('pointerleave',function(){b.style.transform='';});
+    });
+  }
+  /* top nav active highlighting */
+  var topLinks=document.querySelectorAll('nav.links a[href^="#"]');
+  if('IntersectionObserver' in window&&topLinks.length){
+    var nio=new IntersectionObserver(function(entries){entries.forEach(function(en){
+      if(en.isIntersecting)topLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id)});
+    });},{rootMargin:'-30% 0px -60% 0px'});
+    ['home','about','education','projects','skills','achievements','contact'].forEach(function(id){var el=document.getElementById(id);if(el)nio.observe(el);});
   }
 })();
 </script>

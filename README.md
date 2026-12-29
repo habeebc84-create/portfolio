@@ -24,8 +24,9 @@ no splash gate — the landing is the hero itself.
 
 Sections: hero → proof strip → 01 About → 02 Education → 03 Selected work →
 04 Skills → 05 Achievements & certificates → resume band → 06 Contact →
-footer. Sticky top bar on desktop; round bottom bar (Home / Projects /
-Education / Contact) on phones.
+footer. Sticky top bar on desktop; on phones a floating rounded dock at
+the bottom (Home / Projects / Education / Contact, 44 px tap targets,
+active section highlighted, safe-area aware, hidden on desktop).
 
 ## The five live projects
 

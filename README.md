@@ -1,47 +1,107 @@
-# C. Habeeb — AI & ML Developer Portfolio
+# C. Habeeb — Portfolio
 
-React and Vite portfolio using Manrope, Space Grotesk and Bodoni Moda. Choose Eclipse, Aurora or Starlight on the cover. The entrance leads into an interactive galaxy that pauses off screen. A single canvas texture rotates in perspective using CSS. Visitors can pause it manually. Reduced motion skips the transition and starts the galaxy paused.
+Personal portfolio of **C. Habeeb**, B.Tech CSE (AI & ML) student at Saveetha
+School of Engineering, SIMATS, Chennai (2nd year, 2025–2029, CGPA 9.4).
 
-CodeSentinel AI leads the five selected projects, followed by the AI Invoice concept, Karnataka Yatra AI, HSN Cement & Steel and ReturnRoute. Filter the project gallery and open project details for source and demo links. Skills are grouped by category. The [certificate gallery](https://portfolio-ochre-nu-22.vercel.app/#certificates) shows public certificates from [Habeeb’s Unstop profile](https://unstop.com/u/habeec96039).
+- **Live:** https://portfolio-ochre-nu-22.vercel.app/
+- **Repo:** `habeebc84-create/portfolio` (branch `main`, Vercel auto-deploys)
+- **Contact:** ch4225519@gmail.com ·
+  [LinkedIn](https://www.linkedin.com/in/habeeb-c-727a34385/) ·
+  [GitHub](https://github.com/habeebc84-create) ·
+  [Unstop](https://unstop.com/u/habeec96039)
 
-## Run locally
-```bash
-npm install
-npm run dev
-```
+> Name rule: the site shows **"C. Habeeb" only** — never the expanded first
+> name. Jamia Masjid is intentionally not listed. No AWS claims anywhere.
 
-## Build
-```bash
-npm run build
-```
+## What it is
 
-## Browser tests
-Run `npx playwright install chromium` once and `npm test` to check click, keyboard, touch, reduced motion, shared links, short screens, menu dismissal, browser history and certificate previews against the production build. Set `CHROMIUM_PATH` to use an existing Chromium executable. Set `PORTFOLIO_URL` to test a deployed site.
+A single static page (`index.html`) plus a resume page (`resume.html`).
+Editorial, print-style design: Fraunces serif + Archivo sans (self-hosted
+woff2 in `fonts/`), solid colours, hairline rules, numbered sections, real
+project screenshots (`images/*.webp`). No framework, no build step, no
+tracking. Deliberately no aurora/glass/gradient/marquee/cursor effects and
+no splash gate — the landing is the hero itself.
 
-## Deploy
-Import this repo on Vercel with the Vite preset, or publish with GitHub Pages from the `dist` output after `npm run build`.
+Sections: hero → proof strip → 01 About → 02 Education → 03 Selected work →
+04 Skills → 05 Achievements & certificates → resume band → 06 Contact →
+footer. Sticky top bar on desktop; round bottom bar (Home / Projects /
+Education / Contact) on phones.
 
-## Portfolio sources
-- [x] LinkedIn URL: https://www.linkedin.com/in/habeeb-c-727a34385/
-- [x] Profile links: GitHub (habeebc84-create), portfolio repo, tripplanner repo, Unstop (habeec96039), Instagram (@c_habeeb_12), LinkedIn
-- [x] Professional email: habeeb.c84@gmail.com
-- [x] Project repositories and available demos are linked from each project in `src/App.jsx`.
+## The five live projects
 
-## Certificates
+| # | Project | Live link |
+|---|---------|-----------|
+| 01 | HSN Cement & Steel | https://hsncementandsteel-sigma.vercel.app |
+| 02 | Real-Time Object Detection | https://object-detection-system-cyan.vercel.app |
+| 03 | FocusEd AI | https://focused-ai.vercel.app/ |
+| 04 | Digital Campus Complaint System | https://complaint-cyan.vercel.app |
+| 05 | LiveQuiz Arena | https://livequiz-arena-simats.serverpod.space/ |
 
-The portfolio shows five highlights from `src/unstop.json`. The first entry is featured. Each record links to its original on Unstop and a preview in `public/certificates/`. The other 25 records and images are preserved under `archive/certificates/` outside the deployed site.
+Exactly five, everywhere copy counts them ("five live projects", proof strip
+5). Proof numbers: 125 tests passing (105 FocusEd AI + 20 Campus Complaint),
+4,585 in-browser object labels, 2 hackathons submitted Dec 2026.
 
-## Photography
+## Education (as stated by Habeeb, 28 Dec 2026)
 
-The featured preview shows the [CodeSentinel AI demo](https://ai-powerd-check.vercel.app). The entrance and project cards use illustrative [Unsplash photographs](https://unsplash.com/license).
+- B.Tech CSE (AI & ML), Saveetha School of Engineering, SIMATS, Chennai —
+  2025–2029, 2nd year, **CGPA 9.4**
+- Intermediate (12th), Narayana Junior College, Nellore — **950**
+- SSC (10th), Z P H S Devapatla, Annamayya District — **531**
 
-- [code](https://images.unsplash.com/photo-1555066931-4365d14bab8c)
-- [food](https://images.unsplash.com/photo-1585937421612-70a008356fbe)
-- [weather](https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28)
-- [network](https://images.unsplash.com/photo-1558494949-ef010cbdcc31)
-- [face](https://images.unsplash.com/photo-1500648767791-00dcc994a43e)
-- [invoice](https://images.unsplash.com/photo-1554224155-6726b3ff858f)
-- [ride](https://images.unsplash.com/photo-1449965408869-eaa3f722e40d)
-- [mountains](https://images.unsplash.com/photo-1519681393784-d120267933ba)
-- [plans](https://images.unsplash.com/photo-1488646953014-85cb44e25828)
-- [build](https://images.unsplash.com/photo-1504307651254-35680f356dfd)
+Plain numbers, no invented denominators. Note: the resume **PDF** in this
+folder still carries the older numbers; `resume.html` is current.
+Regenerate the PDF before sharing it.
+
+## Themes ("Editions")
+
+Four print-style editions, switched from the top bar and saved to
+`localStorage` key `habeeb-edition` (applied before first paint):
+**Ink** (default, warm black + vermillion), **Paper** (light),
+**Forest** (deep green + gold), **Oxblood** (dark red-brown + amber).
+All colours are CSS variables on `html[data-theme="…"]` — add a theme by
+adding one variable block and one button.
+
+## Animation system
+
+- **Landing sequence (~1.6 s, once):** top rule draws in → hero meta fades →
+  "C. / Habeeb." lines rise with stagger → lede/actions fade-rise → facts
+  rows stagger → hero screenshot clip-path wipe with scale settle → side
+  note → scroll cue with a gently growing accent line.
+- **Scroll reveals:** `.reveal` elements fade-rise (16 px, 0.65 s,
+  easeOutExpo) via IntersectionObserver, staggered 60 ms apart (cap
+  240 ms) within each entering batch; the stagger delay is cleared after
+  the transition so hover effects are never delayed.
+- **Micro-interactions:** nav underline sweeps, project-link underline
+  grows on hover/focus, screenshot zoom (1.025) on hover, button lift/press.
+- **Safety:** all animation is JS-gated (`html.js`) — content is fully
+  visible with JS off; `prefers-reduced-motion` shows the final state with
+  no transform/clip; nothing delays first paint (fonts preloaded, hero
+  image `fetchpriority="high"`).
+
+## Edit & deploy
+
+1. Edit `index.html` / `resume.html` directly; keep counts, education
+   numbers and the name rule consistent everywhere (meta + OG included).
+2. Preview locally: `python3 -m http.server` in this folder, check desktop
+   and phone widths.
+3. **Push only on Habeeb's explicit approval**, to
+   `habeebc84-create/portfolio` `main` only; check `list_commits` first
+   (another writer has pushed before).
+4. Binary handling: the GitHub snapshot push is UTF-8-only, so images are
+   pushed as SVG-wrapped WebP/JPEG (exact bytes inside) and the two woff2
+   fonts are base64-embedded in `index.html`. Preview PNGs and `REPORT.md`
+   are not pushed. Snapshot pushes cannot delete files — removed assets
+   may remain in the repo unreferenced.
+5. Vercel auto-deploys `main`; verify the live URL after deploy.
+
+## Verification checklist
+
+- [ ] Desktop 1440 + mobile 390 screenshots (hero, projects, lower section)
+- [ ] Console errors 0, horizontal overflow 0 px both widths
+- [ ] Exactly 5 project articles; all 5 live links return 200
+- [ ] Grep clean: expanded first name, Jamia, AWS, 949, 8.27, "six"
+- [ ] Education numbers present: 531 / 950 / CGPA 9.4
+- [ ] Theme switch works and persists across reload
+- [ ] Reduced-motion: final state, no transform/clip
+- [ ] JS off: all content visible
+- [ ] Anchors clear the sticky header; phone bottom bar does not cover footer

@@ -24,7 +24,9 @@ document.documentElement.classList.add('js');
 :root{
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Archivo",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
+  --ease:cubic-bezier(.16,1,.3,1); /* easeOutExpo: fast start, soft settle */
+  --ease-soft:cubic-bezier(.22,.61,.36,1);
+  --dur-reveal:.65s; --stagger:60ms;
   --wrap:1240px;
   --pad:clamp(20px,4.5vw,56px);
 }
@@ -122,6 +124,8 @@ html.js .scroll-cue .cue-line{animation:cue-grow 1.6s var(--ease) 1.35s infinite
 .proof span{color:var(--muted);font-size:14px;display:block;margin-top:6px}
 .proof-note{font-size:13px;color:var(--muted);padding:12px 0}
 section{padding:clamp(56px,8vw,104px) 0}
+section.flush{padding-top:0}
+section[id],main[id]{scroll-margin-top:76px} /* anchors clear the sticky masthead */
 .sec-head{display:flex;align-items:baseline;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:clamp(32px,4.5vw,52px)}
 .sec-head .no{font-family:var(--serif);font-size:17px;color:var(--accent);font-weight:640}
 .sec-head h2{font-family:var(--serif);font-weight:560;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.015em}
@@ -147,14 +151,17 @@ section{padding:clamp(56px,8vw,104px) 0}
 .p-facts li{list-style:none}
 .p-facts li+li::before{content:"·";margin:0 10px;color:var(--accent)}
 .p-stack{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.p-visit{display:inline-block;margin-top:20px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.p-visit{position:relative;display:inline-block;margin-top:20px;font-weight:600;text-decoration:none;padding-bottom:3px}
+.p-visit::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(.35);transform-origin:left;transition:transform .35s var(--ease)}
 .p-visit:hover{color:var(--accent)}
+.p-visit:hover::after,.p-visit:focus-visible::after{transform:scaleX(1)}
 .rows{border-top:1px solid var(--line)}
 .rows>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .rows h3{font-family:var(--serif);font-weight:560;font-size:clamp(20px,2.4vw,26px);line-height:1.2}
 .rows .where{color:var(--muted)}
 .rows .when{text-align:right;font-weight:600}
 .rows .when span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.rows .when .score{font-family:var(--serif);font-size:26px;font-weight:560;color:var(--ink);line-height:1.1}
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3.5vw,48px)}
 .skills h3{font-size:15px;font-weight:600;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
 .skills li{list-style:none;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15.5px}
@@ -170,7 +177,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .resume-band p{color:var(--muted);max-width:52ch;margin-top:8px}
 .resume-band .btn{margin-left:auto}
 .contact{padding-bottom:clamp(48px,7vw,88px)}
-.contact .big-mail{font-family:var(--serif);font-weight:560;font-size:clamp(30px,6.2vw,76px);line-height:1.08;letter-spacing:-.015em;text-decoration:none;overflow-wrap:anywhere;border-bottom:3px solid var(--accent)}
+.contact .big-mail{display:inline-block;font-family:var(--serif);font-weight:560;font-size:clamp(30px,6.2vw,76px);line-height:1.08;letter-spacing:-.015em;text-decoration:none;overflow-wrap:anywhere;border-bottom:3px solid var(--accent)}
 .contact .big-mail:hover{color:var(--accent)}
 .contact p{color:var(--muted);margin:18px 0 34px;max-width:54ch}
 .contact-links{display:flex;flex-wrap:wrap;gap:14px 34px}
@@ -209,7 +216,7 @@ footer .spacer{margin-left:auto}
   .facts div{grid-template-columns:96px minmax(0,1fr)}
   .skills{grid-template-columns:minmax(0,1fr)}
 }
-html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity var(--dur-reveal) var(--ease),transform var(--dur-reveal) var(--ease)}
 html.js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -276,7 +283,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <a class="scroll-cue" href="#projects"><span class="cue-line" aria-hidden="true"></span>Scroll — the five live projects</a>
   </div>
   <div class="proof">
-    <div class="wrap">
+    <div class="wrap reveal">
       <div><b>5</b><span>live projects, each one clickable</span></div>
       <div><b>125</b><span>tests passing*</span></div>
       <div><b>4,585</b><span>object labels recognised in-browser</span></div>
@@ -300,17 +307,17 @@ html.js .reveal.in{opacity:1;transform:none}
       </div>
     </div>
   </section>
-  <section id="education" style="padding-top:0">
+  <section id="education" class="flush">
     <div class="wrap">
       <div class="sec-head reveal"><span class="no">02</span><h2>Education</h2><p>School, college, and the branch I am in now.</p></div>
       <div class="rows">
         <div class="reveal"><h3>B.Tech — Computer Science and Engineering (AI &amp; ML)</h3><p class="where">Saveetha School of Engineering, SIMATS (Saveetha Institute of Medical and Technical Sciences), Chennai, Tamil Nadu</p><p class="when">2025–2029<span>Currently pursuing · 2nd year · CGPA 9.4</span></p></div>
-        <div class="reveal"><h3>Intermediate (12th)</h3><p class="where">Narayana Junior College, Nellore, Andhra Pradesh</p><p class="when">950</p></div>
-        <div class="reveal"><h3>SSC (10th)</h3><p class="where">Z P H S Devapatla, Devapatla, Annamayya District, Andhra Pradesh</p><p class="when">531</p></div>
+        <div class="reveal"><h3>Intermediate (12th)</h3><p class="where">Narayana Junior College, Nellore, Andhra Pradesh</p><p class="when"><span class="score">950</span><span>Intermediate score</span></p></div>
+        <div class="reveal"><h3>SSC (10th)</h3><p class="where">Z P H S Devapatla, Devapatla, Annamayya District, Andhra Pradesh</p><p class="when"><span class="score">531</span><span>SSC score</span></p></div>
       </div>
     </div>
   </section>
-  <section id="projects" style="padding-top:0">
+  <section id="projects" class="flush">
     <div class="wrap">
       <div class="sec-head reveal"><span class="no">03</span><h2>Selected work</h2><p>The main five, all live. Every screenshot is the real site, and every title links to it.</p></div>
       <article class="project reveal">
@@ -355,7 +362,7 @@ html.js .reveal.in{opacity:1;transform:none}
       </article>
     </div>
   </section>
-  <section id="skills" style="padding-top:0">
+  <section id="skills" class="flush">
     <div class="wrap">
       <div class="sec-head reveal"><span class="no">04</span><h2>Skills</h2><p>Only what the projects above actually use.</p></div>
       <div class="skills">
@@ -366,7 +373,7 @@ html.js .reveal.in{opacity:1;transform:none}
       </div>
     </div>
   </section>
-  <section id="achievements" style="padding-top:0">
+  <section id="achievements" class="flush">
     <div class="wrap">
       <div class="sec-head reveal"><span class="no">05</span><h2>Achievements &amp; certificates</h2><p>Named and dated, labelled honestly — participation is participation, submissions are submissions.</p></div>
       <div class="two-col">
@@ -404,7 +411,7 @@ html.js .reveal.in{opacity:1;transform:none}
     </div>
   </section>
   <div class="resume-band">
-    <div class="wrap">
+    <div class="wrap reveal">
       <div><h2>One page, only real work.</h2><p>Education, the five live projects, hackathon submissions and skills. View it in the browser, or save the PDF.</p></div>
       <a class="btn" href="resume.html">Open the resume</a>
     </div>
@@ -442,7 +449,7 @@ html.js .reveal.in{opacity:1;transform:none}
   sync();
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io=new IntersectionObserver(function(entries){entries.forEach(function(en,i){if(en.isIntersecting){en.target.style.transitionDelay=Math.min(i*60,240)+'ms';en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en,i){if(en.isIntersecting){var el=en.target;el.style.transitionDelay=Math.min(i*60,240)+'ms';el.classList.add('in');io.unobserve(el);el.addEventListener('transitionend',function h(){el.style.transitionDelay='';el.removeEventListener('transitionend',h);});}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     els.forEach(function(el){io.observe(el);});
   }else{els.forEach(function(el){el.classList.add('in');});}
   document.getElementById('year').textContent=new Date().getFullYear();

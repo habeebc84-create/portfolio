@@ -21,15 +21,18 @@ woff2 in `fonts/`), solid colours, hairline rules, numbered sections, real
 project screenshots (`images/*.webp`). No framework, no build step, no
 tracking. Deliberately no aurora/glass/gradient/marquee/cursor effects.
 
-**Entry landing (v9):** a full-screen editorial cover shows before the site
-(top row "C. Habeeb · Portfolio · 2026", giant name rising line-by-line,
-one plain line, index of the five projects, big "Enter website →" button).
+**Entry landing (v10, five-panel curtain):** a full-screen editorial cover
+shows before the site — five vertical panels (one per live project, numbered
+01–05) drop in staggered, an oversized counter ticks 01→05, the name letters
+mask-rise one by one, the project index wipes in row by row, and the
+"Enter website →" button fills with accent last. On Enter the panels lift
+away left-to-right like blinds, revealing the hero.
 It shows **once per browser session** (`sessionStorage` key
 `habeeb-entered`): refresh/back within the session goes straight in, a new
 session shows it again. Direct anchor links (`#projects` etc.) skip it.
 The button is usable immediately (animation never blocks), keyboard
 focusable, and the page behind is inert + not scrollable until entering;
-on Enter the cover slides up, the hero animation plays, focus moves to the
+on Enter the panels lift, the hero animation plays, focus moves to the
 main heading, and the mobile dock appears. With JS off the cover never
 shows and the site is visible directly; `prefers-reduced-motion` gets the
 final state and an instant enter. It respects the saved colour edition.
@@ -61,9 +64,8 @@ Exactly five, everywhere copy counts them ("five live projects", proof strip
 - Intermediate (12th), Narayana Junior College, Nellore — **950**
 - SSC (10th), Z P H S Devapatla, Annamayya District — **531**
 
-Plain numbers, no invented denominators. Note: the resume **PDF** in this
-folder still carries the older numbers; `resume.html` is current.
-Regenerate the PDF before sharing it.
+Plain numbers, no invented denominators. `resume.html` and
+`C_Habeeb_Resume.pdf` (regenerated in v10) both carry these numbers.
 
 ## Themes ("Editions")
 
@@ -76,9 +78,11 @@ adding one variable block and one button.
 
 ## Animation system
 
-- **Entry cover (~1.4 s choreography, once per session):** top rule draws
-  in, name lines rise, line/button/index stagger in; Enter slides it up
-  (0.7 s) revealing the hero. Button clickable from the first frame.
+- **Entry cover (~1.8 s choreography, once per session):** five numbered
+  panels drop in staggered → counter 01→05 → name letters mask-rise →
+  index rows wipe in → Enter button accent-wipes last; Enter lifts the
+  panels away like blinds (~0.95 s) revealing the hero. Button clickable
+  from the first frame.
 - **Hero sequence (~1.6 s, once, after entering):** top rule draws in → hero meta fades →
   "C. / Habeeb." lines rise with stagger → lede/actions fade-rise → facts
   rows stagger → hero screenshot clip-path wipe with scale settle → side
@@ -105,8 +109,10 @@ adding one variable block and one button.
    (another writer has pushed before).
 4. Binary handling: the GitHub snapshot push is UTF-8-only, so images are
    pushed as SVG-wrapped WebP/JPEG (exact bytes inside) and the two woff2
-   fonts are base64-embedded in `index.html`. Preview PNGs and `REPORT.md`
-   are not pushed. Snapshot pushes cannot delete files — removed assets
+   fonts are base64-embedded in `index.html`. Preview PNGs/GIF and
+   `REPORT.md` are not pushed. **`images/og.jpg` must land at exactly that
+   path** — in v9 the live `og:image` URL returned 404 because the file was
+   not in the deployed output. Snapshot pushes cannot delete files — removed assets
    may remain in the repo unreferenced.
 5. Vercel auto-deploys `main`; verify the live URL after deploy.
 

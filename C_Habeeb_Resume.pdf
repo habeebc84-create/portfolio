@@ -1,0 +1,99 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> >> >> >>
+endobj
+4 0 obj
+<< /Length 3487 >>
+stream
+BT /F2 26 Tf 48 752 Td (C. Habeeb.) Tj ET
+BT /F2 11 Tf 48 719 Td (B.Tech Artificial Intelligence & Machine Learning - Chennai, Tamil Nadu) Tj ET
+BT /F1 9 Tf 48 701 Td (ch4225519@gmail.com | linkedin.com/in/habeeb-c-727a34385 | github.com/habeebc84-create |) Tj ET
+BT /F1 9 Tf 48 687 Td (unstop.com/u/habeec96039) Tj ET
+BT /F1 10 Tf 48 671 Td () Tj ET
+BT /F2 12 Tf 48 654 Td (SUMMARY) Tj ET
+BT /F1 10 Tf 48 635 Td (Second-year AI & ML engineering student who builds and ships real, deployed apps: computer) Tj ET
+BT /F1 10 Tf 48 620 Td (vision with YOLOv8, full-stack web apps with React, Next.js and Supabase, and tested,) Tj ET
+BT /F1 10 Tf 48 605 Td (accessible front ends. Two hackathons submitted in December 2026. Looking for AI/ML or software) Tj ET
+BT /F1 10 Tf 48 590 Td (engineering internships.) Tj ET
+BT /F1 10 Tf 48 573 Td () Tj ET
+BT /F2 12 Tf 48 556 Td (EDUCATION) Tj ET
+BT /F1 10 Tf 48 537 Td (B.Tech - Computer Science and Engineering \(AI & ML\), Saveetha School of Engineering, SIMATS,) Tj ET
+BT /F1 10 Tf 48 522 Td (Chennai, Tamil Nadu. Currently Pursuing, 2nd Year, 2025-2029, CGPA 9.4) Tj ET
+BT /F1 10 Tf 48 505 Td (Intermediate \(12th\) - Narayana Junior College, Nellore, Andhra Pradesh - 950) Tj ET
+BT /F1 10 Tf 48 488 Td (SSC \(10th\) - Z P H S Devapatla, Devapatla, Annamayya District, Andhra Pradesh - 531) Tj ET
+BT /F1 10 Tf 48 471 Td () Tj ET
+BT /F2 12 Tf 48 454 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 10 Tf 48 435 Td (Languages: Python, TypeScript, JavaScript, Java, C, C++, SQL) Tj ET
+BT /F1 10 Tf 48 418 Td (AI / ML: YOLOv8 \(Ultralytics\), PyTorch, OpenCV, ONNX Runtime Web, Grounding DINO, prompt) Tj ET
+BT /F1 10 Tf 48 403 Td (engineering, LLMs) Tj ET
+BT /F1 10 Tf 48 386 Td (Web & Backend: React, Next.js, Vite, Tailwind CSS, Node.js/Express, FastAPI, Socket.IO,) Tj ET
+BT /F1 10 Tf 48 371 Td (Three.js) Tj ET
+BT /F1 10 Tf 48 354 Td (Data & Cloud: Supabase/PostgreSQL, SQLite, Docker, Vercel) Tj ET
+BT /F1 10 Tf 48 337 Td (Testing & Tools: Vitest, Playwright, axe accessibility testing, GitHub Actions CI, Git/GitHub) Tj ET
+BT /F1 10 Tf 48 320 Td () Tj ET
+BT /F2 12 Tf 48 303 Td (PROJECTS) Tj ET
+BT /F2 11 Tf 48 284 Td (Real-Time Object Detection System - Live) Tj ET
+BT /F1 10 Tf 48 266 Td (- YOLOv8 object detection app with FastAPI backend, SQLite detection history and a 10-page) Tj ET
+BT /F1 10 Tf 48 251 Td (React + TypeScript dashboard.) Tj ET
+BT /F1 10 Tf 48 234 Td (- Model exported to ONNX so detection runs fully in the browser with no server; frontend) Tj ET
+BT /F1 10 Tf 48 219 Td (deployed on Vercel.) Tj ET
+BT /F1 10 Tf 48 202 Td (- Open-vocabulary "type any object" search \(Grounding DINO\) and a 4,585-label expanded mode.) Tj ET
+BT /F2 11 Tf 48 185 Td (FocusEd AI - Homework Portal - Live) Tj ET
+BT /F1 10 Tf 48 167 Td (- Homework portal with 4 user roles: assignments, grading, focus sessions with a tab-switch) Tj ET
+BT /F1 10 Tf 48 152 Td (lock, parent progress tracking.) Tj ET
+BT /F1 10 Tf 48 135 Td (- 105 automated tests, strict Content Security Policy, security headers and accessibility) Tj ET
+BT /F1 10 Tf 48 120 Td (checks; deployed on Vercel.) Tj ET
+BT /F2 11 Tf 48 103 Td (HSN Cement & Steel - Business Ordering Site - Live) Tj ET
+BT /F1 10 Tf 48 85 Td (- Live storefront for a local building-materials business: product ordering, PDF invoices, QR) Tj ET
+BT /F1 10 Tf 48 70 Td (codes, admin portal with Google sign-in.) Tj ET
+BT /F1 10 Tf 48 53 Td (- Mobile-first design with 3 themes; 100+ builds shipped to Vercel.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> /F2 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> >> >> >>
+endobj
+6 0 obj
+<< /Length 1651 >>
+stream
+BT /F2 11 Tf 48 752 Td (Digital Campus Complaint System - Live) Tj ET
+BT /F1 10 Tf 48 734 Td (- Students raise complaints, departments resolve them, admins track everything - Spring Boot 3,) Tj ET
+BT /F1 10 Tf 48 719 Td (Spring Security, MySQL, 10 tables, 3 roles, 20 tests passing.) Tj ET
+BT /F2 11 Tf 48 702 Td (LiveQuiz Arena - Live) Tj ET
+BT /F1 10 Tf 48 684 Td (- Real-time multiplayer quiz \(rooms, join codes, live leaderboard\) built and submitted for the) Tj ET
+BT /F1 10 Tf 48 669 Td (LightHouse Agentic AI Hackathon as team lead, Dec 2026.) Tj ET
+BT /F1 10 Tf 48 652 Td (More projects: github.com/habeebc84-create) Tj ET
+BT /F1 10 Tf 48 635 Td () Tj ET
+BT /F2 12 Tf 48 618 Td (LEADERSHIP & ACTIVITIES) Tj ET
+BT /F1 10 Tf 48 599 Td (- Campus Ambassador, Hult Prize at SIMATS \(2026\); Campus Ambassador Program 4.0, IIT Kanpur) Tj ET
+BT /F1 10 Tf 48 584 Td (\(2026\).) Tj ET
+BT /F1 10 Tf 48 567 Td (- LightHouse Agentic AI Hackathon and InteractUp Nexus - entries submitted as team lead \(Dec) Tj ET
+BT /F1 10 Tf 48 552 Td (2026\); Sangyan Hackathon Certificate of Excellence in Submission.) Tj ET
+BT /F1 10 Tf 48 535 Td () Tj ET
+BT /F2 12 Tf 48 518 Td (CERTIFICATIONS) Tj ET
+BT /F1 10 Tf 48 499 Td (- HackerRank: Problem Solving \(Intermediate\), Python \(Basic\), Java \(Basic\), Problem Solving) Tj ET
+BT /F1 10 Tf 48 484 Td (\(Basic\).) Tj ET
+BT /F1 10 Tf 48 467 Td (- Introduction to Generative AI \(Google, Oct 2026\); AI Foundations \(OpenAI, Aug 2026\);) Tj ET
+BT /F1 10 Tf 48 452 Td (Introduction to Claude Cowork \(Anthropic, Aug 2026\); 9 Unstop hackathon participation) Tj ET
+BT /F1 10 Tf 48 437 Td (certificates \(2026\).) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000360 00000 n 
+0000003899 00000 n 
+0000004138 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5841
+%%EOF

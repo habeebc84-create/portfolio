@@ -19,8 +19,20 @@ A single static page (`index.html`) plus a resume page (`resume.html`).
 Editorial, print-style design: Fraunces serif + Archivo sans (self-hosted
 woff2 in `fonts/`), solid colours, hairline rules, numbered sections, real
 project screenshots (`images/*.webp`). No framework, no build step, no
-tracking. Deliberately no aurora/glass/gradient/marquee/cursor effects and
-no splash gate — the landing is the hero itself.
+tracking. Deliberately no aurora/glass/gradient/marquee/cursor effects.
+
+**Entry landing (v9):** a full-screen editorial cover shows before the site
+(top row "C. Habeeb · Portfolio · 2026", giant name rising line-by-line,
+one plain line, index of the five projects, big "Enter website →" button).
+It shows **once per browser session** (`sessionStorage` key
+`habeeb-entered`): refresh/back within the session goes straight in, a new
+session shows it again. Direct anchor links (`#projects` etc.) skip it.
+The button is usable immediately (animation never blocks), keyboard
+focusable, and the page behind is inert + not scrollable until entering;
+on Enter the cover slides up, the hero animation plays, focus moves to the
+main heading, and the mobile dock appears. With JS off the cover never
+shows and the site is visible directly; `prefers-reduced-motion` gets the
+final state and an instant enter. It respects the saved colour edition.
 
 Sections: hero → proof strip → 01 About → 02 Education → 03 Selected work →
 04 Skills → 05 Achievements & certificates → resume band → 06 Contact →
@@ -64,7 +76,10 @@ adding one variable block and one button.
 
 ## Animation system
 
-- **Landing sequence (~1.6 s, once):** top rule draws in → hero meta fades →
+- **Entry cover (~1.4 s choreography, once per session):** top rule draws
+  in, name lines rise, line/button/index stagger in; Enter slides it up
+  (0.7 s) revealing the hero. Button clickable from the first frame.
+- **Hero sequence (~1.6 s, once, after entering):** top rule draws in → hero meta fades →
   "C. / Habeeb." lines rise with stagger → lede/actions fade-rise → facts
   rows stagger → hero screenshot clip-path wipe with scale settle → side
   note → scroll cue with a gently growing accent line.
@@ -106,3 +121,6 @@ adding one variable block and one button.
 - [ ] Reduced-motion: final state, no transform/clip
 - [ ] JS off: all content visible
 - [ ] Anchors clear the sticky header; phone bottom bar does not cover footer
+- [ ] Entry cover: shows first visit, Enter works (click + keyboard),
+      session refresh skips, `#projects` anchor skips, dock hidden until
+      entered, JS-off shows site directly, reduced-motion instant enter

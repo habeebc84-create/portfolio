@@ -21,7 +21,9 @@ woff2 in `fonts/`), solid colours, hairline rules, numbered sections, real
 project screenshots (`images/*.webp`). No framework, no build step, no
 tracking. Deliberately no aurora/glass/gradient/marquee/cursor effects.
 
-**Entry landing (v10, five-panel curtain):** a full-screen editorial cover
+**v11 redesign:** "printed poster on a ruled wall" — architectural grid + paper grain background in all 4 editions, oversized ghost section numerals, panel cards with accent tops, offset solid shadows, inverted proof strip, accent resume band, clip reveals + subtle screenshot parallax. Landing centre panel is solid accent.
+
+**Entry landing (five-panel curtain):** a full-screen editorial cover
 shows before the site — five vertical panels (one per live project, numbered
 01–05) drop in staggered, an oversized counter ticks 01→05, the name letters
 mask-rise one by one, the project index wipes in row by row, and the

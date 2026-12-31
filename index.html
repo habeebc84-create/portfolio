@@ -562,7 +562,71 @@ html.theme-anim footer,html.theme-anim .bottom-bar,html.theme-anim .edition{
  .entry-inner::before,.entry-inner::after{animation:none!important;transform:none!important}
  .entry.leaving{transition:none!important;clip-path:none!important}
 }
-</style></head><body>
+</style>
+<style>
+/* ===== v17 section-entry animation (original, CSS/JS only) ===== */
+/* Items start hidden ONLY when JS is on and motion is allowed (html.sec-anim set by JS).
+   No-JS / reduced-motion: nothing below applies, content fully visible. */
+html.sec-anim .sec-item{opacity:0}
+html.sec-anim .sec-item.item-in{animation:secUp .85s cubic-bezier(.22,1.15,.36,1) both;animation-delay:calc(var(--i,0)*90ms)}
+html.sec-anim [data-dir="left"] .sec-item.item-in{animation-name:secLeft}
+html.sec-anim [data-dir="right"] .sec-item.item-in{animation-name:secRight}
+html.sec-anim [data-dir="scale"] .sec-item.item-in{animation-name:secScale}
+html.sec-anim [data-dir="tilt"] .sec-item.item-in{animation-name:secTilt}
+@keyframes secUp{from{opacity:0;transform:translateY(46px)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes secLeft{from{opacity:0;transform:translateX(-54px)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes secRight{from{opacity:0;transform:translateX(54px)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes secScale{from{opacity:0;transform:translateY(34px) scale(.94)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes secTilt{from{opacity:0;transform:translateY(40px) rotate(1.6deg)}60%{opacity:1}to{opacity:1;transform:none}}
+/* section head: number pop, title words, accent sweep under head */
+html.sec-anim .sec-unit .sec-head{position:relative}
+html.sec-anim .sec-unit .sec-head::after{content:"";position:absolute;left:0;bottom:-14px;height:3px;width:100%;
+ background:linear-gradient(90deg,var(--accent),transparent 85%);transform:scaleX(0);transform-origin:left}
+html.sec-anim .sec-unit.sec-in .sec-head::after{animation:sweep 1.05s cubic-bezier(.22,1,.36,1) .15s both}
+@keyframes sweep{to{transform:scaleX(1)}}
+html.sec-anim .sec-unit.sec-in .sec-head .no{animation:noPop2 .75s cubic-bezier(.34,1.6,.64,1) both}
+@keyframes noPop2{from{opacity:0;transform:scale(.3) rotate(-18deg)}to{opacity:1;transform:none}}
+html.sec-anim .sec-unit:not(.sec-in) .sec-head h2 .wd{opacity:0}
+html.sec-anim .sec-unit.sec-in .sec-head h2 .wd{animation:wordUp .8s cubic-bezier(.22,1.2,.36,1) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes wordUp{from{opacity:0;transform:translateY(.65em) rotate(2deg)}to{opacity:1;transform:none}}
+html.sec-anim .sec-unit:not(.sec-in) .sec-head p{opacity:0}
+html.sec-anim .sec-unit.sec-in .sec-head p{animation:secUp .8s ease .3s both}
+/* projects: screenshot wipe + scale on card entry */
+html.sec-anim .project.item-in .shot{animation:shotWipe 1s cubic-bezier(.22,1,.36,1) .1s both}
+@keyframes shotWipe{from{clip-path:inset(0 100% 0 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
+html.sec-anim .project.item-in .shot img{animation:shotZoom 1.2s ease .1s both}
+@keyframes shotZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+/* journey: timeline line draws down the rows */
+html.sec-anim #education .rows{position:relative}
+html.sec-anim #education .rows::after{content:"";position:absolute;top:0;left:-16px;width:3px;height:100%;
+ background:var(--accent);transform:scaleY(0);transform-origin:top;opacity:.85}
+html.sec-anim #education.sec-in .rows::after{animation:tlDraw 1.6s cubic-bezier(.22,1,.36,1) .2s both}
+@keyframes tlDraw{to{transform:scaleY(1)}}
+/* certificates: carousel slides in from right, cards cascade */
+html.sec-anim #certificates .cert-track.item-in{animation-name:secRight}
+html.sec-anim #certificates.sec-in .cert-card{animation:secUp .8s cubic-bezier(.22,1.15,.36,1) both;animation-delay:calc(.15s + var(--i,0)*70ms)}
+/* contact: big mail rises, chips cascade (items), underline sweep */
+html.sec-anim #contact.sec-in .big-mail{animation:secUp .9s cubic-bezier(.22,1.15,.36,1) .1s both}
+/* footer giant name rises bigger */
+html.sec-anim footer.sec-in .foot-word{animation:footUp 1.1s cubic-bezier(.22,1.1,.36,1) both}
+@keyframes footUp{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+/* hero facts/chips cascade once gate opens */
+html.sec-anim #home.sec-in .chips li{animation:secUp .7s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(.35s + var(--i,0)*90ms)}
+html.sec-anim #home.sec-in .facts>div{animation:secRight .8s cubic-bezier(.22,1.15,.36,1) both;animation-delay:calc(.3s + var(--i,0)*90ms)}
+@media(max-width:900px){
+ html.sec-anim .sec-item.item-in{animation-duration:.6s;animation-delay:calc(var(--i,0)*60ms)}
+ @keyframes secUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+ @keyframes secLeft{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+ @keyframes secRight{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+ @keyframes secScale{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+ @keyframes secTilt{from{opacity:0;transform:translateY(24px) rotate(1deg)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+ html.sec-anim .sec-item,html.sec-anim .sec-unit .sec-head h2 .wd,html.sec-anim .sec-unit .sec-head p{opacity:1!important;animation:none!important;transform:none!important}
+ html.sec-anim .sec-unit .sec-head::after,#education .rows::after{transform:none!important;animation:none!important}
+}
+</style>
+</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="entry" id="entry"><div class="entry-panels" aria-hidden="true"><i data-no="01"></i><i data-no="02"></i><i data-no="03"></i></div>
 <div class="entry-inner">
@@ -881,6 +945,78 @@ if(track&&now){
  if(p)p.addEventListener('click',function(){step(-1);});
  if(n)n.addEventListener('click',function(){step(1);});
 }
+})();
+</script>
+
+<script>
+/* v17 section-entry animation (original): every section animates in on entry,
+   replays only after the section/item has fully left the viewport (+80px),
+   so scrolling back replays it with no edge flicker. */
+(function(){
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced||!('IntersectionObserver' in window))return; /* instant visible */
+document.documentElement.classList.add('sec-anim');
+var units=[
+ ['#home','up','.greeting,.role-line,.lede,.hero-sub,.hero-actions'],
+ ['.how-grid','left','.how-card,.principles li'],
+ ['#projects','scale','article.project,.demo-strip'],
+ ['#skills','up','.skills>div'],
+ ['.proof','up','.proof .wrap>div'],
+ ['#education','left','.rows>div'],
+ ['#experience','right','.plain-list li,.two-col>div'],
+ ['#certificates','right','.cert-bar,.cert-track'],
+ ['#beyond','tilt','.beyond-grid>div'],
+ ['.resume-band','scale','.resume-band .wrap>div,.resume-band .btn'],
+ ['#contact','up','.mail-row,.contact-links a'],
+ ['footer','up','.foot-word,footer .wrap>*']
+];
+var allItems=[],allUnits=[];
+units.forEach(function(u){
+ var unit=document.querySelector(u[0]);if(!unit)return;
+ unit.classList.add('sec-unit');unit.dataset.dir=u[1];allUnits.push(unit);
+ var items=[].slice.call(unit.querySelectorAll(u[2]));
+ items.forEach(function(el,i){
+   if(el.classList.contains('sec-item'))return;
+   el.classList.add('sec-item');el.style.setProperty('--i',Math.min(i,6));allItems.push(el);
+ });
+ /* stagger indexes for hero chips/facts + cert cards */
+ unit.querySelectorAll('.chips li,.facts>div,.cert-card').forEach(function(el,i){el.style.setProperty('--i',Math.min(i,6));});
+});
+function gateOpen(){return !document.documentElement.classList.contains('gate');}
+var pendingHero=null,pendingItems=[];
+function enterUnit(unit){
+ if(unit.id==='home'&&!gateOpen()){pendingHero=unit;return;}
+ unit.classList.add('sec-in');
+}
+if(pendingHero===null&&document.documentElement.classList.contains('gate')){
+ var iv=setInterval(function(){if(gateOpen()){clearInterval(iv);if(pendingHero)pendingHero.classList.add('sec-in');pendingItems.forEach(function(el){el.classList.add('item-in');});pendingItems=[];}},120);
+ setTimeout(function(){clearInterval(iv);},15000);
+}
+/* enter: trigger slightly before fully on screen so fast scroll never shows blanks */
+var ioIn=new IntersectionObserver(function(es){
+ es.forEach(function(e){
+   if(!e.isIntersecting)return;
+   if(e.target.classList.contains('sec-unit'))enterUnit(e.target);
+   else if(!gateOpen()&&e.target.closest('#home'))pendingItems.push(e.target);
+   else e.target.classList.add('item-in');
+ });
+},{threshold:.08,rootMargin:'0px 0px 12% 0px'});
+/* reset for replay: only once fully out (+90px hysteresis, no flicker) */
+var ioOut=new IntersectionObserver(function(es){
+ es.forEach(function(e){
+   if(e.isIntersecting)return;
+   e.target.classList.remove('sec-in');e.target.classList.remove('item-in');
+ });
+},{threshold:0,rootMargin:'90px 0px 90px 0px'});
+allUnits.concat(allItems).forEach(function(el){ioIn.observe(el);ioOut.observe(el);});
+/* safety: anything still hidden after 5s (e.g. IO quirk) becomes visible */
+setTimeout(function(){
+ allUnits.forEach(function(u){var r=u.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0)enterUnit(u);});
+ allItems.forEach(function(el){var r=el.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0)el.classList.add('item-in');});
+},5000);
+window.__secAnim={units:allUnits.length,items:allItems.length};
 })();
 </script>
 </body></html>

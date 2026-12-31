@@ -308,12 +308,6 @@ html.js .proof b{transform-origin:top center}
 .role-line{font-size:clamp(17px,2.4vw,23px);color:var(--accent);font-weight:600;margin:10px 0 0;letter-spacing:.01em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 4px}
 .chips li{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;color:var(--ink);background:var(--bg2)}
-.how-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,3vw,36px);margin:clamp(28px,5vw,52px) 0 8px;align-items:start}
-.how-card{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);background:var(--bg2)}
-.how-title{font-family:var(--serif);font-size:26px;margin:0 0 10px}
-.how-card blockquote{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);line-height:1.35;margin:0 0 18px;color:var(--ink)}
-.principles{margin:0;padding-left:22px;display:grid;gap:12px;color:var(--muted);line-height:1.55}
-.principles b{color:var(--ink)}
 .collage{margin:0}.collage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .collage-grid a:first-child{grid-column:1/-1}
 .collage-grid img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;aspect-ratio:8/5;object-fit:cover}
@@ -342,7 +336,7 @@ html.js .proof b{transform-origin:top center}
 .mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .copy-msg{color:var(--accent);font-size:15px;min-height:20px}
 .contact-quote{font-family:var(--serif);font-size:clamp(19px,2.6vw,26px);line-height:1.4;color:var(--muted);margin:26px 0 6px;max-width:640px}
-@media(max-width:900px){.how-grid,.beyond-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.beyond-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.cert-track{scroll-behavior:auto}}
 </style><style>
 /* ===== v14 OriginKit-inspired app-shell layer (original code) ===== */
@@ -626,6 +620,52 @@ html.sec-anim #home.sec-in .facts>div{animation:secRight .8s cubic-bezier(.22,1.
  html.sec-anim .sec-unit .sec-head::after,#education .rows::after{transform:none!important;animation:none!important}
 }
 </style>
+
+<style>
+/* ===== v18 text animation (original, CSS/JS only) =====
+   Words start hidden ONLY when JS runs + motion allowed (html.txt-anim).
+   No-JS / reduced-motion: nothing applies, all text fully visible. */
+.collage-wrap{max-width:780px;margin:clamp(30px,5vw,54px) 0 4px}
+html.txt-anim .tw{display:inline-block;white-space:pre}
+html.txt-anim .hero-meta .tw{border:0;background:none;border-radius:0;padding:0}
+html.txt-anim .proof .tw{display:inline-block;margin-top:0}
+html.txt-anim .txt-unit:not(.txt-in) .tw{opacity:0;transform:translateY(.6em) rotate(1.2deg)}
+html.txt-anim .txt-unit.txt-in .tw{animation:twUp .72s cubic-bezier(.22,1.18,.36,1) both;animation-delay:calc(var(--wi,0)*30ms)}
+@keyframes twUp{from{opacity:0;transform:translateY(.6em) rotate(1.2deg)}55%{opacity:1}to{opacity:1;transform:none}}
+/* headings + hero: stronger, slower word/letter reveal */
+html.txt-anim .greeting .tw,html.txt-anim .role-line .tw{animation-duration:.85s;animation-delay:calc(.1s + var(--wi,0)*55ms)}
+html.txt-anim .sec-head p .tw,html.txt-anim .resume-band h2 .tw{animation-delay:calc(.18s + var(--wi,0)*34ms)}
+html.txt-anim .project h3 .tw,html.txt-anim .skills h3 .tw,html.txt-anim .rows h3 .tw,
+html.txt-anim .cert-card h3 .tw,html.txt-anim .lang-card h3 .tw{animation-duration:.8s;animation-delay:calc(var(--wi,0)*60ms)}
+html.txt-anim .sec-unit.sec-in .sec-head h2 .wd{animation-duration:.95s;animation-delay:calc(var(--i,0)*110ms)}
+@keyframes wordUp{from{opacity:0;transform:translateY(.85em) rotate(2.5deg) scale(.96)}60%{opacity:1}to{opacity:1;transform:none}}
+html.txt-anim h1 .hch{animation-duration:1.1s;animation-delay:calc(.08s + var(--i)*.06s)}
+/* highlighted key words: accent underline sweep after words land */
+html.txt-anim .lede b,html.txt-anim .beyond-grid .big b,html.txt-anim .side-note b{position:relative}
+html.txt-anim .lede b::after,html.txt-anim .beyond-grid .big b::after,html.txt-anim .side-note b::after{
+ content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:2px;
+ background:var(--accent);transform:scaleX(0);transform-origin:left;opacity:.85}
+html.txt-anim .txt-in b::after,html.txt-anim .side-note.txt-in b::after{animation:hlSweep .8s cubic-bezier(.22,1,.36,1) .55s both}
+@keyframes hlSweep{to{transform:scaleX(1)}}
+/* scores pop when journey text lands */
+html.txt-anim .rows .txt-in .score{animation:noPop2 .7s cubic-bezier(.34,1.6,.64,1) .35s both}
+/* link underline draw on hover / keyboard focus */
+a:not(.btn):not(.shot):not(.skip):not(.bottom-bar a):not(.collage-grid a):not(.hero-shot a){
+ background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;
+ background-position:0 100%;background-size:0% 2px;transition:background-size .38s cubic-bezier(.22,1,.36,1)}
+a:not(.btn):not(.shot):not(.skip):not(.bottom-bar a):not(.collage-grid a):not(.hero-shot a):hover,
+a:not(.btn):not(.shot):not(.skip):not(.bottom-bar a):not(.collage-grid a):not(.hero-shot a):focus-visible{background-size:100% 2px}
+@media(max-width:900px){
+ html.txt-anim .txt-unit.txt-in .tw{animation-duration:.52s;animation-delay:calc(var(--wi,0)*18ms)}
+ html.txt-anim .txt-unit:not(.txt-in) .tw{transform:translateY(.4em)}
+ @keyframes twUp{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+ html.txt-anim .tw{opacity:1!important;animation:none!important;transform:none!important}
+ html.txt-anim .lede b::after,html.txt-anim .beyond-grid .big b::after,html.txt-anim .side-note b::after{transform:none!important;animation:none!important}
+ a{background-size:0% 2px!important}
+}
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="entry" id="entry"><div class="entry-panels" aria-hidden="true"><i data-no="01"></i><i data-no="02"></i><i data-no="03"></i></div>
@@ -662,7 +702,7 @@ html.sec-anim #home.sec-in .facts>div{animation:secRight .8s cubic-bezier(.22,1.
 <div><dt>Based in</dt><dd>Chennai, Tamil Nadu, India</dd></div>
 <div><dt>Open to</dt><dd>Internships and collaborations</dd></div>
 <div><dt>Languages</dt><dd>English, Hindi, Telugu</dd></div></dl></div>
-<div class="how-grid reveal"><div class="how-card"><h2 class="how-title">How I work</h2><blockquote>&ldquo;Ship it live, then improve it with real feedback.&rdquo;</blockquote><ol class="principles"><li><b>Build the real thing.</b> Live logins, real databases, real users &mdash; not mock-ups dressed as products.</li><li><b>Prove it, don&rsquo;t claim it.</b> Screenshots of the running site, tests that pass, numbers I can show.</li><li><b>Iterate in the open.</b> The HSN storefront reached build 108 by fixing what the owner actually hit.</li></ol></div>
+<div class="collage-wrap reveal">
 <figure class="collage"><div class="collage-grid"><a href="https://hsncementandsteel-sigma.vercel.app"><img src="images/hsn-480.svg" alt="HSN Cement and Steel live storefront screenshot" width="480" height="300" loading="lazy"></a><a href="https://object-detection-system-cyan.vercel.app"><img src="images/detection-480.svg" alt="Real-Time Object Detection app screenshot" width="480" height="300" loading="lazy"></a><a href="https://focused-ai.vercel.app/"><img src="images/focused-480.svg" alt="FocusEd AI homework portal screenshot" width="480" height="300" loading="lazy"></a></div><figcaption>Inspector panel &mdash; the three live projects, real screenshots. No portrait photo yet, so the work stands in.</figcaption></figure></div>
 <div class="hero-shot"><figure><a href="https://hsncementandsteel-sigma.vercel.app"><img src="images/hsn-800.svg" srcset="images/hsn-480.svg 480w, images/hsn-800.svg 800w" sizes="(max-width:900px) 92vw, 760px" fetchpriority="high" alt="Screenshot of the live HSN Cement and Steel storefront" width="800" height="500"></a>
 <figcaption>HSN Cement &amp; Steel — the live storefront, screenshot as it runs today.</figcaption></figure>
@@ -958,7 +998,6 @@ if(reduced||!('IntersectionObserver' in window))return; /* instant visible */
 document.documentElement.classList.add('sec-anim');
 var units=[
  ['#home','up','.greeting,.role-line,.lede,.hero-sub,.hero-actions'],
- ['.how-grid','left','.how-card,.principles li'],
  ['#projects','scale','article.project,.demo-strip'],
  ['#skills','up','.skills>div'],
  ['.proof','up','.proof .wrap>div'],
@@ -1017,6 +1056,78 @@ setTimeout(function(){
    if(r.top<innerHeight&&r.bottom>0)el.classList.add('item-in');});
 },5000);
 window.__secAnim={units:allUnits.length,items:allItems.length};
+})();
+</script>
+
+<script>
+/* v18 text animation (original): word-by-word reveal on entry for hero,
+   section intros, project/skills/journey/experience/certificates/beyond/
+   contact text. Replays after fully leaving viewport (+90px). Screen-reader
+   text preserved via aria-label where no interactive descendants. */
+(function(){
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced||!('IntersectionObserver' in window))return; /* instant visible */
+document.documentElement.classList.add('txt-anim');
+var SEL=['.greeting','.role-line','.lede','.hero-sub','.hero-meta span','.chips li',
+ '.facts dt','.facts dd','.collage figcaption','.side-note',
+ '.sec-head p','.project h3','.p-role','.p-feat li','.project .body>p','.p-stack','.demo-label',
+ '.skills h3','.skills li','.proof .wrap span','.proof-note',
+ '.rows h3','.rows .where','.rows .when',
+ '.exp-list li','.exp-note','.cert-card h3','.cert-card p',
+ '.beyond-grid p','.lang-card h3','.lang-card li',
+ '.resume-band h2','.resume-band p',
+ '.contact-quote','#contact .wrap>p'].join(',');
+var units=[],wordCount=0;
+function splitWords(el){
+  var label=el.textContent.replace(/\s+/g,' ').trim();
+  if(!label)return false;
+  var interactive=!!el.querySelector('a,button,input,select,textarea');
+  var wi=0;
+  (function walk(node){
+    [].slice.call(node.childNodes).forEach(function(child){
+      if(child.nodeType===3){
+        var frag=document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part)return;
+          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+          var sp=document.createElement('span');sp.className='tw';
+          sp.style.setProperty('--wi',Math.min(wi++,26));
+          if(!interactive)sp.setAttribute('aria-hidden','true');
+          sp.textContent=part;frag.appendChild(sp);wordCount++;
+        });
+        node.replaceChild(frag,child);
+      }else if(child.nodeType===1&&child.tagName!=='BR'){walk(child);}
+    });
+  })(el);
+  if(!interactive)el.setAttribute('aria-label',label);
+  el.classList.add('txt-unit');units.push(el);return true;
+}
+var seen=[];
+document.querySelectorAll(SEL).forEach(function(el){
+  if(seen.indexOf(el)>-1)return;seen.push(el);splitWords(el);
+});
+function gateOpen(){return !document.documentElement.classList.contains('gate');}
+var pending=[];
+function enter(el){
+  if(el.closest('#home')&&!gateOpen()){if(pending.indexOf(el)<0)pending.push(el);return;}
+  el.classList.add('txt-in');
+}
+if(document.documentElement.classList.contains('gate')){
+  var iv=setInterval(function(){if(gateOpen()){clearInterval(iv);
+    pending.forEach(function(el){el.classList.add('txt-in');});pending=[];}},120);
+  setTimeout(function(){clearInterval(iv);},15000);
+}
+var ioIn=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting)enter(e.target);});
+},{threshold:.05,rootMargin:'0px 0px 14% 0px'});
+var ioOut=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(!e.isIntersecting)e.target.classList.remove('txt-in');});
+},{threshold:0,rootMargin:'90px 0px 90px 0px'});
+units.forEach(function(el){ioIn.observe(el);ioOut.observe(el);});
+setTimeout(function(){units.forEach(function(el){
+  var r=el.getBoundingClientRect();
+  if(r.top<innerHeight&&r.bottom>0)enter(el);});},5000);
+window.__txtAnim={units:units.length,words:wordCount};
 })();
 </script>
 </body></html>

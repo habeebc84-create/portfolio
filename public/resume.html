@@ -129,7 +129,15 @@ html.gate .entry{display:flex;align-items:stretch;justify-content:center}
  .edition button[aria-pressed="true"]{color:var(--bg)!important}
  .wordmark{font-size:19px}
 }
-</style><style>.edition button[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}.p-facts li::before{display:none!important}.p-facts{list-style:none}</style></head>
+</style><style>.edition button[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}.p-facts li::before{display:none!important}.p-facts{list-style:none}
+/* v15 resume animation (light, print-safe) */
+:root{--spring:cubic-bezier(.34,1.45,.64,1)}
+html.js .anim-item{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s var(--spring);transition-delay:var(--d,0ms)}
+html.js .anim-item.in{opacity:1;transform:none}
+.btn:active{transform:scale(.96)}
+@media print{html.js .anim-item{opacity:1!important;transform:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html.js .anim-item{opacity:1!important;transform:none!important;transition:none!important}}
+</style></head>
 <body>
 <main class="wrap">
   <h1>C. Habeeb<span>.</span></h1>
@@ -232,6 +240,23 @@ if(!reduced&&matchMedia('(hover:hover)').matches){
   el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='translate('+(x*7)+'px,'+(y*5-2)+'px)';});
   el.addEventListener('mouseleave',function(){el.style.transform='';});
  });
+}
+})();
+</script>
+
+<script>
+/* v15 resume reveal */
+(function(){
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=[].slice.call(document.querySelectorAll('h2,section,li,.actions'));
+els.forEach(function(el,i){el.classList.add('anim-item');el.style.setProperty('--d',((i%5)*70)+'ms');});
+function show(){els.forEach(function(el){el.classList.add('in');});}
+if(reduced||!('IntersectionObserver' in window)){show();}
+else{
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+ els.forEach(function(el){io.observe(el);});
+ setTimeout(show,4000);
 }
 })();
 </script>
